@@ -35,3 +35,6 @@ Thumbs.db
 
 # Certificates
 *.pem
+
+# Generated Prisma client
+packages/database/src/generated/

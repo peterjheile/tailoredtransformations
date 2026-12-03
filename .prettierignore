@@ -6,3 +6,8 @@ build
 coverage
 out
 pnpm-lock.yaml
+
+packages/database/src/generated/
+
+# Generated Next.js types
+**/next-env.d.ts
