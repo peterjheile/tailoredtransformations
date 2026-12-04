@@ -3,6 +3,7 @@ import { prismaAdapter } from 'better-auth/adapters/prisma';
 import type { PrismaClient } from '@tailoredtransformations/database';
 import type { EmailService } from '../email/email.service.js';
 import { createAuthOptions } from './auth.options.js';
+import { APIError, createAuthMiddleware } from 'better-auth/api';
 
 interface AuthConfig {
   secret: string;
@@ -53,5 +54,66 @@ export function createAuth(
           }
         : undefined,
     },
+
+    hooks: {
+      before: createAuthMiddleware(async (ctx) => {
+        if (emailService && ctx.path?.startsWith('/admin/')) {
+          throw new APIError('FORBIDDEN', {
+            message: 'Administrative authentication endpoints are disabled.',
+          });
+        }
+      }),
+      after: createAuthMiddleware(async (ctx) => {
+        const isVerification = ctx.path === '/two-factor/verify-totp';
+
+        const isDisabling = ctx.path === '/two-factor/disable';
+
+        if (!isVerification && !isDisabling) {
+          return;
+        }
+
+        const previousSession = ctx.context.session;
+        const newSession = ctx.context.newSession;
+
+        if (!previousSession || !newSession) {
+          return;
+        }
+
+        if (previousSession.user.id !== newSession.user.id) {
+          return;
+        }
+
+        if (previousSession.session.token === newSession.session.token) {
+          return;
+        }
+
+        await prisma.session.deleteMany({
+          where: {
+            userId: newSession.user.id,
+            token: {
+              not: newSession.session.token,
+            },
+          },
+        });
+      }),
+    },
+
+    // disabledPaths: [
+    //   '/admin/create-user',
+    //   '/admin/update-user',
+    //   '/admin/set-role',
+    //   '/admin/set-user-password',
+    //   '/admin/remove-user',
+    //   '/admin/list-users',
+    //   '/admin/list-user-sessions',
+    //   '/admin/revoke-user-session',
+    //   '/admin/revoke-user-sessions',
+    //   '/admin/ban-user',
+    //   '/admin/unban-user',
+    //   '/admin/impersonate-user',
+    //   '/admin/stop-impersonating',
+    //   '/admin/has-permission',
+    //   '/admin/get-user',
+    // ],
   });
 }

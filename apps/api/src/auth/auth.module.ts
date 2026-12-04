@@ -36,6 +36,7 @@ import { AdminGuard } from './guards/admin.guard.js';
     }),
   ],
   providers: [AdminGuard],
+  controllers: [],
   exports: [BetterAuthModule, AdminGuard],
 })
 export class AuthModule {}
