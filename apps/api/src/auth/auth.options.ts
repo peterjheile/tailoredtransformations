@@ -1,4 +1,4 @@
-import { admin } from 'better-auth/plugins';
+import { admin, twoFactor } from 'better-auth/plugins';
 
 export function createAuthOptions() {
   return {
@@ -25,6 +25,21 @@ export function createAuthOptions() {
       admin({
         defaultRole: 'user',
         adminRoles: ['admin'],
+      }),
+      twoFactor({
+        issuer: 'Tailored Transformations',
+        skipVerificationOnEnable: false,
+
+        totpOptions: {
+          digits: 6,
+          period: 30,
+        },
+
+        backupCodeOptions: {
+          amount: 10,
+          length: 10,
+          storeBackupCodes: 'encrypted',
+        },
       }),
     ],
   };

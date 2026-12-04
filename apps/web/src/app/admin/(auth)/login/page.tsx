@@ -15,17 +15,24 @@ export default function LoginPage() {
 
   async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
+
     setError('');
     setIsLoading(true);
 
     try {
-      const { error } = await authClient.signIn.email({
+      const { data, error } = await authClient.signIn.email({
         email,
         password,
       });
 
       if (error) {
-        setError(error.message || 'Unable to Sign In');
+        setError(error.message || 'Unable to sign in.');
+        return;
+      }
+
+      if (data && 'twoFactorRedirect' in data && data.twoFactorRedirect) {
+        router.replace('/admin/two-factor');
+        return;
       }
 
       router.replace('/admin');

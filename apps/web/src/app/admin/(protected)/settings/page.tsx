@@ -2,6 +2,7 @@ import { Suspense } from 'react';
 import { requireAdmin } from '@/lib/auth-server';
 import AuthLoading from '@/components/auth/auth-loading';
 import ChangePasswordForm from '@/components/auth/change-password-form';
+import TwoFactorSettings from '@/components/auth/two-factor-settings';
 
 async function SettingsContent() {
   const { user } = await requireAdmin();
@@ -20,6 +21,10 @@ async function SettingsContent() {
 
       <section className="border-t pt-6">
         <ChangePasswordForm />
+      </section>
+
+      <section className="border-t pt-6">
+        <TwoFactorSettings enabled={user.twoFactorEnabled ?? false} />
       </section>
     </main>
   );
