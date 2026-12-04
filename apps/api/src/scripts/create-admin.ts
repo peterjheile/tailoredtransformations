@@ -30,6 +30,7 @@ async function main() {
       secret,
       baseURL,
       trustedOrigins: [frontendURL],
+      allowAdminEndpoints: true,
     });
 
     const result = await auth.api.createUser({

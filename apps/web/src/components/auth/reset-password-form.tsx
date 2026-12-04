@@ -5,6 +5,8 @@ import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { authClient } from '@/lib/auth-client';
 
+import { MIN_PASSWORD_LENGTH, MAX_PASSWORD_LENGTH } from '@/lib/auth.constants';
+
 export default function ResetPasswordForm() {
   const searchParams = useSearchParams();
 
@@ -27,8 +29,10 @@ export default function ResetPasswordForm() {
       return;
     }
 
-    if (password.length < 8) {
-      setError('Password must contain at least 8 characters.');
+    if (password.length < MIN_PASSWORD_LENGTH || password.length > MAX_PASSWORD_LENGTH) {
+      setError(
+        `Password must contain between ${MIN_PASSWORD_LENGTH} and ${MAX_PASSWORD_LENGTH} characters.`,
+      );
       return;
     }
 
@@ -104,7 +108,8 @@ export default function ResetPasswordForm() {
         autoComplete="new-password"
         value={password}
         onChange={(event) => setPassword(event.target.value)}
-        minLength={8}
+        minLength={MIN_PASSWORD_LENGTH}
+        maxLength={MAX_PASSWORD_LENGTH}
         className="rounded-md border p-3"
         required
       />

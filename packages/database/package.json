@@ -19,7 +19,8 @@
     "db:validate": "prisma validate",
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
-    "db:studio": "prisma studio"
+    "db:studio": "prisma studio",
+    "db:test:deploy": "prisma migrate deploy --config prisma.test.config.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

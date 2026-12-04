@@ -29,6 +29,8 @@ import { AdminGuard } from './guards/admin.guard.js';
             secret: config.getOrThrow<string>('BETTER_AUTH_SECRET'),
             baseURL: config.getOrThrow<string>('BETTER_AUTH_URL'),
             trustedOrigins: [config.getOrThrow<string>('FRONTEND_URL')],
+            allowAdminEndpoints: false,
+            rateLimitEnabled: config.get<string>('NODE_ENV') !== 'test',
           },
           emailService,
         ),

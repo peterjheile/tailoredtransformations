@@ -9,6 +9,8 @@ interface AuthConfig {
   secret: string;
   baseURL: string;
   trustedOrigins: string[];
+  allowAdminEndpoints?: boolean;
+  rateLimitEnabled?: boolean;
 }
 
 export function createAuth(
@@ -20,6 +22,11 @@ export function createAuth(
 
   return betterAuth({
     ...options,
+
+    rateLimit: {
+      ...options.rateLimit,
+      enabled: config.rateLimitEnabled ?? true,
+    },
 
     secret: config.secret,
     baseURL: config.baseURL,
@@ -57,7 +64,10 @@ export function createAuth(
 
     hooks: {
       before: createAuthMiddleware(async (ctx) => {
-        if (emailService && ctx.path?.startsWith('/admin/')) {
+        if (
+          config.allowAdminEndpoints !== true &&
+          ctx.path?.startsWith('/admin/')
+        ) {
           throw new APIError('FORBIDDEN', {
             message: 'Administrative authentication endpoints are disabled.',
           });

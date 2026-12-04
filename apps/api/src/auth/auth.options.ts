@@ -9,6 +9,8 @@ export function createAuthOptions() {
     emailAndPassword: {
       enabled: true,
       disableSignUp: true,
+      minPasswordLength: 12,
+      maxPasswordLength: 128,
     },
 
     session: {
@@ -42,5 +44,45 @@ export function createAuthOptions() {
         },
       }),
     ],
+
+    rateLimit: {
+      enabled: true,
+      storage: 'memory' as const,
+
+      window: 60,
+      max: 100,
+
+      customRules: {
+        '/sign-in/email': {
+          window: 60,
+          max: 5,
+        },
+
+        '/request-password-reset': {
+          window: 300,
+          max: 3,
+        },
+
+        '/reset-password': {
+          window: 60,
+          max: 5,
+        },
+
+        '/change-password': {
+          window: 60,
+          max: 5,
+        },
+
+        '/two-factor/verify-totp': {
+          window: 60,
+          max: 5,
+        },
+
+        '/two-factor/verify-backup-code': {
+          window: 60,
+          max: 5,
+        },
+      },
+    },
   };
 }

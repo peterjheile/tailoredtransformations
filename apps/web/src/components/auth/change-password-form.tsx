@@ -3,6 +3,8 @@
 import { useState, type FormEvent } from 'react';
 import { authClient } from '@/lib/auth-client';
 
+import { MIN_PASSWORD_LENGTH, MAX_PASSWORD_LENGTH } from '@/lib/auth.constants';
+
 export default function ChangePasswordForm() {
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
@@ -18,8 +20,10 @@ export default function ChangePasswordForm() {
     setError('');
     setIsSuccess(false);
 
-    if (newPassword.length < 8) {
-      setError('Password must contain at least 8 characters.');
+    if (newPassword.length < MIN_PASSWORD_LENGTH || newPassword.length > MAX_PASSWORD_LENGTH) {
+      setError(
+        `Password must contain between ${MIN_PASSWORD_LENGTH} and ${MAX_PASSWORD_LENGTH} characters.`,
+      );
       return;
     }
 
@@ -82,7 +86,8 @@ export default function ChangePasswordForm() {
         autoComplete="new-password"
         value={newPassword}
         onChange={(event) => setNewPassword(event.target.value)}
-        minLength={8}
+        minLength={MIN_PASSWORD_LENGTH}
+        maxLength={MAX_PASSWORD_LENGTH}
         className="rounded-md border p-3"
         required
       />
