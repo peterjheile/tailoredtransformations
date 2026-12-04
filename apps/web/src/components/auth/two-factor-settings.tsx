@@ -7,9 +7,10 @@ import { authClient } from '@/lib/auth-client';
 
 interface TwoFactorSettingsProps {
   enabled: boolean;
+  required?: boolean;
 }
 
-export default function TwoFactorSettings({ enabled }: TwoFactorSettingsProps) {
+export default function TwoFactorSettings({ enabled, required = false }: TwoFactorSettingsProps) {
   const router = useRouter();
 
   const [password, setPassword] = useState('');
@@ -19,6 +20,8 @@ export default function TwoFactorSettings({ enabled }: TwoFactorSettingsProps) {
   const [backupCodes, setBackupCodes] = useState<string[]>([]);
 
   const [step, setStep] = useState<'initial' | 'verify' | 'complete'>('initial');
+
+  const [managementAction, setManagementAction] = useState<'disable' | 'regenerate' | null>(null);
 
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -55,6 +58,68 @@ export default function TwoFactorSettings({ enabled }: TwoFactorSettingsProps) {
     }
   }
 
+  async function handleDisable(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    setError('');
+    setIsLoading(true);
+
+    try {
+      const { error } = await authClient.twoFactor.disable({
+        password,
+      });
+
+      if (error) {
+        setError(error.message || 'Unable to disable two-factor authentication.');
+        return;
+      }
+
+      setPassword('');
+      setBackupCodes([]);
+      setTotpURI('');
+      setManagementAction(null);
+      setStep('initial');
+
+      router.refresh();
+    } catch {
+      setError('Something went wrong. Please try again.');
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
+  async function handleRegenerate(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    setError('');
+    setIsLoading(true);
+
+    try {
+      const { data, error } = await authClient.twoFactor.generateBackupCodes({
+        password,
+      });
+
+      if (error) {
+        setError(error.message || 'Unable to generate backup codes.');
+        return;
+      }
+
+      if (!data?.backupCodes) {
+        setError('Unable to retrieve backup codes.');
+        return;
+      }
+
+      setBackupCodes(data.backupCodes);
+      setPassword('');
+      setManagementAction(null);
+      setStep('complete');
+    } catch {
+      setError('Something went wrong. Please try again.');
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
   async function handleVerify(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
 
@@ -82,7 +147,9 @@ export default function TwoFactorSettings({ enabled }: TwoFactorSettingsProps) {
       setTotpURI('');
       setStep('complete');
 
-      router.refresh();
+      if (!required) {
+        router.refresh();
+      }
     } catch {
       setError('Something went wrong. Please try again.');
     } finally {
@@ -93,7 +160,18 @@ export default function TwoFactorSettings({ enabled }: TwoFactorSettingsProps) {
   function handleComplete() {
     setBackupCodes([]);
     setStep('initial');
+
+    if (required) {
+      router.replace('/admin');
+    }
+
     router.refresh();
+  }
+
+  function handleManagementAction(action: 'disable' | 'regenerate' | null) {
+    setPassword('');
+    setError('');
+    setManagementAction(action);
   }
 
   return (
@@ -101,7 +179,83 @@ export default function TwoFactorSettings({ enabled }: TwoFactorSettingsProps) {
       <h2 className="text-xl font-semibold">Two-Factor Authentication</h2>
 
       {step === 'initial' && enabled && (
-        <p className="text-sm text-green-600">Two-factor authentication is enabled.</p>
+        <div className="flex flex-col gap-4">
+          <p className="text-sm text-green-600">Two-factor authentication is enabled.</p>
+
+          {!managementAction && (
+            <div className="flex flex-col gap-3">
+              <button
+                type="button"
+                onClick={() => handleManagementAction('regenerate')}
+                className="rounded-md border p-3"
+              >
+                Generate new backup codes
+              </button>
+
+              <button
+                type="button"
+                onClick={() => handleManagementAction('disable')}
+                className="rounded-md bg-red-600 p-3 text-white"
+              >
+                Disable two-factor authentication
+              </button>
+            </div>
+          )}
+
+          {managementAction && (
+            <form
+              onSubmit={managementAction === 'disable' ? handleDisable : handleRegenerate}
+              className="flex flex-col gap-4"
+            >
+              <h3 className="font-semibold">
+                {managementAction === 'disable'
+                  ? 'Disable two-factor authentication'
+                  : 'Generate new backup codes'}
+              </h3>
+
+              <p className="text-sm">
+                {managementAction === 'disable'
+                  ? 'Disabling two-factor authentication will reduce the security of your account.'
+                  : 'Generating new backup codes will invalidate all of your existing backup codes.'}
+              </p>
+
+              <label htmlFor="management-password">Current password</label>
+
+              <input
+                id="management-password"
+                type="password"
+                autoComplete="current-password"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                className="rounded-md border p-3"
+                required
+              />
+
+              <button
+                type="submit"
+                disabled={isLoading}
+                className={`rounded-md p-3 text-white disabled:opacity-50 ${
+                  managementAction === 'disable' ? 'bg-red-600' : 'bg-blue-600'
+                }`}
+              >
+                {isLoading
+                  ? 'Processing...'
+                  : managementAction === 'disable'
+                    ? 'Confirm and disable'
+                    : 'Generate backup codes'}
+              </button>
+
+              <button
+                type="button"
+                disabled={isLoading}
+                onClick={() => handleManagementAction(null)}
+                className="text-sm underline"
+              >
+                Cancel
+              </button>
+            </form>
+          )}
+        </div>
       )}
 
       {step === 'initial' && !enabled && (
@@ -171,7 +325,7 @@ export default function TwoFactorSettings({ enabled }: TwoFactorSettingsProps) {
       {step === 'complete' && (
         <div className="flex flex-col gap-4">
           <p role="status" className="text-green-600">
-            Two-factor authentication has been enabled.
+            Your backup codes are ready.
           </p>
 
           <h3 className="font-semibold">Backup codes</h3>

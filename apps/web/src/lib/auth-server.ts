@@ -40,7 +40,7 @@ export const getSession = cache(async (): Promise<Session | null> => {
   return response.json();
 });
 
-export async function requireAdmin() {
+export async function requireAdminRole() {
   const session = await getSession();
 
   if (!session) {
@@ -49,6 +49,16 @@ export async function requireAdmin() {
 
   if (session.user.role !== 'admin') {
     redirect('/admin/unauthorized');
+  }
+
+  return session;
+}
+
+export async function requireAdmin() {
+  const session = await requireAdminRole();
+
+  if (session.user.twoFactorEnabled !== true) {
+    redirect('/admin/setup-two-factor');
   }
 
   return session;

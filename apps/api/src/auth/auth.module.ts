@@ -9,6 +9,8 @@ import { EmailService } from '../email/email.service.js';
 
 import { createAuth } from './auth.js';
 
+import { AdminGuard } from './guards/admin.guard.js';
+
 @Module({
   imports: [
     BetterAuthModule.forRootAsync({
@@ -33,6 +35,7 @@ import { createAuth } from './auth.js';
       }),
     }),
   ],
-  exports: [BetterAuthModule],
+  providers: [AdminGuard],
+  exports: [BetterAuthModule, AdminGuard],
 })
 export class AuthModule {}
