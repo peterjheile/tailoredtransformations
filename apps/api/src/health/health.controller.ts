@@ -1,10 +1,12 @@
 import { Controller, Get, ServiceUnavailableException } from '@nestjs/common';
 import { DatabaseService } from '../database/database.service.js';
+import { AllowAnonymous } from '@thallesp/nestjs-better-auth';
 
 @Controller('health')
 export class HealthController {
   constructor(private readonly database: DatabaseService) {}
 
+  @AllowAnonymous()
   @Get()
   async check() {
     try {
