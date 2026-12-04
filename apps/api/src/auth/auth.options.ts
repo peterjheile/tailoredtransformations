@@ -11,6 +11,16 @@ export function createAuthOptions() {
       disableSignUp: true,
     },
 
+    session: {
+      expiresIn: 60 * 60 * 24,
+      disableSessionRefresh: true,
+      freshAge: 60 * 15,
+
+      cookieCache: {
+        enabled: false,
+      },
+    },
+
     plugins: [
       admin({
         defaultRole: 'user',

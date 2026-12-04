@@ -3,6 +3,7 @@
 import { useState, type SubmitEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { authClient } from '@/lib/auth-client';
+import Link from 'next/link';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -76,6 +77,10 @@ export default function LoginPage() {
         >
           {isLoading ? 'Signing in...' : 'Sign in'}
         </button>
+
+        <Link href="/admin/forgot-password" className="text-sm underline">
+          Forgot password?
+        </Link>
       </form>
     </main>
   );

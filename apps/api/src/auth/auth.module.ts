@@ -4,24 +4,35 @@ import { AuthModule as BetterAuthModule } from '@thallesp/nestjs-better-auth';
 
 import { DatabaseModule } from '../database/database.module.js';
 import { DatabaseService } from '../database/database.service.js';
+import { EmailModule } from '../email/email.module.js';
+import { EmailService } from '../email/email.service.js';
+
 import { createAuth } from './auth.js';
-import { AuthController } from './auth.controller.js';
 
 @Module({
   imports: [
     BetterAuthModule.forRootAsync({
-      imports: [DatabaseModule],
-      inject: [DatabaseService, ConfigService],
-      useFactory: (database: DatabaseService, config: ConfigService) => ({
-        auth: createAuth(database.client, {
-          secret: config.getOrThrow<string>('BETTER_AUTH_SECRET'),
-          baseURL: config.getOrThrow<string>('BETTER_AUTH_URL'),
-          trustedOrigins: [config.getOrThrow<string>('FRONTEND_URL')],
-        }),
+      imports: [DatabaseModule, EmailModule],
+
+      inject: [DatabaseService, ConfigService, EmailService],
+
+      useFactory: (
+        database: DatabaseService,
+        config: ConfigService,
+        emailService: EmailService,
+      ) => ({
+        auth: createAuth(
+          database.client,
+          {
+            secret: config.getOrThrow<string>('BETTER_AUTH_SECRET'),
+            baseURL: config.getOrThrow<string>('BETTER_AUTH_URL'),
+            trustedOrigins: [config.getOrThrow<string>('FRONTEND_URL')],
+          },
+          emailService,
+        ),
       }),
     }),
   ],
   exports: [BetterAuthModule],
-  controllers: [AuthController],
 })
 export class AuthModule {}
