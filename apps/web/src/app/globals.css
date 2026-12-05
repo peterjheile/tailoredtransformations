@@ -1,26 +1,521 @@
-@import 'tailwindcss';
+/* ==========================================================================
+   Tailored Transformations: design tokens + global styles
+   --------------------------------------------------------------------------
+   Palette "Morning": light linen grounds, deep spruce for trust and growth,
+   a soft apricot glow for warmth and emphasis, teal-slate ink for text.
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+   Single source of truth for colour, type, spacing, radius, shadow & motion.
+   Components use semantic utilities only (bg-background, text-primary,
+   text-brand, py-section, shadow-card, ease-brand ...). Never hex, rgb or
+   font names inside components.
+
+   Layers
+   1. Brand scales  (@theme static)  spruce / apricot / stone / ink
+   2. Semantic vars (:root / .dark)  shadcn/ui names + brand extras
+   3. Tailwind map  (@theme inline)  exposes semantic vars as utilities
+   4. Base styles   (@layer base)
+   ========================================================================== */
+
+@import 'tailwindcss';
+@import 'tw-animate-css'; /* installed by `npx shadcn@latest init` */
+
+@custom-variant dark (&:is(.dark *));
+
+/* --------------------------------------------------------------------------
+   1. BRAND SCALES (raw palette, OKLCH)
+   spruce  = primary: steady, growing, trustworthy
+   apricot = highlight: warmth, the human side of coaching
+   stone   = warm light neutrals (grounds, borders)
+   ink     = cool teal-slate darks (text, dark mode)
+   Prefer semantic tokens in components; use a scale step only for
+   one-off decorative work (e.g. an illustration).
+   -------------------------------------------------------------------------- */
+@theme static {
+  /* spruce */
+  --color-spruce-50: oklch(0.975 0.014 185); /* #edfaf8 */
+  --color-spruce-100: oklch(0.945 0.028 185); /* #d9f3ef */
+  --color-spruce-200: oklch(0.895 0.05 185); /* #b8e8e1 */
+  --color-spruce-300: oklch(0.82 0.075 185); /* #8bd4ca */
+  --color-spruce-400: oklch(0.73 0.09 185); /* #5ebaaf */
+  --color-spruce-500: oklch(0.63 0.095 185); /* #349c91 */
+  --color-spruce-600: oklch(0.54 0.09 185); /* #167f75 */
+  --color-spruce-700: oklch(0.46 0.08 185); /* #04665e */
+  --color-spruce-800: oklch(0.39 0.068 185); /* #02514a */
+  --color-spruce-900: oklch(0.32 0.054 185); /* #043c36 */
+  --color-spruce-950: oklch(0.25 0.04 185); /* #042824 */
+  /* apricot */
+  --color-apricot-50: oklch(0.98 0.014 58); /* #fff6ef */
+  --color-apricot-100: oklch(0.955 0.03 58); /* #ffecdd */
+  --color-apricot-200: oklch(0.91 0.06 58); /* #ffd8bb */
+  --color-apricot-300: oklch(0.85 0.095 58); /* #fdbf90 */
+  --color-apricot-400: oklch(0.79 0.12 58); /* #f4a76a */
+  --color-apricot-500: oklch(0.72 0.13 58); /* #e18e4b */
+  --color-apricot-600: oklch(0.62 0.125 58); /* #bd712e */
+  --color-apricot-700: oklch(0.53 0.11 58); /* #9a5920 */
+  --color-apricot-800: oklch(0.45 0.09 58); /* #7a471b */
+  --color-apricot-900: oklch(0.37 0.07 58); /* #5b3516 */
+  --color-apricot-950: oklch(0.29 0.05 58); /* #3e2510 */
+  /* stone */
+  --color-stone-50: oklch(0.988 0.004 85); /* #fcfbf8 */
+  --color-stone-100: oklch(0.972 0.006 85); /* #f8f5f1 */
+  --color-stone-200: oklch(0.945 0.008 85); /* #efece7 */
+  --color-stone-300: oklch(0.905 0.01 85); /* #e3dfd8 */
+  --color-stone-400: oklch(0.84 0.011 85); /* #cecac3 */
+  --color-stone-500: oklch(0.74 0.011 85); /* #aeaaa3 */
+  --color-stone-600: oklch(0.62 0.011 85); /* #89867f */
+  --color-stone-700: oklch(0.52 0.01 85); /* #6b6963 */
+  --color-stone-800: oklch(0.42 0.009 85); /* #4f4d48 */
+  --color-stone-900: oklch(0.33 0.008 85); /* #373531 */
+  --color-stone-950: oklch(0.25 0.007 85); /* #23211e */
+  /* ink */
+  --color-ink-50: oklch(0.97 0.005 215); /* #f2f6f7 */
+  --color-ink-100: oklch(0.93 0.008 215); /* #e2e9eb */
+  --color-ink-200: oklch(0.86 0.012 215); /* #c9d3d6 */
+  --color-ink-300: oklch(0.76 0.016 215); /* #a6b4b7 */
+  --color-ink-400: oklch(0.64 0.02 215); /* #7f9094 */
+  --color-ink-500: oklch(0.53 0.022 215); /* #5e6f74 */
+  --color-ink-600: oklch(0.44 0.024 215); /* #44565b */
+  --color-ink-700: oklch(0.37 0.024 215); /* #314348 */
+  --color-ink-800: oklch(0.3 0.022 215); /* #213135 */
+  --color-ink-900: oklch(0.24 0.02 215); /* #142225 */
+  --color-ink-950: oklch(0.19 0.016 215); /* #0b1618 */
+
+  /* Status hues (used only through semantic tokens below) */
+  --color-danger-light: oklch(0.55 0.2 25); /* #cc272e */
+  --color-danger-dark: oklch(0.68 0.18 25); /* #f3625d */
+  --color-success-light: oklch(0.52 0.12 155); /* #187c49 */
+  --color-success-dark: oklch(0.75 0.13 155); /* #62c689 */
+  --color-warning-light: oklch(0.55 0.12 70); /* #9d6300 */
+  --color-warning-dark: oklch(0.82 0.13 80); /* #f0ba59 */
 }
 
+/* --------------------------------------------------------------------------
+   2a. SEMANTIC TOKENS: LIGHT (default)
+   Contrast ratios (WCAG 2.x) noted for every text pair. AA = 4.5 text, 3.0 UI.
+   -------------------------------------------------------------------------- */
+:root {
+  --radius: 0.75rem;
+
+  /* Surfaces */
+  --background: var(--color-stone-50); /* warm linen white */
+  --foreground: var(--color-ink-900); /* 15.8:1 */
+  --card: oklch(1 0 0);
+  --card-foreground: var(--color-ink-900); /* 16.3:1 */
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--color-ink-900);
+
+  /* Actions */
+  --primary: var(--color-spruce-700); /* main CTA */
+  --primary-foreground: oklch(1 0 0); /* 6.9:1 */
+  --secondary: var(--color-stone-200);
+  --secondary-foreground: var(--color-ink-900); /* 13.9:1 */
+
+  /* Quiet UI */
+  --muted: var(--color-stone-100);
+  --muted-foreground: var(--color-ink-600); /* 7.1:1 on muted, 7.4:1 on bg */
+  --accent: var(--color-spruce-50); /* hover/selected rows, menu items */
+  --accent-foreground: var(--color-spruce-800); /* 8.6:1 */
+
+  /* Feedback */
+  --destructive: var(--color-danger-light);
+  --destructive-foreground: oklch(1 0 0); /* 5.4:1 */
+  --success: var(--color-success-light); /* 5.1:1 as text on bg */
+  --success-foreground: oklch(1 0 0);
+  --warning: var(--color-warning-light); /* 4.8:1 as text on bg */
+  --warning-foreground: oklch(1 0 0);
+
+  /* Lines & focus */
+  --border: var(--color-stone-300); /* decorative dividers */
+  --input: var(--color-stone-600); /* form field outline: 3.5:1 */
+  --ring: var(--color-spruce-500); /* focus ring: 3.2:1 */
+
+  /* Brand extras */
+  --brand: var(--color-spruce-700); /* links, eyebrows, icons: 6.6:1 */
+  --brand-foreground: oklch(1 0 0);
+  --brand-subtle: var(--color-spruce-50); /* tinted panels, badges */
+  --brand-subtle-foreground: var(--color-spruce-800); /* 8.6:1 */
+  --highlight: var(--color-apricot-400); /* fills, underlines, dots; never as text */
+  --highlight-foreground: var(--color-ink-950); /* text on highlight fill: 9.3:1 */
+  --highlight-text: var(--color-apricot-700); /* apricot as text: 5.3:1 */
+  --highlight-subtle: var(--color-apricot-100); /* warm panels, quote blocks */
+  --highlight-subtle-foreground: var(--color-apricot-800); /* 6.7:1 */
+
+  /* Tint band: soft spruce sections to break up long pages */
+  --tint: var(--color-spruce-50);
+  --tint-foreground: var(--color-ink-900);
+
+  /* Inverse band: deep spruce footer / closing CTA inside the light site */
+  --inverse: var(--color-spruce-950);
+  --inverse-foreground: var(--color-stone-50); /* 15.2:1 */
+  --inverse-muted-foreground: var(--color-spruce-200); /* 11.7:1 */
+  --inverse-brand: var(--color-apricot-300); /* 9.8:1 */
+  --inverse-border: oklch(1 0 0 / 0.14);
+
+  /* Gradients */
+  --gradient-brand: linear-gradient(
+    135deg,
+    var(--color-spruce-500) 0%,
+    var(--color-spruce-700) 100%
+  );
+  --gradient-dawn: linear-gradient(
+    120deg,
+    var(--color-apricot-100) 0%,
+    var(--color-stone-50) 45%,
+    var(--color-spruce-50) 100%
+  );
+  --gradient-hero:
+    radial-gradient(90% 70% at 90% 0%, oklch(0.91 0.06 58 / 0.55) 0%, transparent 60%),
+    radial-gradient(70% 60% at 0% 100%, oklch(0.945 0.028 185 / 0.8) 0%, transparent 60%),
+    var(--color-stone-50);
+
+  /* Elevation: ink-tinted, soft */
+  --elevation-xs: 0 1px 2px oklch(0.24 0.02 215 / 0.05);
+  --elevation-sm: 0 1px 2px oklch(0.24 0.02 215 / 0.05), 0 2px 6px oklch(0.24 0.02 215 / 0.05);
+  --elevation-md: 0 2px 4px oklch(0.24 0.02 215 / 0.04), 0 10px 28px oklch(0.24 0.02 215 / 0.07);
+  --elevation-lg: 0 4px 8px oklch(0.24 0.02 215 / 0.04), 0 24px 56px oklch(0.24 0.02 215 / 0.1);
+  --elevation-glow: 0 0 0 1px oklch(0.63 0.095 185 / 0.25), 0 10px 32px oklch(0.63 0.095 185 / 0.2);
+
+  /* Charts (admin) */
+  --chart-1: var(--color-spruce-600);
+  --chart-2: var(--color-apricot-500);
+  --chart-3: var(--color-spruce-300);
+  --chart-4: var(--color-ink-500);
+  --chart-5: var(--color-apricot-300);
+
+  /* Sidebar (admin) */
+  --sidebar: var(--color-stone-100);
+  --sidebar-foreground: var(--color-ink-900);
+  --sidebar-primary: var(--color-spruce-700);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: var(--color-stone-200);
+  --sidebar-accent-foreground: var(--color-ink-900);
+  --sidebar-border: var(--color-stone-300);
+  --sidebar-ring: var(--color-spruce-500);
+
+  /* Layout */
+  --header-height: 4.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   2b. SEMANTIC TOKENS: DARK (.dark on <html>)
+   Same idea at night: ink ground, luminous spruce, apricot glow.
+   -------------------------------------------------------------------------- */
+.dark {
+  --background: var(--color-ink-950);
+  --foreground: var(--color-stone-100); /* 16.9:1 */
+  --card: var(--color-ink-900);
+  --card-foreground: var(--color-stone-100); /* 15.0:1 */
+  --popover: var(--color-ink-900);
+  --popover-foreground: var(--color-stone-100);
+
+  --primary: var(--color-spruce-300);
+  --primary-foreground: var(--color-ink-950); /* 10.8:1 */
+  --secondary: var(--color-ink-800);
+  --secondary-foreground: var(--color-stone-100); /* 12.4:1 */
+
+  --muted: var(--color-ink-800);
+  --muted-foreground: var(--color-ink-300); /* 6.3:1 on muted, 8.6:1 on bg */
+  --accent: var(--color-ink-800);
+  --accent-foreground: var(--color-spruce-200); /* 10.1:1 */
+
+  --destructive: var(--color-danger-dark);
+  --destructive-foreground: var(--color-ink-950); /* 5.9:1 */
+  --success: var(--color-success-dark); /* 8.7:1 */
+  --success-foreground: var(--color-ink-950);
+  --warning: var(--color-warning-dark); /* 10.4:1 */
+  --warning-foreground: var(--color-ink-950);
+
+  --border: oklch(1 0 0 / 0.1);
+  --input: var(--color-ink-400); /* 4.9:1 on card */
+  --ring: var(--color-spruce-400); /* 8.0:1 */
+
+  --brand: var(--color-spruce-300); /* 10.8:1 on bg, 9.6:1 on card */
+  --brand-foreground: var(--color-ink-950);
+  --brand-subtle: oklch(0.63 0.095 185 / 0.16);
+  --brand-subtle-foreground: var(--color-spruce-200);
+  --highlight: var(--color-apricot-400);
+  --highlight-foreground: var(--color-ink-950);
+  --highlight-text: var(--color-apricot-300); /* 11.4:1 */
+  --highlight-subtle: oklch(0.79 0.12 58 / 0.14);
+  --highlight-subtle-foreground: var(--color-apricot-200);
+
+  --tint: var(--color-ink-900);
+  --tint-foreground: var(--color-stone-100);
+
+  --inverse: var(--color-spruce-950);
+  --inverse-foreground: var(--color-stone-50);
+  --inverse-muted-foreground: var(--color-spruce-200);
+  --inverse-brand: var(--color-apricot-300);
+  --inverse-border: oklch(1 0 0 / 0.12);
+
+  --gradient-dawn: linear-gradient(
+    120deg,
+    oklch(0.45 0.09 58 / 0.35) 0%,
+    var(--color-ink-950) 50%,
+    oklch(0.39 0.068 185 / 0.45) 100%
+  );
+  --gradient-hero:
+    radial-gradient(90% 70% at 90% 0%, oklch(0.45 0.09 58 / 0.35) 0%, transparent 60%),
+    radial-gradient(70% 60% at 0% 100%, oklch(0.39 0.068 185 / 0.45) 0%, transparent 60%),
+    var(--color-ink-950);
+
+  --elevation-xs: 0 1px 2px oklch(0 0 0 / 0.3);
+  --elevation-sm: 0 1px 2px oklch(0 0 0 / 0.3), 0 2px 6px oklch(0 0 0 / 0.25);
+  --elevation-md: 0 2px 4px oklch(0 0 0 / 0.3), 0 10px 28px oklch(0 0 0 / 0.35);
+  --elevation-lg: 0 4px 8px oklch(0 0 0 / 0.3), 0 24px 56px oklch(0 0 0 / 0.45);
+  --elevation-glow: 0 0 0 1px oklch(0.82 0.075 185 / 0.3), 0 10px 32px oklch(0.82 0.075 185 / 0.18);
+
+  --chart-1: var(--color-spruce-300);
+  --chart-2: var(--color-apricot-300);
+  --chart-3: var(--color-spruce-500);
+  --chart-4: var(--color-ink-300);
+  --chart-5: var(--color-apricot-500);
+
+  --sidebar: var(--color-ink-900);
+  --sidebar-foreground: var(--color-stone-100);
+  --sidebar-primary: var(--color-spruce-300);
+  --sidebar-primary-foreground: var(--color-ink-950);
+  --sidebar-accent: var(--color-ink-800);
+  --sidebar-accent-foreground: var(--color-stone-100);
+  --sidebar-border: oklch(1 0 0 / 0.1);
+  --sidebar-ring: var(--color-spruce-400);
+}
+/* --------------------------------------------------------------------------
+   3. TAILWIND MAPPING (semantic → utilities)
+   -------------------------------------------------------------------------- */
 @theme inline {
+  /* Fonts: the variables come from next/font in app/layout.tsx */
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* shadcn/ui colours */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Brand extras */
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-subtle: var(--brand-subtle);
+  --color-brand-subtle-foreground: var(--brand-subtle-foreground);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --color-highlight-text: var(--highlight-text);
+  --color-highlight-subtle: var(--highlight-subtle);
+  --color-highlight-subtle-foreground: var(--highlight-subtle-foreground);
+  --color-tint: var(--tint);
+  --color-tint-foreground: var(--tint-foreground);
+  --color-inverse: var(--inverse);
+  --color-inverse-foreground: var(--inverse-foreground);
+  --color-inverse-muted-foreground: var(--inverse-muted-foreground);
+  --color-inverse-brand: var(--inverse-brand);
+  --color-inverse-border: var(--inverse-border);
+
+  /* Radius */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  /* Shadows → shadow-xs / shadow-sm / shadow-card / shadow-lift / shadow-glow */
+  --shadow-xs: var(--elevation-xs);
+  --shadow-sm: var(--elevation-sm);
+  --shadow-card: var(--elevation-md);
+  --shadow-lift: var(--elevation-lg);
+  --shadow-glow: var(--elevation-glow);
+
+  /* Gradients: use bg-(image:--gradient-brand), bg-(image:--gradient-dawn),
+     bg-(image:--gradient-hero). Defined in :root / .dark above. */
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Static (non-colour) tokens */
+@theme {
+  /* Type scale: fluid between ~375px and ~1440px viewports.
+     Use: text-display, text-h1 ... text-eyebrow. Each carries line-height,
+     tracking and weight so components only pick a step. */
+  --text-display: clamp(3rem, 2rem + 4.2vw, 5.75rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.015em;
+  --text-display--font-weight: 400;
+
+  --text-h1: clamp(2.5rem, 1.9rem + 2.6vw, 4.25rem);
+  --text-h1--line-height: 1.05;
+  --text-h1--letter-spacing: -0.01em;
+  --text-h1--font-weight: 400;
+
+  --text-h2: clamp(2rem, 1.6rem + 1.7vw, 3.125rem);
+  --text-h2--line-height: 1.1;
+  --text-h2--letter-spacing: -0.005em;
+  --text-h2--font-weight: 400;
+
+  --text-h3: clamp(1.375rem, 1.25rem + 0.55vw, 1.75rem);
+  --text-h3--line-height: 1.3;
+  --text-h3--letter-spacing: -0.01em;
+  --text-h3--font-weight: 600;
+
+  --text-h4: 1.25rem;
+  --text-h4--line-height: 1.35;
+  --text-h4--font-weight: 600;
+
+  --text-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --text-lead--line-height: 1.6;
+
+  --text-body: 1rem;
+  --text-body--line-height: 1.7;
+
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.55;
+
+  /* Small tracked label above section titles (use with `uppercase`) */
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1.4;
+  --text-eyebrow--letter-spacing: 0.16em;
+  --text-eyebrow--font-weight: 600;
+
+  /* Section rhythm → py-section, py-section-sm, px-gutter, gap-stack ... */
+  --spacing-section: clamp(4.5rem, 3rem + 6vw, 9rem);
+  --spacing-section-sm: clamp(3rem, 2.25rem + 3vw, 5.5rem);
+  --spacing-gutter: clamp(1.25rem, 0.75rem + 2.2vw, 3rem);
+  --spacing-stack: clamp(1.5rem, 1.2rem + 1.2vw, 2.5rem);
+  --spacing-header: var(--header-height);
+
+  /* Containers → max-w-prose-narrow / max-w-content / max-w-wide */
+  --container-prose-narrow: 40rem;
+  --container-content: 72rem;
+  --container-wide: 84rem;
+
+  /* Motion. Mirror these in src/lib/motion.ts for Motion (it needs JS numbers). */
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1); /* calm, decisive ease-out */
+  --ease-in-out-brand: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1); /* small overshoot, use sparingly */
+
+  --animate-fade-up: fade-up 0.7s var(--ease-brand) both;
+  --animate-fade-in: fade-in 0.5s var(--ease-brand) both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Durations aren't a Tailwind theme namespace; use duration-(--duration-base) */
+:root {
+  --duration-fast: 150ms; /* hovers, toggles */
+  --duration-base: 250ms; /* buttons, menus, popovers */
+  --duration-slow: 450ms; /* drawers, accordions */
+  --duration-reveal: 700ms; /* scroll-in section reveals */
+  --stagger: 80ms; /* delay between staggered children */
+}
+
+/* --------------------------------------------------------------------------
+   4. BASE
+   -------------------------------------------------------------------------- */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-height) + 1rem);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans text-body antialiased;
+    font-feature-settings: 'ss01', 'cv11';
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Serif for the big moments, sans for working headings */
+  h1,
+  h2 {
+    @apply font-display font-normal text-foreground;
+    text-wrap: balance;
+  }
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-sans text-foreground;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    @apply underline-offset-4;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+
+  ::selection {
+    background-color: var(--color-apricot-200);
+    color: var(--color-ink-950);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 }
