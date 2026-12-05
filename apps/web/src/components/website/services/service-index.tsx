@@ -24,24 +24,14 @@ export function ServiceIndex({ content, numberPrefix, services }: Props) {
           <div className="sticky top-[calc(var(--header-height)+3rem)] pt-16">
             <ServiceRail
               label={content.railLabel}
-              items={services.map((s) => ({
-                id: s.slug,
-                number: serviceNumber(s),
-                label: s.shortTitle,
-              }))}
+              items={services.map((s) => ({ id: s.slug, number: serviceNumber(s), label: s.shortTitle }))}
             />
           </div>
         </div>
 
         <div className="flex flex-col lg:col-span-9">
           {services.map((service, i) => (
-            <ServiceEntry
-              key={service.slug}
-              service={service}
-              index={i}
-              content={content}
-              numberPrefix={numberPrefix}
-            />
+            <ServiceEntry key={service.slug} service={service} index={i} content={content} numberPrefix={numberPrefix} />
           ))}
         </div>
       </Container>
@@ -78,23 +68,19 @@ function ServiceEntry({
           icon={service.icon}
           number={`${numberPrefix} ${serviceNumber(service)}`}
           label={service.shortTitle}
+          image={service.image}
+          sizes="(min-width: 1024px) 26vw, (min-width: 768px) 40vw, 90vw"
           className="aspect-[16/10] w-full shadow-card md:aspect-[4/5]"
         />
       </Reveal>
 
       <div className="flex flex-col gap-6 md:order-1 md:col-span-7">
         <Reveal className="flex flex-col gap-4">
-          <p
-            aria-hidden="true"
-            className="font-display text-h3 font-normal text-highlight-text italic"
-          >
+          <p aria-hidden="true" className="font-display text-h3 font-normal text-highlight-text italic">
             {serviceNumber(service)}
           </p>
           <h2 id={titleId} className="text-h2">
-            <Link
-              href={serviceHref(service)}
-              className="text-foreground no-underline transition-colors duration-(--duration-base) hover:text-brand"
-            >
+            <Link href={serviceHref(service)} className="text-foreground no-underline transition-colors duration-(--duration-base) hover:text-brand">
               {service.title}
             </Link>
           </h2>
@@ -103,24 +89,20 @@ function ServiceEntry({
         </Reveal>
 
         <Reveal index={1}>
-          <h3 className="text-eyebrow text-brand uppercase">{service.offerings.heading}</h3>
+          <h3 className="text-eyebrow text-brand uppercase">
+            {service.offerings.heading}
+          </h3>
           <ul className="mt-4 grid gap-x-8 gap-y-2.5 sm:grid-cols-2">
             {service.offerings.items.map((item) => (
               <li key={item} className="flex gap-3 text-small text-foreground">
-                <span
-                  aria-hidden="true"
-                  className="mt-[0.7em] w-4 shrink-0 border-t border-dashed border-brand"
-                />
+                <span aria-hidden="true" className="mt-[0.7em] w-4 shrink-0 border-t border-dashed border-brand" />
                 {item}
               </li>
             ))}
           </ul>
         </Reveal>
 
-        <Reveal
-          index={2}
-          className="flex flex-col gap-5 border-t border-border pt-5 sm:flex-row sm:items-end sm:justify-between"
-        >
+        <Reveal index={2} className="flex flex-col gap-5 border-t border-border pt-5 sm:flex-row sm:items-end sm:justify-between">
           <p className="max-w-md text-small text-muted-foreground">
             <span className="font-semibold text-foreground">{content.forLabel}: </span>
             {service.audience}
@@ -132,10 +114,7 @@ function ServiceEntry({
             <span className="underline decoration-brand/30 underline-offset-4 transition-colors duration-(--duration-fast) group-hover:decoration-brand">
               {content.explorePrefix} {service.shortTitle.toLowerCase()}
             </span>
-            <ArrowRight
-              aria-hidden="true"
-              className="size-4 transition-transform duration-(--duration-base) ease-brand group-hover:translate-x-1"
-            />
+            <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-(--duration-base) ease-brand group-hover:translate-x-1" />
           </Link>
         </Reveal>
       </div>

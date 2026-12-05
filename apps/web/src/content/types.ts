@@ -80,6 +80,12 @@ export type Service = {
   icon: IconName;
   /** Display order (admin-controlled later). */
   order: number;
+  /**
+   * Optional photo shown inside the service's fabric swatch on /services.
+   * Without one, the swatch draws its woven pattern. From the backend this
+   * will be the uploaded file's URL (allow its host in next.config images.remotePatterns).
+   */
+  image?: ImageAsset;
 
   /** Two or three sentences introducing the service. */
   summary: string;
