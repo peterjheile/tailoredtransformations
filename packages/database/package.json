@@ -20,12 +20,14 @@
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
     "db:studio": "prisma studio",
-    "db:test:deploy": "prisma migrate deploy --config prisma.test.config.ts"
+    "db:test:deploy": "prisma migrate deploy --config prisma.test.config.ts",
+    "db:seed": "tsx prisma/seed/seed.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
     "@types/pg": "^8.23.1",
     "prisma": "^7.10.1",
+    "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   },
   "dependencies": {

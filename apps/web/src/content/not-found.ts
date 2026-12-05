@@ -10,7 +10,8 @@ export type NotFoundContent = typeof notFoundPage;
 export const notFoundPage = {
   meta: {
     title: 'Page not found | Tailored Transformations',
-    description: 'This page could not be found. Head back to the home page, browse services or get in touch.',
+    description:
+      'This page could not be found. Head back to the home page, browse services or get in touch.',
   },
 
   hero: {

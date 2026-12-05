@@ -6,13 +6,7 @@ import { QRCodeSVG } from 'qrcode.react';
 import { authClient } from '@/lib/auth-client';
 import { Loader2Icon, ShieldCheckIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import {
-  Field,
-  FieldDescription,
-  FieldError,
-  FieldGroup,
-  FieldLabel,
-} from '@/components/ui/field';
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 
 interface TwoFactorSettingsProps {

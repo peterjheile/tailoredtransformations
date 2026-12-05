@@ -16,13 +16,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import {
-  Field,
-  FieldDescription,
-  FieldError,
-  FieldGroup,
-  FieldLabel,
-} from '@/components/ui/field';
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
 
@@ -100,7 +94,10 @@ export default function ResetPasswordForm() {
         </CardContent>
 
         <CardFooter>
-          <Link href="/admin/login" className={cn(buttonVariants({ size: 'lg' }), 'w-full no-underline')}>
+          <Link
+            href="/admin/login"
+            className={cn(buttonVariants({ size: 'lg' }), 'w-full no-underline')}
+          >
             Return to login
           </Link>
         </CardFooter>

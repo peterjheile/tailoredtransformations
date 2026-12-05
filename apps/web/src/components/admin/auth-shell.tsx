@@ -36,7 +36,10 @@ export function AuthShell({
       </main>
 
       <footer className="flex flex-col items-center gap-2 p-6 text-small text-muted-foreground">
-        <Link href="/" className="inline-flex items-center gap-1.5 no-underline hover:text-foreground">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-1.5 no-underline hover:text-foreground"
+        >
           <ArrowLeftIcon className="size-4" aria-hidden="true" />
           Back to website
         </Link>

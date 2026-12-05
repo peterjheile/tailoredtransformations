@@ -14,7 +14,13 @@ const SEARCH_DURATION = duration.reveal * 3.4;
  * page") searches every quadrant and settles in "You are here". Decorative:
  * the headline carries the message.
  */
-export function ExhibitMatrix({ content, className }: { content: NotFoundContent['exhibit']; className?: string }) {
+export function ExhibitMatrix({
+  content,
+  className,
+}: {
+  content: NotFoundContent['exhibit'];
+  className?: string;
+}) {
   const last = content.quadrants.length - 1;
 
   return (
@@ -23,7 +29,9 @@ export function ExhibitMatrix({ content, className }: { content: NotFoundContent
       className={cn('rounded-2xl bg-card p-6 text-card-foreground shadow-lift sm:p-8', className)}
     >
       <div className="flex flex-col gap-1">
-        <p className="font-mono text-eyebrow font-normal text-muted-foreground uppercase">{content.label}</p>
+        <p className="font-mono text-eyebrow font-normal text-muted-foreground uppercase">
+          {content.label}
+        </p>
         <p className="text-h4 font-semibold">{content.title}</p>
       </div>
 
@@ -87,7 +95,11 @@ export function ExhibitMatrix({ content, className }: { content: NotFoundContent
               className="rounded-full bg-foreground px-2.5 py-0.5 text-small font-semibold whitespace-nowrap text-background"
               initial={{ opacity: 0, y: 4 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: duration.slow, ease: ease.brand, delay: SEARCH_DELAY + SEARCH_DURATION }}
+              transition={{
+                duration: duration.slow,
+                ease: ease.brand,
+                delay: SEARCH_DELAY + SEARCH_DURATION,
+              }}
             >
               {content.dot}
             </motion.span>

@@ -23,7 +23,8 @@ export default function AdminNotFound() {
             <h1 className="font-sans text-h4 font-semibold">Page not found</h1>
           </CardTitle>
           <CardDescription>
-            There is no admin page at this address. The link may be mistyped, or the page may have moved.
+            There is no admin page at this address. The link may be mistyped, or the page may have
+            moved.
           </CardDescription>
         </CardHeader>
         <CardFooter>

@@ -29,8 +29,8 @@ async function SetupTwoFactorContent() {
             <h1 className="font-sans text-h4 font-semibold">Secure your account</h1>
           </CardTitle>
           <CardDescription>
-            Two-factor authentication is required for all administrator accounts. Complete the
-            setup below to access your dashboard.
+            Two-factor authentication is required for all administrator accounts. Complete the setup
+            below to access your dashboard.
           </CardDescription>
         </CardHeader>
 

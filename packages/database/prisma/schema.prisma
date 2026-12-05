@@ -95,3 +95,45 @@ model TwoFactor {
   @@index([userId])
   @@map("twoFactor")
 }
+
+model Service {
+  id          String  @id @default(uuid())
+  slug        String  @unique
+  title       String
+  shortTitle  String
+  tagline     String
+  audience    String
+  icon        String
+  order       Int     @default(0)
+  isPublished Boolean @default(false)
+
+  // Overview
+  summary String
+  fit     String
+
+  // Image
+  imageUrl    String?
+  imageAlt    String?
+  imageWidth  Int?
+  imageHeight Int?
+
+  // Service content
+  needs            String[] @default([])
+  approach         Json     @default("[]")
+  offeringsHeading String
+  offerings        String[] @default([])
+  formats          Json     @default("[]")
+  idealClients     String[] @default([])
+  outcomes         String[] @default([])
+
+  // SEO
+  seoTitle       String
+  seoDescription String
+
+  // Record management
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([isPublished, order])
+  @@map("services")
+}
