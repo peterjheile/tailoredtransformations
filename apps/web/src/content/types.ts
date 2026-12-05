@@ -20,7 +20,10 @@ export type IconName =
   | 'route'
   | 'linkedin'
   | 'mail'
-  | 'phone';
+  | 'phone'
+  | 'map-pin'
+  | 'clock'
+  | 'calendar';
 
 export type Link = {
   label: string;
@@ -43,15 +46,57 @@ export type Cta = Link & {
   icon?: IconName;
 };
 
-/** A service category. Mirrors what the backend will return later. */
+/** One way to engage a service, e.g. a 90-minute strategy session. */
+export type ServiceFormat = {
+  name: string;
+  /** Length or rhythm, e.g. "90 minutes", "Monthly", "6–10 weeks". No prices: the site has no public pricing. */
+  length: string;
+  summary: string;
+  /** Optional short list of what the format includes. */
+  includes?: string[];
+};
+
+/** One step of how the service helps (shown on a tape-measure line). */
+export type ServiceStep = {
+  title: string;
+  body: string;
+};
+
+/**
+ * A service category. Mirrors what the backend will return later, so keep
+ * it plain JSON: strings, numbers and arrays only, no JSX or functions.
+ * The admin will edit every field except `slug` (which is the URL).
+ */
 export type Service = {
+  /** URL segment: /services/[slug]. Change it only with a redirect. */
   slug: string;
   title: string;
-  /** One-line promise, shown on cards. */
+  /** Short name for breadcrumbs, labels and "Talk to Rod about …". */
+  shortTitle: string;
+  /** One-line promise, shown on cards and under the page title. */
   tagline: string;
-  /** Who it is for, shown under the tagline. */
+  /** Who it is for, as one sentence (home cards). */
   audience: string;
   icon: IconName;
   /** Display order (admin-controlled later). */
   order: number;
+
+  /** Two or three sentences introducing the service. */
+  summary: string;
+  /** "If you need …" line for the fit guide on /services. */
+  fit: string;
+  /** Problems or needs the service addresses. */
+  needs: string[];
+  /** How Tailored Transformations helps, as three or four steps. */
+  approach: ServiceStep[];
+  /** What the service covers. Heading differs per service ("Services include", "Speaking topics"). */
+  offerings: { heading: string; items: string[] };
+  /** Engagement formats. */
+  formats: ServiceFormat[];
+  /** Ideal clients, one per chip. */
+  idealClients: string[];
+  /** Expected outcomes. */
+  outcomes: string[];
+  /** Page title and meta description for /services/[slug]. */
+  seo: { title: string; description: string };
 };

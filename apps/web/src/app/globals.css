@@ -189,6 +189,9 @@
   --ruler-step: 0.75rem;
   --ruler-step-major: 3.75rem;
 
+  /* Services page: pinking-shear edge on fabric swatches (see .edge-pinked). */
+  --pinked-size: 0.875rem;
+
   /* Elevation: ink-tinted, soft */
   --elevation-xs: 0 1px 2px oklch(0.24 0.02 215 / 0.05);
   --elevation-sm: 0 1px 2px oklch(0.24 0.02 215 / 0.05),
@@ -518,6 +521,7 @@
    bg-grain     film grain overlay: absolute inset-0 + opacity-*, mix-blend-*
    bg-ruler     horizontal tape-measure ticks, coloured by text-* on the element
    bg-ruler-y   the same, vertical
+   edge-pinked  zigzag pinking-shear bottom edge (fabric swatches)
    -------------------------------------------------------------------------- */
 @utility bg-grain {
   background-image: var(--texture-grain);
@@ -538,6 +542,11 @@
   background-size: 100% var(--ruler-step-major), 40% var(--ruler-step);
   background-position: left top, left top;
   background-repeat: repeat-y;
+}
+
+/* Mask only (alpha), so it works on any background. Teeth are --pinked-size wide. */
+@utility edge-pinked {
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--pinked-size) 100%;
 }
 
 /* --------------------------------------------------------------------------

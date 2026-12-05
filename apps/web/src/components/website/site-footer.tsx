@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { cacheLife } from 'next/cache';
 import { site } from '@/content/site';
 import { getServices, serviceHref } from '@/content/services';
 import { Icon } from './icon';
@@ -9,8 +10,16 @@ import { FullYear } from './full-year';
 const linkClass =
   'text-inverse-muted-foreground no-underline transition-colors duration-(--duration-fast) hover:text-inverse-foreground';
 
+/**
+ * Cached as a whole (Cache Components): the services list and the copyright
+ * year are both "static enough". The year refreshes daily; the services tag
+ * set inside getServices() also invalidates this when the admin saves.
+ */
 export async function SiteFooter() {
+  'use cache';
+  cacheLife('days');
   const services = await getServices();
+  const year = new Date().getFullYear();
 
   return (
     <footer className="bg-inverse text-inverse-foreground">
@@ -67,7 +76,7 @@ export async function SiteFooter() {
 
         <div className="mt-stack flex flex-col gap-3 border-t border-inverse-border pt-6 text-small text-inverse-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © <FullYear /> {site.legalName}. All rights reserved.
+            © <FullYear/> {site.legalName}. All rights reserved.
           </p>
           <ul className="flex gap-6">
             {site.footer.legal.map((item) => (

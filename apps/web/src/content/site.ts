@@ -25,6 +25,12 @@ export const site = {
     email: 'hello@example.com', // PLACEHOLDER: needs Rod's approval for public use
     phone: '(555) 010-0000', // PLACEHOLDER: needs Rod's approval for public use
     location: 'Serving clients nationwide', // PLACEHOLDER
+    hours: 'Monday to Friday, 9am to 5pm ET', // PLACEHOLDER: Rod's working hours and time zone
+    /**
+     * Optional booking link (Calendly, Cal.com, Microsoft Bookings ...).
+     * Leave empty to hide the "Book a time" option on /contact.
+     */
+    schedulingUrl: '' as string, // PLACEHOLDER: only if Rod uses a scheduling service
   },
 
   social: {
