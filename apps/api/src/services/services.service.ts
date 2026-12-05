@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   ConflictException,
   Injectable,
   NotFoundException,
@@ -107,6 +108,61 @@ export class ServicesService {
         where: { id },
       });
     } catch (error) {
+      this.handlePrismaError(error);
+    }
+  }
+
+  async reorder(ids: string[]): Promise<AdminService[]> {
+    try {
+      return await this.database.client.$transaction(
+        async (tx) => {
+          const services = await tx.service.findMany({
+            select: {
+              id: true,
+            },
+          });
+
+          const existingIds = new Set(services.map((service) => service.id));
+
+          if (
+            ids.length !== services.length ||
+            new Set(ids).size !== ids.length ||
+            ids.some((id) => !existingIds.has(id))
+          ) {
+            throw new BadRequestException(
+              'The ordered list must contain every existing service exactly once.',
+            );
+          }
+
+          for (const [index, id] of ids.entries()) {
+            await tx.service.update({
+              where: { id },
+              data: {
+                order: index + 1,
+              },
+            });
+          }
+
+          const reorderedServices = await tx.service.findMany({
+            orderBy: [{ order: 'asc' }, { id: 'asc' }],
+          });
+
+          return reorderedServices.map(toAdminService);
+        },
+        {
+          isolationLevel: Prisma.TransactionIsolationLevel.Serializable,
+        },
+      );
+    } catch (error) {
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === 'P2034'
+      ) {
+        throw new ConflictException(
+          'Services changed during reordering. Refresh and try again.',
+        );
+      }
+
       this.handlePrismaError(error);
     }
   }

@@ -16,6 +16,7 @@ import { RequireAdmin } from '../auth/decorators/require-admin.decorator.js';
 import { CreateServiceDto } from './dto/create-service.dto.js';
 import { UpdateServiceDto } from './dto/update-service.dto.js';
 import { ServicesService } from './services.service.js';
+import { ReorderServicesDto } from './dto/reorder-services.dto.js';
 
 @Controller('admin/services')
 @RequireAdmin()
@@ -35,6 +36,11 @@ export class AdminServicesController {
   @Post()
   create(@Body() dto: CreateServiceDto) {
     return this.servicesService.create(dto);
+  }
+
+  @Patch('reorder')
+  reorder(@Body() dto: ReorderServicesDto) {
+    return this.servicesService.reorder(dto.ids);
   }
 
   @Patch(':id')
