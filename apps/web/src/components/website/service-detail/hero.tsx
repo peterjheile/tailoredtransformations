@@ -15,7 +15,7 @@ type Props = { service: Service; index: number; content: ServicesPageContent['de
 /** Service page hero: breadcrumb, numbered title with the last word underlined, its swatch. */
 export function ServiceHero({ service, index, content }: Props) {
   // the last word of the title gets the italic + drawn underline
-  const words = service.title.split(' ');
+  const words = service.title.trim().split(/\s+/);
   const last = words.pop() ?? '';
   const lead = words.join(' ');
   const leadWords = words.length;
@@ -99,6 +99,9 @@ export function ServiceHero({ service, index, content }: Props) {
               icon={service.icon}
               number={`${content.numberPrefix} ${number}`}
               label={service.shortTitle}
+              image={service.image}
+              priority
+              sizes="(min-width: 1024px) 35vw, (min-width: 640px) 28rem, 24rem"
               className="aspect-[4/3] w-full shadow-lift sm:aspect-[4/5]"
             />
           </Reveal>

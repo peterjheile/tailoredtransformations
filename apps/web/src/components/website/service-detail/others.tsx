@@ -17,6 +17,10 @@ type Props = {
 
 /** Links to the other services, each on its own swatch (internal linking for SEO too). */
 export function OtherServices({ others, content, numberPrefix }: Props) {
+  if (others.length === 0) {
+    return null;
+  }
+
   return (
     <Section aria-labelledby="others-title" spacing="sm">
       <Container size="wide" className="flex flex-col gap-stack">

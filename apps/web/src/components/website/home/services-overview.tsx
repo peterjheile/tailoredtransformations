@@ -12,11 +12,32 @@ import { SectionHeading } from '../section-heading';
 
 type Props = {
   content: HomeContent['services'];
-  /** Passed in by the page so the data source can change (static → API). */
   services: Service[];
 };
 
+function getCardSpan(index: number, count: number): string {
+  if (count === 1) {
+    return 'lg:col-span-6';
+  }
+
+  // Avoid leaving a single card in the final desktop row.
+  if (count % 3 === 1 && index >= count - 4) {
+    return 'lg:col-span-3';
+  }
+
+  // Split the final row evenly when two cards remain.
+  if (count % 3 === 2 && index >= count - 2) {
+    return 'lg:col-span-3';
+  }
+
+  return 'lg:col-span-2';
+}
+
 export function ServicesOverview({ content, services }: Props) {
+  if (services.length === 0) {
+    return null;
+  }
+
   return (
     <Section tone="tint" aria-labelledby="services-title">
       <Container className="flex flex-col gap-stack">
@@ -29,6 +50,7 @@ export function ServicesOverview({ content, services }: Props) {
               lead={content.lead}
             />
           </Reveal>
+
           <Reveal index={1} className="shrink-0">
             <CtaLink href={content.cta.href} tone="secondary" arrow>
               {content.cta.label}
@@ -36,7 +58,6 @@ export function ServicesOverview({ content, services }: Props) {
           </Reveal>
         </div>
 
-        {/* 3 + 2 on large screens: first row thirds, second row halves */}
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
           {services.map((service, i) => (
             <Reveal
@@ -45,11 +66,8 @@ export function ServicesOverview({ content, services }: Props) {
               index={i}
               className={cn(
                 'flex',
-                i < 3 ? 'lg:col-span-2' : 'lg:col-span-3',
-                // odd count: let the last card span both columns on tablets
-                i === services.length - 1 &&
-                  services.length % 2 === 1 &&
-                  'sm:col-span-2 lg:col-span-3',
+                i === services.length - 1 && services.length % 2 === 1 && 'sm:col-span-2',
+                getCardSpan(i, services.length),
               )}
             >
               <ServiceCard service={service} />
@@ -70,12 +88,16 @@ function ServiceCard({ service }: { service: Service }) {
       <span className="grid size-12 place-items-center rounded-lg bg-brand-subtle text-brand-subtle-foreground">
         <Icon name={service.icon} className="size-6" />
       </span>
+
       <h3 className="text-h4">{service.title}</h3>
+
       <p className="text-body text-muted-foreground">{service.tagline}</p>
+
       <p className="text-small text-muted-foreground">
         <span className="font-semibold text-foreground">For: </span>
         {service.audience}
       </p>
+
       <span className="mt-auto inline-flex items-center gap-1.5 pt-2 text-small font-semibold text-brand">
         Learn more
         <ArrowRight

@@ -17,5 +17,4 @@ export async function cleanTestDatabase(prisma: PrismaClient) {
     prisma.verification.deleteMany(),
     prisma.user.deleteMany(),
   ]);
-  
 }

@@ -27,28 +27,22 @@ export type EngagementShape = {
 export const servicesPage = {
   meta: {
     title: 'Services | Tailored Transformations',
-    // DRAFT
     description:
-      'Executive and organizational advising, life sciences advising, executive coaching, team building and speaking from Rod Taylor and Tailored Transformations.',
+      'Explore tailored services from Rod Taylor and Tailored Transformations, helping leaders, teams and organizations turn intent into impact.',
   },
 
   hero: {
     eyebrow: 'Services',
-    // DRAFT: echoes the plan's "transform intent into impact"
-    title: 'Five ways to turn intent into',
+    title: 'Tailored ways to turn intent into',
     titleEmphasis: 'impact.',
-    // DRAFT
-    lead: 'Advising, life sciences expertise, coaching, team building and speaking. Every engagement is cut to fit the leader, team or organization in front of us.',
+    lead: 'Every engagement is designed around the needs of the leader, team or organization in front of us.',
     ctas: [
       { label: 'Request a consultation', href: '/contact', variant: 'primary' },
       { label: 'Find your fit', href: '#fit', variant: 'secondary' },
     ] satisfies Cta[],
-    /** The first stat counts the services, so it follows the data. */
     serviceCountLabel: 'Service areas',
     stats: [
-      // SOURCE: plan ("more than 30 years")
       { value: 30, suffix: '+', label: 'Years of executive leadership' },
-      // DRAFT: assumes Rod leads every engagement personally. Confirm.
       { value: 1, label: 'Senior advisor on every engagement' },
     ] satisfies HeroStat[],
   },

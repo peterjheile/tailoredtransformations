@@ -186,7 +186,9 @@ export function ContactForm({ action, services, content, success, email, numberP
   const describe = (f: InquiryField, ...extra: (string | false | undefined)[]) =>
     [err(f) && id(`${f}-error`), ...extra].filter(Boolean).join(' ') || undefined;
 
-  const prompt = content.prompts[service] ?? content.prompts.default;
+  const prompt = Object.hasOwn(content.prompts, service)
+    ? content.prompts[service]
+    : content.prompts.default;
   const messageLength = values.message.trim().length;
 
   return (

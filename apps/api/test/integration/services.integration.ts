@@ -1,11 +1,4 @@
-import {
-  describe,
-  it,
-  expect,
-  beforeAll,
-  beforeEach,
-  afterAll,
-} from 'vitest';
+import { describe, it, expect, beforeAll, beforeEach, afterAll } from 'vitest';
 
 import request from 'supertest';
 
@@ -42,14 +35,11 @@ describe('Services integration', () => {
   });
 
   async function signInAdmin() {
-    const { email, password } = await createTestUser(
-      testApp.prisma,
-      { role: 'admin' },
-    );
+    const { email, password } = await createTestUser(testApp.prisma, {
+      role: 'admin',
+    });
 
-    const agent = request.agent(
-      testApp.app.getHttpServer(),
-    );
+    const agent = request.agent(testApp.app.getHttpServer());
 
     await agent
       .post('/api/auth/sign-in/email')
@@ -76,9 +66,7 @@ describe('Services integration', () => {
   }
 
   it('should return an empty public services list', async () => {
-    const response = await request(
-      testApp.app.getHttpServer(),
-    )
+    const response = await request(testApp.app.getHttpServer())
       .get(publicEndpoint)
       .expect(200);
 
@@ -88,9 +76,7 @@ describe('Services integration', () => {
   it('should reject unauthenticated administrator requests', async () => {
     const server = testApp.app.getHttpServer();
 
-    await request(server)
-      .get(adminEndpoint)
-      .expect(401);
+    await request(server).get(adminEndpoint).expect(401);
 
     await request(server)
       .post(adminEndpoint)
@@ -98,20 +84,15 @@ describe('Services integration', () => {
       .send(createServicePayload())
       .expect(401);
 
-    expect(
-      await testApp.prisma.service.count(),
-    ).toBe(0);
+    expect(await testApp.prisma.service.count()).toBe(0);
   });
 
   it('should reject administrators without 2FA', async () => {
-    const { email, password } = await createTestUser(
-      testApp.prisma,
-      { role: 'admin' },
-    );
+    const { email, password } = await createTestUser(testApp.prisma, {
+      role: 'admin',
+    });
 
-    const agent = request.agent(
-      testApp.app.getHttpServer(),
-    );
+    const agent = request.agent(testApp.app.getHttpServer());
 
     await agent
       .post('/api/auth/sign-in/email')
@@ -119,9 +100,7 @@ describe('Services integration', () => {
       .send({ email, password })
       .expect(200);
 
-    await agent
-      .get(adminEndpoint)
-      .expect(403);
+    await agent.get(adminEndpoint).expect(403);
 
     await agent
       .post(adminEndpoint)
@@ -129,9 +108,7 @@ describe('Services integration', () => {
       .send(createServicePayload())
       .expect(403);
 
-    expect(
-      await testApp.prisma.service.count(),
-    ).toBe(0);
+    expect(await testApp.prisma.service.count()).toBe(0);
   });
 
   it('should create an unpublished service by default', async () => {
@@ -143,10 +120,9 @@ describe('Services integration', () => {
     expect(service.isPublished).toBe(false);
     expect(service.order).toBe(1);
 
-    const storedService =
-      await testApp.prisma.service.findUniqueOrThrow({
-        where: { id: service.id },
-      });
+    const storedService = await testApp.prisma.service.findUniqueOrThrow({
+      where: { id: service.id },
+    });
 
     expect(storedService.title).toBe(service.title);
     expect(storedService.isPublished).toBe(false);
@@ -177,16 +153,12 @@ describe('Services integration', () => {
       order: 3,
     });
 
-    const response = await request(
-      testApp.app.getHttpServer(),
-    )
+    const response = await request(testApp.app.getHttpServer())
       .get(publicEndpoint)
       .expect(200);
 
     expect(
-      response.body.map(
-        (service: { slug: string }) => service.slug,
-      ),
+      response.body.map((service: { slug: string }) => service.slug),
     ).toEqual([first.slug, second.slug]);
 
     expect(response.body[0]).not.toHaveProperty('id');
@@ -202,9 +174,7 @@ describe('Services integration', () => {
       isPublished: true,
     });
 
-    const response = await request(
-      testApp.app.getHttpServer(),
-    )
+    const response = await request(testApp.app.getHttpServer())
       .get(`${publicEndpoint}/${service.slug}`)
       .expect(200);
 
@@ -221,9 +191,7 @@ describe('Services integration', () => {
 
     const service = await createService(agent);
 
-    const list = await agent
-      .get(adminEndpoint)
-      .expect(200);
+    const list = await agent.get(adminEndpoint).expect(200);
 
     expect(list.body).toHaveLength(1);
     expect(list.body[0].id).toBe(service.id);
@@ -251,9 +219,7 @@ describe('Services integration', () => {
       })
       .expect(200);
 
-    expect(response.body.title).toBe(
-      'Updated Advisory Service',
-    );
+    expect(response.body.title).toBe('Updated Advisory Service');
 
     expect(response.body.slug).toBe(service.slug);
     expect(response.body.isPublished).toBe(true);
@@ -299,9 +265,7 @@ describe('Services integration', () => {
         .expect(400);
     }
 
-    expect(
-      await testApp.prisma.service.count(),
-    ).toBe(0);
+    expect(await testApp.prisma.service.count()).toBe(0);
 
     const service = await createService(agent);
 
@@ -311,10 +275,9 @@ describe('Services integration', () => {
       .send({ slug: 'changed-slug' })
       .expect(400);
 
-    const storedService =
-      await testApp.prisma.service.findUniqueOrThrow({
-        where: { id: service.id },
-      });
+    const storedService = await testApp.prisma.service.findUniqueOrThrow({
+      where: { id: service.id },
+    });
 
     expect(storedService.slug).toBe(service.slug);
   });
@@ -334,9 +297,7 @@ describe('Services integration', () => {
       )
       .expect(409);
 
-    expect(
-      await testApp.prisma.service.count(),
-    ).toBe(1);
+    expect(await testApp.prisma.service.count()).toBe(1);
   });
 
   it('should reorder services and reject incomplete ordering requests', async () => {
@@ -362,16 +323,12 @@ describe('Services integration', () => {
       .send({ ids })
       .expect(200);
 
-    expect(
-      response.body.map(
-        (service: { id: string }) => service.id,
-      ),
-    ).toEqual(ids);
+    expect(response.body.map((service: { id: string }) => service.id)).toEqual(
+      ids,
+    );
 
     expect(
-      response.body.map(
-        (service: { order: number }) => service.order,
-      ),
+      response.body.map((service: { order: number }) => service.order),
     ).toEqual([1, 2, 3]);
 
     await agent
@@ -382,21 +339,13 @@ describe('Services integration', () => {
       })
       .expect(400);
 
-    const publicServices = await request(
-      testApp.app.getHttpServer(),
-    )
+    const publicServices = await request(testApp.app.getHttpServer())
       .get(publicEndpoint)
       .expect(200);
 
     expect(
-      publicServices.body.map(
-        (service: { slug: string }) => service.slug,
-      ),
-    ).toEqual([
-      third.slug,
-      first.slug,
-      second.slug,
-    ]);
+      publicServices.body.map((service: { slug: string }) => service.slug),
+    ).toEqual([third.slug, first.slug, second.slug]);
   });
 
   it('should permanently delete a service', async () => {
@@ -411,13 +360,9 @@ describe('Services integration', () => {
       .set('Origin', origin)
       .expect(204);
 
-    expect(
-      await testApp.prisma.service.count(),
-    ).toBe(0);
+    expect(await testApp.prisma.service.count()).toBe(0);
 
-    await agent
-      .get(`${adminEndpoint}/${service.id}`)
-      .expect(404);
+    await agent.get(`${adminEndpoint}/${service.id}`).expect(404);
 
     await request(testApp.app.getHttpServer())
       .get(`${publicEndpoint}/${service.slug}`)

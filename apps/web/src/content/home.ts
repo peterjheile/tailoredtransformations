@@ -47,7 +47,7 @@ export const home = {
 
   services: {
     eyebrow: 'Services',
-    title: 'Five ways to work together',
+    title: 'Ways to work together',
     lead: 'Each service draws on more than three decades of leading organizations through growth and change.',
     cta: { label: 'View all services', href: '/services' } satisfies Cta,
   },

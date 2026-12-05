@@ -14,7 +14,11 @@ export function ServiceApproach({
   service: Service;
   content: ServicesPageContent['detail']['approach'];
 }) {
-  const cols = service.approach.length;
+  if (service.approach.length === 0) {
+    return null;
+  }
+
+  const cols = Math.min(service.approach.length, 3);
   return (
     <Section tone="tint" aria-labelledby="approach-title" className="relative overflow-hidden">
       <Container className="flex flex-col gap-stack">
@@ -45,7 +49,7 @@ export function ServiceApproach({
             {service.approach.map((step, i) => (
               <Reveal
                 as="li"
-                key={step.title}
+                key={`${step.title}-${i}`}
                 index={i}
                 className="relative flex flex-col gap-3 border-t border-brand/25 pt-6 md:border-t-0 md:pt-0"
               >

@@ -12,10 +12,17 @@ import { servicesPage } from '@/content/services-page';
 import { site } from '@/content/site';
 import { jsonLd } from '@/lib/json-ld';
 
-/** Prerender every service page at build time. */
+/** Prerender published service pages at build time. */
 export async function generateStaticParams() {
   const services = await getServices();
-  return services.map((service) => ({ slug: service.slug }));
+
+  if (services.length === 0) {
+    return [{ slug: '__placeholder__' }];
+  }
+
+  return services.map((service) => ({
+    slug: service.slug,
+  }));
 }
 
 export async function generateMetadata({

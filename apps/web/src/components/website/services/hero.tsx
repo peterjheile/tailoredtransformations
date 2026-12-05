@@ -16,7 +16,8 @@ type Props = { content: ServicesPageContent['hero']; services: Service[]; number
 export function ServicesHero({ content, services, numberPrefix }: Props) {
   const titleWords = content.title.split(' ').length;
   const stats = [{ value: services.length, label: content.serviceCountLabel }, ...content.stats];
-  const mid = (services.length - 1) / 2;
+  const featuredServices = services.slice(0, 5);
+  const mid = (featuredServices.length - 1) / 2;
 
   return (
     <section
@@ -32,7 +33,11 @@ export function ServicesHero({ content, services, numberPrefix }: Props) {
         size="wide"
         className="grid items-center gap-y-section-sm lg:grid-cols-12 lg:gap-x-12"
       >
-        <div className="flex flex-col gap-7 lg:col-span-7">
+        <div
+          className={`flex flex-col gap-7 ${
+            featuredServices.length > 0 ? 'lg:col-span-7' : 'lg:col-span-12'
+          }`}
+        >
           <Reveal onMount>
             <p className="flex items-center gap-3 text-eyebrow text-brand uppercase">
               <span aria-hidden="true" className="h-px w-10 bg-brand" />
@@ -49,16 +54,18 @@ export function ServicesHero({ content, services, numberPrefix }: Props) {
             <p className="max-w-prose-narrow text-lead text-muted-foreground">{content.lead}</p>
           </Reveal>
           <Reveal onMount index={5} className="flex flex-wrap gap-3 pt-1">
-            {content.ctas.map((cta) => (
-              <CtaLink
-                key={cta.href}
-                href={cta.href}
-                tone={cta.variant === 'secondary' ? 'secondary' : 'primary'}
-                arrow={cta.variant !== 'secondary'}
-              >
-                {cta.label}
-              </CtaLink>
-            ))}
+            {content.ctas
+              .filter((cta) => services.length > 0 || cta.href !== '#fit')
+              .map((cta) => (
+                <CtaLink
+                  key={cta.href}
+                  href={cta.href}
+                  tone={cta.variant === 'secondary' ? 'secondary' : 'primary'}
+                  arrow={cta.variant !== 'secondary'}
+                >
+                  {cta.label}
+                </CtaLink>
+              ))}
           </Reveal>
           <Reveal onMount index={6}>
             <dl className="mt-4 grid max-w-xl grid-cols-3 border-t border-foreground/15 pt-6">
@@ -83,20 +90,30 @@ export function ServicesHero({ content, services, numberPrefix }: Props) {
           className="relative mx-auto aspect-[5/4] w-full max-w-64 sm:max-w-md lg:col-span-5 lg:max-w-none"
         >
           <div className="absolute inset-x-[8%] bottom-0 h-5 bg-ruler text-brand/35" />
-          {services.map((service, i) => (
-            <FanCard key={service.slug} index={i} angle={(i - mid) * 11} shift={(i - mid) * 4}>
-              <Swatch
-                index={i}
-                size="sm"
-                number={`${numberPrefix} ${serviceNumber(service)}`}
-                image={service.image}
-                decorative
-                priority
-                sizes="(min-width: 1024px) 18vw, (min-width: 640px) 12rem, 7rem"
-                className="aspect-[3/4] w-full shadow-lift"
-              />
-            </FanCard>
-          ))}
+          {/* The swatch book: up to five published services, fanned open. */}
+          {featuredServices.length > 0 && (
+            <div
+              aria-hidden="true"
+              className="relative mx-auto aspect-[5/4] w-full max-w-64 sm:max-w-md lg:col-span-5 lg:max-w-none"
+            >
+              <div className="absolute inset-x-[8%] bottom-0 h-5 bg-ruler text-brand/35" />
+
+              {featuredServices.map((service, i) => (
+                <FanCard key={service.slug} index={i} angle={(i - mid) * 11} shift={(i - mid) * 4}>
+                  <Swatch
+                    index={i}
+                    size="sm"
+                    number={`${numberPrefix} ${serviceNumber(service)}`}
+                    image={service.image}
+                    decorative
+                    priority
+                    sizes="(min-width: 1024px) 18vw, (min-width: 640px) 12rem, 7rem"
+                    className="aspect-[3/4] w-full shadow-lift"
+                  />
+                </FanCard>
+              ))}
+            </div>
+          )}
         </div>
       </Container>
     </section>

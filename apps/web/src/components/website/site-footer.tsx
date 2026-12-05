@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { cacheLife } from 'next/cache';
+import { cacheLife, cacheTag } from 'next/cache';
 import { site } from '@/content/site';
 import { getServices, serviceHref } from '@/content/services';
 import { Icon } from './icon';
@@ -17,9 +17,11 @@ const linkClass =
  */
 export async function SiteFooter() {
   'use cache';
+
   cacheLife('days');
+  cacheTag('services');
+
   const services = await getServices();
-  const year = new Date().getFullYear();
 
   return (
     <footer className="bg-inverse text-inverse-foreground">
@@ -50,13 +52,21 @@ export async function SiteFooter() {
           </FooterColumn>
 
           <FooterColumn title="Services" className="md:col-span-3">
-            {services.map((s) => (
-              <li key={s.slug}>
-                <Link href={serviceHref(s)} className={linkClass}>
-                  {s.title}
+            {services.length > 0 ? (
+              services.map((service) => (
+                <li key={service.slug}>
+                  <Link href={serviceHref(service)} className={linkClass}>
+                    {service.title}
+                  </Link>
+                </li>
+              ))
+            ) : (
+              <li>
+                <Link href="/services" className={linkClass}>
+                  Explore services
                 </Link>
               </li>
-            ))}
+            )}
           </FooterColumn>
 
           <FooterColumn title="Contact" className="md:col-span-2">

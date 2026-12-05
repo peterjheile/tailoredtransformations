@@ -15,8 +15,12 @@ type Props = {
   services: Service[];
 };
 
-/** The five services as long editorial entries, with a sticky contents rail. */
+/** Published services as long editorial entries, with a sticky contents rail. */
 export function ServiceIndex({ content, numberPrefix, services }: Props) {
+  if (services.length === 0) {
+    return null;
+  }
+
   return (
     <Section aria-label={content.railLabel} className="pt-section-sm">
       <Container size="wide" className="grid gap-x-12 lg:grid-cols-12">
@@ -104,20 +108,23 @@ function ServiceEntry({
           <p className="text-body text-muted-foreground">{service.summary}</p>
         </Reveal>
 
-        <Reveal index={1}>
-          <h3 className="text-eyebrow text-brand uppercase">{service.offerings.heading}</h3>
-          <ul className="mt-4 grid gap-x-8 gap-y-2.5 sm:grid-cols-2">
-            {service.offerings.items.map((item) => (
-              <li key={item} className="flex gap-3 text-small text-foreground">
-                <span
-                  aria-hidden="true"
-                  className="mt-[0.7em] w-4 shrink-0 border-t border-dashed border-brand"
-                />
-                {item}
-              </li>
-            ))}
-          </ul>
-        </Reveal>
+        {service.offerings.items.length > 0 && (
+          <Reveal index={1}>
+            <h3 className="text-eyebrow text-brand uppercase">{service.offerings.heading}</h3>
+
+            <ul className="mt-4 grid gap-x-8 gap-y-2.5 sm:grid-cols-2">
+              {service.offerings.items.map((item, i) => (
+                <li key={`${item}-${i}`} className="flex gap-3 text-small text-foreground">
+                  <span
+                    aria-hidden="true"
+                    className="mt-[0.7em] w-4 shrink-0 border-t border-dashed border-brand"
+                  />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        )}
 
         <Reveal
           index={2}

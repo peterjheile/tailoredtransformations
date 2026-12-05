@@ -19,8 +19,15 @@ export function WaysToWork({
   content: ServicesPageContent['ways'];
   services: Service[];
 }) {
-  const bySlug = new Map(services.map((s) => [s.slug, s]));
-  const cols = content.shapes.length;
+  const bySlug = new Map(services.map((service) => [service.slug, service]));
+
+  const shapes = content.shapes.filter((shape) => shape.services.some((slug) => bySlug.has(slug)));
+
+  if (shapes.length === 0) {
+    return null;
+  }
+
+  const cols = shapes.length;
 
   return (
     <Section aria-labelledby="ways-title" className="overflow-hidden">
@@ -61,7 +68,7 @@ export function WaysToWork({
             className="grid gap-10 pl-10 md:grid-cols-(--ways-cols) md:gap-6 md:pl-0"
             style={{ '--ways-cols': `repeat(${cols}, minmax(0, 1fr))` } as React.CSSProperties}
           >
-            {content.shapes.map((shape, i) => (
+            {shapes.map((shape, i) => (
               <Reveal as="li" key={shape.name} index={i} className="relative flex flex-col gap-3">
                 <span aria-hidden="true" className="hidden h-8 w-px bg-brand md:block" />
                 <span

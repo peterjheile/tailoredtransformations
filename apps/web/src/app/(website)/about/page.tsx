@@ -8,6 +8,7 @@ import { Numbers } from '@/components/website/about/numbers';
 import { Story } from '@/components/website/about/story';
 import { about } from '@/content/about';
 import { site } from '@/content/site';
+import { getServices } from '@/content/services';
 
 export const metadata: Metadata = {
   title: about.meta.title,
@@ -27,18 +28,33 @@ const personJsonLd = {
   worksFor: { '@type': 'Organization', name: site.legalName, url: site.url },
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const services = await getServices();
+
+  const numbers = {
+    ...about.numbers,
+    items: about.numbers.items.map((stat) =>
+      stat.label === 'ways to work together'
+        ? {
+            ...stat,
+            value: services.length,
+          }
+        : stat,
+    ),
+  };
+
   return (
     <>
       <script
         type="application/ld+json"
-        // escape "<" so the JSON can never close the script tag
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(personJsonLd).replace(/</g, '\\u003c'),
+        }}
       />
       <AboutHero content={about.hero} />
       <ExpertiseBand content={about.expertise} />
       <Story content={about.story} />
-      <Numbers content={about.numbers} />
+      <Numbers content={numbers} />
       <Career content={about.career} />
       <Approach content={about.approach} />
       <AboutClosing content={about.closing} />

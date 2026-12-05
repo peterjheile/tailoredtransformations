@@ -20,6 +20,10 @@ export function FitGuide({
   content: ServicesPageContent['fit'];
   services: Service[];
 }) {
+  if (services.length === 0) {
+    return null;
+  }
+
   return (
     <Section id="fit" tone="tint" aria-labelledby="fit-title" className="relative overflow-hidden">
       <Container className="flex flex-col gap-stack">

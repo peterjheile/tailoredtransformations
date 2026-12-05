@@ -128,11 +128,15 @@ export const about = {
   numbers: {
     title: 'The short version',
     items: [
-      { value: 30, suffix: '+', label: 'years of executive leadership' },
       {
-        value: 5,
+        value: 30,
+        suffix: '+',
+        label: 'years of executive leadership',
+      },
+      {
+        value: 0,
         label: 'ways to work together',
-        detail: 'Advising, life sciences, coaching, team building and speaking',
+        detail: 'Tailored support for leaders, teams and organizations',
       },
       {
         value: 4,

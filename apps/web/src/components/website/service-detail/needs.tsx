@@ -12,6 +12,10 @@ export function ServiceNeeds({
   service: Service;
   content: ServicesPageContent['detail']['needs'];
 }) {
+  if (service.needs.length === 0) {
+    return null;
+  }
+
   return (
     <Section aria-labelledby="needs-title">
       <Container className="grid gap-stack lg:grid-cols-12 lg:gap-x-12">
@@ -26,7 +30,7 @@ export function ServiceNeeds({
           {service.needs.map((need, i) => (
             <Reveal
               as="li"
-              key={need}
+              key={`${need}-${i}`}
               index={i % 2}
               className="grid grid-cols-[2rem_1fr] gap-x-4 border-t border-border py-7 first:border-t-0 first:pt-0 sm:grid-cols-[3rem_1fr] sm:py-9"
             >

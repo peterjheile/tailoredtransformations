@@ -32,9 +32,8 @@ export type DirectLine = {
 export const contactPage = {
   meta: {
     title: 'Contact | Tailored Transformations',
-    // DRAFT
     description:
-      'Start a conversation with Rod Taylor about executive advising, life sciences strategy, coaching, team building or speaking.',
+      'Start a conversation with Rod Taylor about your goals, challenges and how Tailored Transformations can help.',
   },
 
   hero: {
