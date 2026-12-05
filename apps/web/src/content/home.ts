@@ -97,7 +97,7 @@ export const home = {
       'High-stakes coaching',
     ],
     image: {
-      src: '/images/home/founder.jpg',
+      src: '/images/home/founder.png',
       alt: 'Rod Taylor', // PLACEHOLDER photo
       width: 960,
       height: 1080,

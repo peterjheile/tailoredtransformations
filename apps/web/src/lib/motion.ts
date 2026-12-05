@@ -12,6 +12,8 @@ export const duration = {
   base: 0.25,
   slow: 0.45,
   reveal: 0.7,
+  /** Number count-ups (About page stats). */
+  count: 1.6,
 } as const;
 
 export const stagger = 0.08;

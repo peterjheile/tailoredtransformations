@@ -39,6 +39,8 @@ export type ImageAsset = {
 
 export type Cta = Link & {
   variant?: 'primary' | 'secondary';
+  /** Optional icon drawn before the label (e.g. 'linkedin'). */
+  icon?: IconName;
 };
 
 /** A service category. Mirrors what the backend will return later. */
