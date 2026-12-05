@@ -67,7 +67,10 @@ export function createInquirySchema(serviceSlugs: readonly string[]) {
         .string()
         .trim()
         .max(inquiryLimits.phone, e.phoneInvalid)
-        .refine((v) => v === '' || (/^[+()\d\s.\-]+$/.test(v) && v.replace(/\D/g, '').length >= 7), e.phoneInvalid),
+        .refine(
+          (v) => v === '' || (/^[+()\d\s.\-]+$/.test(v) && v.replace(/\D/g, '').length >= 7),
+          e.phoneInvalid,
+        ),
       organization: z.string().trim().max(inquiryLimits.organization, e.organizationTooLong),
       service: z
         .string()

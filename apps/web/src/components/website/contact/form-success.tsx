@@ -56,7 +56,12 @@ export function FormSuccess({ content, name, email, onAgain }: Props) {
         <p className="text-eyebrow text-muted-foreground uppercase">{content.meanwhile}</p>
         <div className="flex flex-wrap gap-3">
           {content.links.map((link, i) => (
-            <CtaLink key={link.href} href={link.href} tone={i === 0 ? 'primary' : 'secondary'} arrow={i === 0}>
+            <CtaLink
+              key={link.href}
+              href={link.href}
+              tone={i === 0 ? 'primary' : 'secondary'}
+              arrow={i === 0}
+            >
               {link.label}
             </CtaLink>
           ))}
@@ -77,7 +82,10 @@ export function FormSuccess({ content, name, email, onAgain }: Props) {
 /** A tick stitched inside a slowly turning dashed ring. Decorative. */
 function StitchedSeal() {
   return (
-    <div aria-hidden="true" className="relative grid size-24 place-items-center rounded-full bg-success/10 text-success">
+    <div
+      aria-hidden="true"
+      className="relative grid size-24 place-items-center rounded-full bg-success/10 text-success"
+    >
       <motion.svg
         viewBox="0 0 100 100"
         className="absolute inset-0 size-full"
@@ -85,7 +93,16 @@ function StitchedSeal() {
         animate={{ rotate: 0, opacity: 1 }}
         transition={{ duration: duration.reveal * 1.6, ease: ease.brand }}
       >
-        <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="5 5" opacity="0.6" />
+        <circle
+          cx="50"
+          cy="50"
+          r="46"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeDasharray="5 5"
+          opacity="0.6"
+        />
       </motion.svg>
       <svg viewBox="0 0 48 48" className="size-11">
         <motion.path

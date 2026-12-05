@@ -9,7 +9,11 @@ import { Container, Section } from '../section';
 /** Closing invitation under nested arches that echo the hero portrait. */
 export function AboutClosing({ content }: { content: AboutContent['closing'] }) {
   return (
-    <Section tone="dawn" aria-labelledby="about-closing-title" className="relative isolate overflow-hidden pb-0">
+    <Section
+      tone="dawn"
+      aria-labelledby="about-closing-title"
+      className="relative isolate overflow-hidden pb-0"
+    >
       <Container className="relative flex flex-col items-center">
         <div className="relative w-full max-w-4xl">
           <ConcentricArcs

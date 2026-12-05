@@ -30,7 +30,10 @@ export function ContactHero({ content, services, action, email, numberPrefix }: 
       aria-labelledby="contact-hero-title"
       className="relative isolate overflow-x-clip bg-(image:--gradient-hero) pt-section-sm pb-section"
     >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-grain opacity-[0.07] mix-blend-multiply" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-grain opacity-[0.07] mix-blend-multiply"
+      />
 
       <Container size="wide">
         <div className="grid gap-y-7 lg:grid-cols-12 lg:items-end lg:gap-x-12">
@@ -48,7 +51,11 @@ export function ContactHero({ content, services, action, email, numberPrefix }: 
               </Emphasis>
             </h1>
           </div>
-          <Reveal onMount index={4} className="flex flex-col items-start gap-5 lg:col-span-4 lg:pb-3">
+          <Reveal
+            onMount
+            index={4}
+            className="flex flex-col items-start gap-5 lg:col-span-4 lg:pb-3"
+          >
             <p className="text-lead text-muted-foreground">{hero.lead}</p>
             <p className="inline-flex items-center gap-2.5 rounded-full border border-foreground/15 bg-background/70 px-4 py-2 text-small font-semibold backdrop-blur">
               <span aria-hidden="true" className="relative flex size-2">
@@ -63,7 +70,10 @@ export function ContactHero({ content, services, action, email, numberPrefix }: 
         <div className="mt-section-sm grid items-start gap-stack lg:grid-cols-12 lg:gap-x-12">
           {/* the fitting card */}
           <Reveal onMount index={6} className="relative lg:col-span-8">
-            <TapeMeasure onMount className="absolute -top-4 right-6 left-6 z-10 -rotate-1 sm:right-10 sm:left-10" />
+            <TapeMeasure
+              onMount
+              className="absolute -top-4 right-6 left-6 z-10 -rotate-1 sm:right-10 sm:left-10"
+            />
             <div className="relative rounded-2xl bg-card text-card-foreground shadow-lift">
               <div
                 aria-hidden="true"
@@ -83,7 +93,11 @@ export function ContactHero({ content, services, action, email, numberPrefix }: 
           </Reveal>
 
           {/* the garment label: direct lines */}
-          <Reveal onMount index={7} className="lg:sticky lg:top-[calc(var(--header-height)+2rem)] lg:col-span-4">
+          <Reveal
+            onMount
+            index={7}
+            className="lg:sticky lg:top-[calc(var(--header-height)+2rem)] lg:col-span-4"
+          >
             <DirectLines content={content.direct} />
           </Reveal>
         </div>

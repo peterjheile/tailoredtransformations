@@ -1,12 +1,28 @@
 'use client';
 
-import { startTransition, useActionState, useEffect, useId, useRef, useState, useSyncExternalStore } from 'react';
+import {
+  startTransition,
+  useActionState,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowRight, CircleAlert, Clock, Loader2, Lock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
-import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel, FieldLegend, FieldSet } from '@/components/ui/field';
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  FieldLegend,
+  FieldSet,
+} from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { type ContactPageContent, fill } from '@/content/contact';
@@ -71,7 +87,9 @@ export function ContactForm({ action, services, content, success, email, numberP
   const slugs = services.map((s) => s.slug);
   const fromUrl = useServiceFromUrl(slugs);
 
-  const [values, setValues] = useState<InquiryValues>(() => ('values' in state ? state.values : emptyInquiry));
+  const [values, setValues] = useState<InquiryValues>(() =>
+    'values' in state ? state.values : emptyInquiry,
+  );
   const [errors, setErrors] = useState<InquiryErrors>({});
   const [touched, setTouched] = useState<Partial<Record<InquiryField, boolean>>>({});
   const [banner, setBanner] = useState<Banner>(null);
@@ -114,7 +132,9 @@ export function ContactForm({ action, services, content, success, email, numberP
     const next = { ...values, [field]: value };
     setValues(next);
     // Re-check while typing only once a field has shown an error, so nobody is scolded mid-word.
-    const recheck = inquiryFieldNames.filter((f) => errors[f] && (f === field || (field === 'contactMethod' && f === 'phone')));
+    const recheck = inquiryFieldNames.filter(
+      (f) => errors[f] && (f === field || (field === 'contactMethod' && f === 'phone')),
+    );
     if (field === 'contactMethod' && touched.phone) recheck.push('phone');
     if (recheck.length) check(next, recheck);
   }
@@ -160,7 +180,8 @@ export function ContactForm({ action, services, content, success, email, numberP
     contactMethod: content.fields.contactMethod.label,
     consent: content.fields.consent.linkText,
   };
-  const anchorFor = (f: InquiryField) => (f === 'service' ? id('service-0') : f === 'contactMethod' ? id('contactMethod-email') : id(f));
+  const anchorFor = (f: InquiryField) =>
+    f === 'service' ? id('service-0') : f === 'contactMethod' ? id('contactMethod-email') : id(f);
   const err = (f: InquiryField) => errors[f];
   const describe = (f: InquiryField, ...extra: (string | false | undefined)[]) =>
     [err(f) && id(`${f}-error`), ...extra].filter(Boolean).join(' ') || undefined;
@@ -179,7 +200,12 @@ export function ContactForm({ action, services, content, success, email, numberP
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: duration.slow, ease: ease.brand }}
           >
-            <FormSuccess content={success} name={state.name} email={state.email} onAgain={startOver} />
+            <FormSuccess
+              content={success}
+              name={state.name}
+              email={state.email}
+              onAgain={startOver}
+            />
           </motion.div>
         ) : (
           <motion.form
@@ -219,7 +245,11 @@ export function ContactForm({ action, services, content, success, email, numberP
                     banner={banner}
                     content={content}
                     email={email}
-                    items={errorList.map((f) => ({ target: anchorFor(f), label: labelFor[f], message: errors[f]! }))}
+                    items={errorList.map((f) => ({
+                      target: anchorFor(f),
+                      label: labelFor[f],
+                      message: errors[f]!,
+                    }))}
                   />
                 </motion.div>
               )}
@@ -229,7 +259,13 @@ export function ContactForm({ action, services, content, success, email, numberP
             <div aria-hidden="true" className="absolute -left-[9999px] size-px overflow-hidden">
               <label>
                 Website
-                <input type="text" name={HONEYPOT_FIELD} tabIndex={-1} autoComplete="off" defaultValue="" />
+                <input
+                  type="text"
+                  name={HONEYPOT_FIELD}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  defaultValue=""
+                />
               </label>
             </div>
             <input
@@ -315,7 +351,9 @@ export function ContactForm({ action, services, content, success, email, numberP
                   <OptionalTag>{content.optional}</OptionalTag>
                 </p>
                 <FieldDescription id={id('service-hint')}>
-                  {fromUrl && !values.service ? content.fields.service.preselected : content.fields.service.hint}
+                  {fromUrl && !values.service
+                    ? content.fields.service.preselected
+                    : content.fields.service.hint}
                 </FieldDescription>
               </div>
               <ServicePicker
@@ -352,7 +390,10 @@ export function ContactForm({ action, services, content, success, email, numberP
                   aria-required="true"
                   onChange={(e) => update('message', e.target.value)}
                   onBlur={() => blur('message')}
-                  className={cn(fieldInput, 'field-sizing-fixed h-auto min-h-44 resize-y py-3 leading-relaxed')}
+                  className={cn(
+                    fieldInput,
+                    'field-sizing-fixed h-auto min-h-44 resize-y py-3 leading-relaxed',
+                  )}
                 />
                 <div className="flex items-start justify-between gap-4">
                   <AnimatePresence mode="wait" initial={false}>
@@ -379,7 +420,10 @@ export function ContactForm({ action, services, content, success, email, numberP
                           : 'text-muted-foreground',
                     )}
                   >
-                    {fill(content.fields.message.counter, { count: messageLength, max: inquiryLimits.messageMax })}
+                    {fill(content.fields.message.counter, {
+                      count: messageLength,
+                      max: inquiryLimits.messageMax,
+                    })}
                   </p>
                 </div>
                 {err('message') && <ErrorText id={id('message-error')}>{err('message')}</ErrorText>}
@@ -395,7 +439,11 @@ export function ContactForm({ action, services, content, success, email, numberP
 
             {/* consent + send */}
             <div className="flex flex-col gap-6 border-t border-dashed border-border pt-8">
-              <Field orientation="horizontal" data-invalid={!!err('consent') || undefined} className="items-start gap-3">
+              <Field
+                orientation="horizontal"
+                data-invalid={!!err('consent') || undefined}
+                className="items-start gap-3"
+              >
                 <Checkbox
                   id={id('consent')}
                   name="consent"
@@ -408,14 +456,22 @@ export function ContactForm({ action, services, content, success, email, numberP
                   className="mt-0.5 size-5 rounded-md"
                 />
                 <div className="flex flex-col gap-1.5">
-                  <FieldLabel htmlFor={id('consent')} className="block text-small leading-normal font-normal text-muted-foreground">
+                  <FieldLabel
+                    htmlFor={id('consent')}
+                    className="block text-small leading-normal font-normal text-muted-foreground"
+                  >
                     {content.fields.consent.label}{' '}
-                    <Link href={content.fields.consent.href} className="font-semibold text-brand underline">
+                    <Link
+                      href={content.fields.consent.href}
+                      className="font-semibold text-brand underline"
+                    >
                       {content.fields.consent.linkText}
                     </Link>
                     .
                   </FieldLabel>
-                  {err('consent') && <ErrorText id={id('consent-error')}>{err('consent')}</ErrorText>}
+                  {err('consent') && (
+                    <ErrorText id={id('consent-error')}>{err('consent')}</ErrorText>
+                  )}
                 </div>
               </Field>
 
@@ -456,10 +512,20 @@ export function ContactForm({ action, services, content, success, email, numberP
 
 /* ------------------------------------------------------------------ */
 
-function Legend({ number, id, children }: { number: string; id?: string; children: React.ReactNode }) {
+function Legend({
+  number,
+  id,
+  children,
+}: {
+  number: string;
+  id?: string;
+  children: React.ReactNode;
+}) {
   return (
     <FieldLegend id={id} className="mb-5 flex w-full items-center gap-3">
-      <span className="font-display text-h4 leading-none font-normal text-brand italic">{number}</span>
+      <span className="font-display text-h4 leading-none font-normal text-brand italic">
+        {number}
+      </span>
       <span className="text-eyebrow text-foreground uppercase">{children}</span>
       <span aria-hidden="true" className="h-px flex-1 bg-border" />
     </FieldLegend>
@@ -490,10 +556,23 @@ type TextFieldProps = Omit<React.ComponentProps<'input'>, 'onChange' | 'onBlur'>
   onBlur: () => void;
 };
 
-function TextField({ id, label, optional, value, error, describedBy, onChange, onBlur, ...input }: TextFieldProps) {
+function TextField({
+  id,
+  label,
+  optional,
+  value,
+  error,
+  describedBy,
+  onChange,
+  onBlur,
+  ...input
+}: TextFieldProps) {
   return (
     <Field data-invalid={!!error || undefined} className="gap-2">
-      <FieldLabel htmlFor={id} className="flex-wrap items-baseline gap-x-2 text-small font-semibold">
+      <FieldLabel
+        htmlFor={id}
+        className="flex-wrap items-baseline gap-x-2 text-small font-semibold"
+      >
         {label}
         {optional && <OptionalTag>{optional}</OptionalTag>}
       </FieldLabel>
@@ -529,7 +608,11 @@ function ContactMethod({
     { value: 'phone', icon: 'phone' },
   ] as const;
   return (
-    <div role="radiogroup" aria-labelledby={`${idFor('email')}-label`} className="flex flex-wrap items-center gap-x-4 gap-y-2">
+    <div
+      role="radiogroup"
+      aria-labelledby={`${idFor('email')}-label`}
+      className="flex flex-wrap items-center gap-x-4 gap-y-2"
+    >
       <span id={`${idFor('email')}-label`} className="text-small font-semibold">
         {content.label}
       </span>
@@ -594,23 +677,33 @@ function StatusBanner({
     <div
       className={cn(
         'flex gap-3 rounded-xl border p-4 sm:p-5',
-        tone === 'warning' ? 'border-warning/40 bg-warning/8' : 'border-destructive/35 bg-destructive/6',
+        tone === 'warning'
+          ? 'border-warning/40 bg-warning/8'
+          : 'border-destructive/35 bg-destructive/6',
       )}
     >
-      <StatusIcon aria-hidden="true" className={cn('mt-0.5 size-5 shrink-0', tone === 'warning' ? 'text-warning' : 'text-destructive')} />
+      <StatusIcon
+        aria-hidden="true"
+        className={cn(
+          'mt-0.5 size-5 shrink-0',
+          tone === 'warning' ? 'text-warning' : 'text-destructive',
+        )}
+      />
       <div className="flex flex-col gap-1">
         <p className="font-semibold text-foreground">{text.title}</p>
         <p className="text-small text-muted-foreground">
-          {fill(text.body, { email }).split(email).map((part, i, parts) => (
-            <span key={i}>
-              {part}
-              {i < parts.length - 1 && (
-                <a href={`mailto:${email}`} className="font-semibold text-foreground underline">
-                  {email}
-                </a>
-              )}
-            </span>
-          ))}
+          {fill(text.body, { email })
+            .split(email)
+            .map((part, i, parts) => (
+              <span key={i}>
+                {part}
+                {i < parts.length - 1 && (
+                  <a href={`mailto:${email}`} className="font-semibold text-foreground underline">
+                    {email}
+                  </a>
+                )}
+              </span>
+            ))}
         </p>
         {banner.kind === 'invalid' && items.length > 0 && (
           <ul className="mt-2 flex flex-col gap-1 text-small">
@@ -638,4 +731,3 @@ function StatusBanner({
     </div>
   );
 }
-

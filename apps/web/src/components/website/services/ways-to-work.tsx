@@ -12,7 +12,13 @@ import { SectionHeading } from '../section-heading';
  * Engagement shapes laid along a tape measure, shortest to longest.
  * The tape unrolls as it comes into view; each shape hangs from a marker.
  */
-export function WaysToWork({ content, services }: { content: ServicesPageContent['ways']; services: Service[] }) {
+export function WaysToWork({
+  content,
+  services,
+}: {
+  content: ServicesPageContent['ways'];
+  services: Service[];
+}) {
   const bySlug = new Map(services.map((s) => [s.slug, s]));
   const cols = content.shapes.length;
 
@@ -45,7 +51,10 @@ export function WaysToWork({ content, services }: { content: ServicesPageContent
             <GrowLine className="h-px w-full bg-brand/50" />
           </div>
           {/* the tape (small screens): vertical */}
-          <div aria-hidden="true" className="absolute top-0 bottom-0 left-0 w-4 bg-ruler-y text-brand/35 md:hidden" />
+          <div
+            aria-hidden="true"
+            className="absolute top-0 bottom-0 left-0 w-4 bg-ruler-y text-brand/35 md:hidden"
+          />
 
           {/* column count follows the data */}
           <ol
@@ -55,7 +64,10 @@ export function WaysToWork({ content, services }: { content: ServicesPageContent
             {content.shapes.map((shape, i) => (
               <Reveal as="li" key={shape.name} index={i} className="relative flex flex-col gap-3">
                 <span aria-hidden="true" className="hidden h-8 w-px bg-brand md:block" />
-                <span aria-hidden="true" className="absolute top-2 -left-[2.1rem] size-2.5 rounded-full bg-highlight ring-4 ring-highlight-subtle md:static md:-mt-3 md:-ml-[4.5px] md:ring-0" />
+                <span
+                  aria-hidden="true"
+                  className="absolute top-2 -left-[2.1rem] size-2.5 rounded-full bg-highlight ring-4 ring-highlight-subtle md:static md:-mt-3 md:-ml-[4.5px] md:ring-0"
+                />
                 <p className="font-display text-h3 font-normal text-brand italic">{shape.length}</p>
                 <h3 className="text-h4">{shape.name}</h3>
                 <p className="text-small text-muted-foreground">{shape.body}</p>

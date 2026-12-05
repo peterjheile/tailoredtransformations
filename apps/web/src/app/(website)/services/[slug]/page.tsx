@@ -18,7 +18,9 @@ export async function generateStaticParams() {
   return services.map((service) => ({ slug: service.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<'/services/[slug]'>): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps<'/services/[slug]'>): Promise<Metadata> {
   const { slug } = await params;
   const service = await getService(slug);
   if (!service) return {};
@@ -37,7 +39,9 @@ export default async function ServiceDetailPage({ params }: PageProps<'/services
   const service = services[index];
   const { detail } = servicesPage;
 
-  const others = services.map((s, i) => ({ service: s, index: i })).filter(({ service: s }) => s.slug !== slug);
+  const others = services
+    .map((s, i) => ({ service: s, index: i }))
+    .filter(({ service: s }) => s.slug !== slug);
 
   const structuredData = [
     {
@@ -54,15 +58,28 @@ export default async function ServiceDetailPage({ params }: PageProps<'/services
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: detail.breadcrumbLabel, item: `${site.url}/services` },
-        { '@type': 'ListItem', position: 2, name: service.title, item: `${site.url}${serviceHref(service)}` },
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: detail.breadcrumbLabel,
+          item: `${site.url}/services`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: service.title,
+          item: `${site.url}${serviceHref(service)}`,
+        },
       ],
     },
   ];
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structuredData) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd(structuredData) }}
+      />
       <ServiceHero service={service} index={index} content={detail} />
       <ServiceNeeds service={service} content={detail.needs} />
       <ServiceApproach service={service} content={detail.approach} />

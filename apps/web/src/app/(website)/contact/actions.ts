@@ -20,14 +20,18 @@ const MIN_FILL_MS = 3000;
  * is only a courtesy), drops obvious spam quietly, then hands the inquiry to
  * `sendInquiry` (src/lib/inquiries.ts), the only part that knows about the backend.
  */
-export async function submitInquiry(_previous: InquiryState, formData: FormData): Promise<InquiryState> {
+export async function submitInquiry(
+  _previous: InquiryState,
+  formData: FormData,
+): Promise<InquiryState> {
   const values = readInquiryForm(formData);
 
   // Spam: a filled honeypot or an instant submission gets a normal-looking
   // "thank you" so bots learn nothing, and nothing is sent.
   const honeypot = formData.get(HONEYPOT_FIELD);
   const startedAt = Number(formData.get(STARTED_AT_FIELD));
-  const tooFast = Number.isFinite(startedAt) && startedAt > 0 && Date.now() - startedAt < MIN_FILL_MS;
+  const tooFast =
+    Number.isFinite(startedAt) && startedAt > 0 && Date.now() - startedAt < MIN_FILL_MS;
   if ((typeof honeypot === 'string' && honeypot.trim() !== '') || tooFast) {
     return { status: 'success', name: values.name.trim(), email: values.email.trim() };
   }
@@ -40,7 +44,10 @@ export async function submitInquiry(_previous: InquiryState, formData: FormData)
   if (!result.success) return { status: 'invalid', errors: result.errors, values };
 
   const inquiry = result.data;
-  const service = inquiry.service && inquiry.service !== NOT_SURE ? services.find((s) => s.slug === inquiry.service) : null;
+  const service =
+    inquiry.service && inquiry.service !== NOT_SURE
+      ? services.find((s) => s.slug === inquiry.service)
+      : null;
   const h = await headers();
 
   const sent = await sendInquiry(inquiry, {

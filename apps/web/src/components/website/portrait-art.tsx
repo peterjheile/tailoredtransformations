@@ -12,7 +12,11 @@ const RINGS = [12, 20, 29, 39, 50, 62, 75];
 export function PortraitArt({ monogram, label }: { monogram: string; label: string }) {
   return (
     <div role="img" aria-label={label} className="absolute inset-0">
-      <svg viewBox="0 0 100 125" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full text-inverse-foreground/20">
+      <svg
+        viewBox="0 0 100 125"
+        preserveAspectRatio="xMidYMid slice"
+        className="absolute inset-0 size-full text-inverse-foreground/20"
+      >
         {RINGS.map((r, i) => (
           <motion.circle
             key={r}
@@ -25,7 +29,11 @@ export function PortraitArt({ monogram, label }: { monogram: string; label: stri
             vectorEffect="non-scaling-stroke"
             initial={{ pathLength: 0, opacity: 0 }}
             animate={{ pathLength: 1, opacity: 1 }}
-            transition={{ duration: duration.reveal * 2.2, ease: ease.inOut, delay: 0.3 + i * stagger }}
+            transition={{
+              duration: duration.reveal * 2.2,
+              ease: ease.inOut,
+              delay: 0.3 + i * stagger,
+            }}
           />
         ))}
       </svg>

@@ -31,7 +31,11 @@ export function NextSteps({ content }: { content: ContactPageContent['next'] }) 
 
           <ol
             className="grid gap-10 md:grid-cols-(--steps-cols) md:gap-8"
-            style={{ '--steps-cols': `repeat(${content.steps.length}, minmax(0, 1fr))` } as React.CSSProperties}
+            style={
+              {
+                '--steps-cols': `repeat(${content.steps.length}, minmax(0, 1fr))`,
+              } as React.CSSProperties
+            }
           >
             {content.steps.map((step, i) => (
               <Reveal
@@ -40,7 +44,9 @@ export function NextSteps({ content }: { content: ContactPageContent['next'] }) 
                 index={i + 1}
                 className="relative grid grid-cols-[3rem_1fr] gap-x-5 md:flex md:flex-col md:gap-5"
               >
-                {i < last && <Seam className="absolute top-6 left-12 -right-8 hidden text-brand/40 md:block" />}
+                {i < last && (
+                  <Seam className="absolute top-6 left-12 -right-8 hidden text-brand/40 md:block" />
+                )}
                 <SewnButton
                   className={cn(
                     'relative',
@@ -52,7 +58,9 @@ export function NextSteps({ content }: { content: ContactPageContent['next'] }) 
                     <span className="font-display text-h3 leading-none font-normal text-brand italic">
                       {String(i + 1).padStart(2, '0')}
                     </span>
-                    <span className="font-mono text-eyebrow font-normal text-muted-foreground uppercase">{step.when}</span>
+                    <span className="font-mono text-eyebrow font-normal text-muted-foreground uppercase">
+                      {step.when}
+                    </span>
                   </p>
                   <h3 className="text-h4">{step.title}</h3>
                   <p className="text-small text-muted-foreground">{step.body}</p>

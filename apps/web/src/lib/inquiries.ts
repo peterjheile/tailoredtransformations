@@ -1,5 +1,10 @@
 import 'server-only';
-import { inquiryFieldNames, type Inquiry, type InquiryErrors, type InquiryField } from './inquiry-schema';
+import {
+  inquiryFieldNames,
+  type Inquiry,
+  type InquiryErrors,
+  type InquiryField,
+} from './inquiry-schema';
 
 /**
  * THE ONE PLACE THE CONTACT FORM TALKS TO THE BACKEND.
@@ -51,7 +56,12 @@ export type SendInquiryResult =
 
 export async function sendInquiry(
   inquiry: Inquiry,
-  context: { serviceTitle: string | null; clientIp: string | null; userAgent: string | null; referrer: string | null },
+  context: {
+    serviceTitle: string | null;
+    clientIp: string | null;
+    userAgent: string | null;
+    referrer: string | null;
+  },
 ): Promise<SendInquiryResult> {
   const payload: InquiryPayload = {
     name: inquiry.name,
@@ -64,7 +74,12 @@ export async function sendInquiry(
     preferredContact: inquiry.contactMethod,
     consent: true,
     consentAt: new Date().toISOString(),
-    meta: { page: '/contact', clientIp: context.clientIp, userAgent: context.userAgent, referrer: context.referrer },
+    meta: {
+      page: '/contact',
+      clientIp: context.clientIp,
+      userAgent: context.userAgent,
+      referrer: context.referrer,
+    },
   };
 
   const url = process.env.CONTACT_API_URL;
@@ -94,7 +109,9 @@ export async function sendInquiry(
     if (res.ok) return { ok: true };
     if (res.status === 429) return { ok: false, reason: 'rate-limited' };
     if (res.status === 400 || res.status === 422) {
-      const body = (await res.json().catch(() => null)) as { errors?: Record<string, string | string[]> } | null;
+      const body = (await res.json().catch(() => null)) as {
+        errors?: Record<string, string | string[]>;
+      } | null;
       const errors: InquiryErrors = {};
       for (const [field, value] of Object.entries(body?.errors ?? {})) {
         if ((inquiryFieldNames as readonly string[]).includes(field)) {

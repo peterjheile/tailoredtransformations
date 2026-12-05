@@ -1,7 +1,13 @@
 import { cn } from '@/lib/utils';
 
 /** Small label on stand-in images so nobody ships them by accident. */
-export function PlaceholderTag({ className, label = 'Placeholder image' }: { className?: string; label?: string }) {
+export function PlaceholderTag({
+  className,
+  label = 'Placeholder image',
+}: {
+  className?: string;
+  label?: string;
+}) {
   return (
     <span
       className={cn(

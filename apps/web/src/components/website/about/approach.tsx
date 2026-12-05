@@ -48,7 +48,10 @@ export function Approach({ content }: { content: AboutContent['approach'] }) {
               >
                 {/* marker dropping from the tape */}
                 <span aria-hidden="true" className="hidden h-10 w-px bg-brand md:block" />
-                <span aria-hidden="true" className="-mt-1 hidden size-2 -translate-x-[3.5px] rounded-full bg-highlight md:block" />
+                <span
+                  aria-hidden="true"
+                  className="-mt-1 hidden size-2 -translate-x-[3.5px] rounded-full bg-highlight md:block"
+                />
                 <p className="font-display text-h1 text-brand italic md:pt-2">{step.word}</p>
                 <h3 className="text-h4">{step.title}</h3>
                 <p className="text-body text-muted-foreground">{step.body}</p>

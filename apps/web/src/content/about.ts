@@ -218,7 +218,12 @@ export const about = {
     body: 'Every engagement starts with a conversation about where you are and where you want to go.',
     ctas: [
       { label: 'Request a consultation', href: '/contact', variant: 'primary' },
-      { label: 'Connect on LinkedIn', href: site.social.linkedin, variant: 'secondary', icon: 'linkedin' },
+      {
+        label: 'Connect on LinkedIn',
+        href: site.social.linkedin,
+        variant: 'secondary',
+        icon: 'linkedin',
+      },
     ] satisfies Cta[],
   },
 } as const;

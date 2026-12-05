@@ -4,6 +4,19 @@ import { useState, type SubmitEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { authClient } from '@/lib/auth-client';
+import { ArrowLeftIcon, Loader2Icon } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field';
+import { Input } from '@/components/ui/input';
+import { cn } from '@/lib/utils';
 
 export default function TwoFactorForm() {
   const router = useRouter();
@@ -65,59 +78,74 @@ export default function TwoFactorForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex w-full max-w-sm flex-col gap-4">
-      <h1 className="text-2xl font-semibold">Two-Factor Authentication</h1>
+    <Card>
+      <CardHeader>
+        <CardTitle>
+          <h1 className="font-sans text-h4 font-semibold">Two-factor authentication</h1>
+        </CardTitle>
+        <CardDescription>
+          {useBackupCode
+            ? 'Enter one of your unused backup codes.'
+            : 'Enter the six-digit code from your authenticator app.'}
+        </CardDescription>
+      </CardHeader>
 
-      <p className="text-sm">
-        {useBackupCode
-          ? 'Enter one of your unused backup codes.'
-          : 'Enter the six-digit code from your authenticator app.'}
-      </p>
+      <CardContent>
+        <form onSubmit={handleSubmit} aria-busy={isLoading}>
+          <FieldGroup>
+            <Field>
+              <FieldLabel htmlFor="verification-code">
+                {useBackupCode ? 'Backup code' : 'Authentication code'}
+              </FieldLabel>
+              <Input
+                id="verification-code"
+                type="text"
+                inputMode={useBackupCode ? 'text' : 'numeric'}
+                autoComplete={useBackupCode ? 'off' : 'one-time-code'}
+                autoCapitalize="none"
+                spellCheck={false}
+                value={code}
+                onChange={(event) => setCode(event.target.value)}
+                maxLength={useBackupCode ? undefined : 6}
+                aria-invalid={Boolean(error) || undefined}
+                className={cn(
+                  'h-11 font-mono md:text-base',
+                  !useBackupCode && 'text-center indent-[0.5em] tracking-[0.5em]',
+                )}
+                required
+              />
+            </Field>
 
-      <label htmlFor="verification-code">
-        {useBackupCode ? 'Backup code' : 'Authentication code'}
-      </label>
+            {error && <FieldError>{error}</FieldError>}
 
-      <input
-        id="verification-code"
-        type="text"
-        inputMode={useBackupCode ? 'text' : 'numeric'}
-        autoComplete={useBackupCode ? 'off' : 'one-time-code'}
-        autoCapitalize="none"
-        spellCheck={false}
-        value={code}
-        onChange={(event) => setCode(event.target.value)}
-        maxLength={useBackupCode ? undefined : 6}
-        className="rounded-md border p-3"
-        required
-      />
+            <Field>
+              <Button type="submit" size="lg" disabled={isLoading}>
+                {isLoading && <Loader2Icon className="animate-spin" aria-hidden="true" />}
+                {isLoading ? 'Verifying...' : 'Verify'}
+              </Button>
 
-      {error && (
-        <p role="alert" className="text-sm text-red-500">
-          {error}
-        </p>
-      )}
+              <Button
+                type="button"
+                variant="ghost"
+                onClick={switchVerificationMethod}
+                disabled={isLoading}
+              >
+                {useBackupCode ? 'Use authenticator code' : 'Use a backup code instead'}
+              </Button>
+            </Field>
+          </FieldGroup>
+        </form>
+      </CardContent>
 
-      <button
-        type="submit"
-        disabled={isLoading}
-        className="rounded-md bg-blue-600 p-3 text-white disabled:opacity-50"
-      >
-        {isLoading ? 'Verifying...' : 'Verify'}
-      </button>
-
-      <button
-        type="button"
-        onClick={switchVerificationMethod}
-        disabled={isLoading}
-        className="text-sm underline"
-      >
-        {useBackupCode ? 'Use authenticator code' : 'Use a backup code instead'}
-      </button>
-
-      <Link href="/admin/login" className="text-sm underline">
-        Return to login
-      </Link>
-    </form>
+      <CardFooter className="justify-center">
+        <Link
+          href="/admin/login"
+          className="inline-flex items-center gap-1.5 text-small text-muted-foreground underline hover:text-foreground"
+        >
+          <ArrowLeftIcon className="size-4" aria-hidden="true" />
+          Return to login
+        </Link>
+      </CardFooter>
+    </Card>
   );
 }

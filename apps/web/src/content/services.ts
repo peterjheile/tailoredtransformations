@@ -50,9 +50,18 @@ const staticServices: Service[] = [
     ],
     // DRAFT
     approach: [
-      { title: 'Understand the decision', body: 'We start with what is really at stake: the people, the pressures and the options on the table.' },
-      { title: 'Shape the path', body: 'Together we test the options, sharpen the strategy and agree what “good” looks like.' },
-      { title: 'Stay through execution', body: 'Regular sessions keep momentum, surface what is stuck and adjust the plan as it meets reality.' },
+      {
+        title: 'Understand the decision',
+        body: 'We start with what is really at stake: the people, the pressures and the options on the table.',
+      },
+      {
+        title: 'Shape the path',
+        body: 'Together we test the options, sharpen the strategy and agree what “good” looks like.',
+      },
+      {
+        title: 'Stay through execution',
+        body: 'Regular sessions keep momentum, surface what is stuck and adjust the plan as it meets reality.',
+      },
     ],
     // SOURCE
     offerings: {
@@ -79,7 +88,12 @@ const staticServices: Service[] = [
         name: 'Advisory retainer',
         length: '2–4 meetings a month',
         summary: 'An ongoing advisor in your corner as decisions come up.',
-        includes: ['Scheduled sessions', 'Limited async access', 'Decision support', 'Light document review'],
+        includes: [
+          'Scheduled sessions',
+          'Limited async access',
+          'Decision support',
+          'Light document review',
+        ],
       },
       {
         name: 'Strategic initiative advisory',
@@ -89,7 +103,13 @@ const staticServices: Service[] = [
       },
     ],
     // SOURCE
-    idealClients: ['Executive teams', 'Growth organizations', 'Founder-led companies', 'Nonprofits', 'Enterprises navigating change'],
+    idealClients: [
+      'Executive teams',
+      'Growth organizations',
+      'Founder-led companies',
+      'Nonprofits',
+      'Enterprises navigating change',
+    ],
     // DRAFT
     outcomes: [
       'Clear, confident decisions, made faster',
@@ -127,9 +147,18 @@ const staticServices: Service[] = [
     ],
     // DRAFT
     approach: [
-      { title: 'Map the landscape', body: 'We look at your stakeholders, functions and ways of working as they really are today.' },
-      { title: 'Design what fits', body: 'Strategy, operating model and governance built for your science, your stage and your people.' },
-      { title: 'Embed and execute', body: 'Hands-on support until the new way of working runs on its own.' },
+      {
+        title: 'Map the landscape',
+        body: 'We look at your stakeholders, functions and ways of working as they really are today.',
+      },
+      {
+        title: 'Design what fits',
+        body: 'Strategy, operating model and governance built for your science, your stage and your people.',
+      },
+      {
+        title: 'Embed and execute',
+        body: 'Hands-on support until the new way of working runs on its own.',
+      },
     ],
     // SOURCE
     offerings: {
@@ -148,7 +177,12 @@ const staticServices: Service[] = [
         name: 'Executive advisory',
         length: 'Monthly',
         summary: 'Ongoing senior guidance for life sciences leaders.',
-        includes: ['Thought leader strategy', 'Medical affairs advisory', 'Cross-functional alignment', 'Governance guidance'],
+        includes: [
+          'Thought leader strategy',
+          'Medical affairs advisory',
+          'Cross-functional alignment',
+          'Governance guidance',
+        ],
       },
       {
         name: 'Focused project engagement',
@@ -163,7 +197,13 @@ const staticServices: Service[] = [
       },
     ],
     // SOURCE
-    idealClients: ['Pharma', 'Biotech', 'Medtech', 'Healthcare services', 'Health innovation organizations'],
+    idealClients: [
+      'Pharma',
+      'Biotech',
+      'Medtech',
+      'Healthcare services',
+      'Health innovation organizations',
+    ],
     // DRAFT
     outcomes: [
       'Thought leader engagement with clear purpose and measurable value',
@@ -183,7 +223,8 @@ const staticServices: Service[] = [
     title: 'Executive & Individual Coaching',
     shortTitle: 'Coaching',
     // SOURCE
-    tagline: 'Helping leaders and individuals achieve clarity, growth and sustainable transformation.',
+    tagline:
+      'Helping leaders and individuals achieve clarity, growth and sustainable transformation.',
     audience:
       'Executives, emerging leaders, professionals in transition and individuals seeking intentional growth.',
     icon: 'sprout',
@@ -202,9 +243,18 @@ const staticServices: Service[] = [
     ],
     // DRAFT
     approach: [
-      { title: 'Get clear', body: 'We define where you are, where you want to be and what is really in the way.' },
-      { title: 'Build the plan', body: 'Concrete goals and small, deliberate practices that fit your actual week.' },
-      { title: 'Follow through', body: 'Regular sessions, honest accountability and support between them.' },
+      {
+        title: 'Get clear',
+        body: 'We define where you are, where you want to be and what is really in the way.',
+      },
+      {
+        title: 'Build the plan',
+        body: 'Concrete goals and small, deliberate practices that fit your actual week.',
+      },
+      {
+        title: 'Follow through',
+        body: 'Regular sessions, honest accountability and support between them.',
+      },
     ],
     // SOURCE
     offerings: {
@@ -233,7 +283,12 @@ const staticServices: Service[] = [
       },
     ],
     // SOURCE
-    idealClients: ['Executives', 'Emerging leaders', 'Professionals in transition', 'Individuals seeking intentional growth'],
+    idealClients: [
+      'Executives',
+      'Emerging leaders',
+      'Professionals in transition',
+      'Individuals seeking intentional growth',
+    ],
     // DRAFT
     outcomes: [
       'Clarity about what you want and why',
@@ -272,9 +327,18 @@ const staticServices: Service[] = [
     ],
     // DRAFT
     approach: [
-      { title: 'Diagnose', body: 'Assessments and conversations show how the team really works today.' },
-      { title: 'Design the experience', body: 'Workshops or retreats built around your goals, not a standard agenda.' },
-      { title: 'Make it stick', body: 'Clear commitments, follow-up and accountability once the session ends.' },
+      {
+        title: 'Diagnose',
+        body: 'Assessments and conversations show how the team really works today.',
+      },
+      {
+        title: 'Design the experience',
+        body: 'Workshops or retreats built around your goals, not a standard agenda.',
+      },
+      {
+        title: 'Make it stick',
+        body: 'Clear commitments, follow-up and accountability once the session ends.',
+      },
     ],
     // SOURCE
     offerings: {
@@ -291,12 +355,29 @@ const staticServices: Service[] = [
     },
     // SOURCE (names, lengths) + DRAFT (summaries)
     formats: [
-      { name: 'Half-day workshop', length: 'Half a day', summary: 'A focused session on one team challenge.' },
-      { name: 'Full-day leadership workshop', length: 'One day', summary: 'Deeper work on trust, alignment and how the team operates.' },
-      { name: 'Retreat facilitation', length: 'One or more days', summary: 'Design and facilitation of leadership retreats and offsites.' },
+      {
+        name: 'Half-day workshop',
+        length: 'Half a day',
+        summary: 'A focused session on one team challenge.',
+      },
+      {
+        name: 'Full-day leadership workshop',
+        length: 'One day',
+        summary: 'Deeper work on trust, alignment and how the team operates.',
+      },
+      {
+        name: 'Retreat facilitation',
+        length: 'One or more days',
+        summary: 'Design and facilitation of leadership retreats and offsites.',
+      },
     ],
     // SOURCE
-    idealClients: ['Leadership teams', 'Departments', 'Cross-functional groups', 'Organizations undergoing change'],
+    idealClients: [
+      'Leadership teams',
+      'Departments',
+      'Cross-functional groups',
+      'Organizations undergoing change',
+    ],
     // DRAFT
     outcomes: [
       'Higher trust and more honest conversations',
@@ -334,9 +415,18 @@ const staticServices: Service[] = [
     ],
     // DRAFT
     approach: [
-      { title: 'Learn the room', body: 'We talk about your audience, your goals and what they should leave with.' },
-      { title: 'Tailor the talk', body: 'Stories and ideas chosen for your people, your industry and your moment.' },
-      { title: 'Spark action', body: 'Practical takeaways, and an optional workshop to put them to work.' },
+      {
+        title: 'Learn the room',
+        body: 'We talk about your audience, your goals and what they should leave with.',
+      },
+      {
+        title: 'Tailor the talk',
+        body: 'Stories and ideas chosen for your people, your industry and your moment.',
+      },
+      {
+        title: 'Spark action',
+        body: 'Practical takeaways, and an optional workshop to put them to work.',
+      },
     ],
     // SOURCE
     offerings: {
@@ -352,13 +442,35 @@ const staticServices: Service[] = [
     },
     // SOURCE (names) + DRAFT (length labels, summaries)
     formats: [
-      { name: 'Keynote', length: 'Main stage', summary: 'An opening or closing talk that sets the tone for the event.' },
-      { name: 'Workshop + keynote', length: 'Talk, then practice', summary: 'A keynote followed by a hands-on session to apply the ideas.' },
-      { name: 'Internal corporate events', length: 'Your team', summary: 'Leadership meetings, kick-offs and retreats inside your organization.' },
-      { name: 'Industry events and panels', length: 'Your audience', summary: 'Conferences, panels and professional gatherings.' },
+      {
+        name: 'Keynote',
+        length: 'Main stage',
+        summary: 'An opening or closing talk that sets the tone for the event.',
+      },
+      {
+        name: 'Workshop + keynote',
+        length: 'Talk, then practice',
+        summary: 'A keynote followed by a hands-on session to apply the ideas.',
+      },
+      {
+        name: 'Internal corporate events',
+        length: 'Your team',
+        summary: 'Leadership meetings, kick-offs and retreats inside your organization.',
+      },
+      {
+        name: 'Industry events and panels',
+        length: 'Your audience',
+        summary: 'Conferences, panels and professional gatherings.',
+      },
     ],
     // DRAFT: the plan lists formats, not audiences, for speaking
-    idealClients: ['Corporate leadership teams', 'Industry conferences', 'Professional associations', 'Leadership retreats', 'Panels and forums'],
+    idealClients: [
+      'Corporate leadership teams',
+      'Industry conferences',
+      'Professional associations',
+      'Leadership retreats',
+      'Panels and forums',
+    ],
     // DRAFT
     outcomes: [
       'An audience that leaves with ideas they can use',

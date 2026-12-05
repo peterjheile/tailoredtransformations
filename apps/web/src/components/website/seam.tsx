@@ -17,7 +17,11 @@ export function Seam({ axis = 'x', className }: { axis?: 'x' | 'y'; className?: 
       whileInView={{ clipPath: 'inset(0 0% 0% 0)' }}
       viewport={{ once: true, margin: '-15% 0px' }}
       transition={{ duration: duration.reveal * 2.4, ease: ease.inOut }}
-      className={cn(axis === 'x' ? 'h-0 border-t-2' : 'w-0 border-l-2', 'border-dashed border-current', className)}
+      className={cn(
+        axis === 'x' ? 'h-0 border-t-2' : 'w-0 border-l-2',
+        'border-dashed border-current',
+        className,
+      )}
     />
   );
 }

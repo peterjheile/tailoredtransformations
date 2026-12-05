@@ -25,7 +25,11 @@ export function SplitWords({ text, delay = 0 }: SplitWordsProps) {
               className="inline-block"
               initial={{ y: '110%' }}
               animate={{ y: 0 }}
-              transition={{ duration: duration.reveal, ease: ease.brand, delay: delay + i * stagger }}
+              transition={{
+                duration: duration.reveal,
+                ease: ease.brand,
+                delay: delay + i * stagger,
+              }}
             >
               {word}
             </motion.span>

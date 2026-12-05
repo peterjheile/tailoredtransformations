@@ -122,7 +122,11 @@ export const servicesPage = {
         name: 'Ongoing partnership',
         length: 'Month to month',
         body: 'Advisory retainers, coaching and fractional leadership.',
-        services: ['executive-organizational-advising', 'life-sciences-advising', 'executive-individual-coaching'],
+        services: [
+          'executive-organizational-advising',
+          'life-sciences-advising',
+          'executive-individual-coaching',
+        ],
       },
     ] satisfies EngagementShape[],
   },

@@ -10,11 +10,36 @@ import { Icon } from './icon';
  * tokens; the pattern is drawn in currentColor.
  */
 const cloths = [
-  { pattern: 'pinstripe', ground: 'bg-brand', ink: 'text-brand-foreground', weave: 'text-brand-foreground/25' },
-  { pattern: 'herringbone', ground: 'bg-inverse', ink: 'text-inverse-foreground', weave: 'text-inverse-brand/30' },
-  { pattern: 'birdseye', ground: 'bg-highlight', ink: 'text-highlight-foreground', weave: 'text-highlight-foreground/25' },
-  { pattern: 'gingham', ground: 'bg-brand-subtle', ink: 'text-brand-subtle-foreground', weave: 'text-brand/20' },
-  { pattern: 'basketweave', ground: 'bg-foreground', ink: 'text-background', weave: 'text-background/20' },
+  {
+    pattern: 'pinstripe',
+    ground: 'bg-brand',
+    ink: 'text-brand-foreground',
+    weave: 'text-brand-foreground/25',
+  },
+  {
+    pattern: 'herringbone',
+    ground: 'bg-inverse',
+    ink: 'text-inverse-foreground',
+    weave: 'text-inverse-brand/30',
+  },
+  {
+    pattern: 'birdseye',
+    ground: 'bg-highlight',
+    ink: 'text-highlight-foreground',
+    weave: 'text-highlight-foreground/25',
+  },
+  {
+    pattern: 'gingham',
+    ground: 'bg-brand-subtle',
+    ink: 'text-brand-subtle-foreground',
+    weave: 'text-brand/20',
+  },
+  {
+    pattern: 'basketweave',
+    ground: 'bg-foreground',
+    ink: 'text-background',
+    weave: 'text-background/20',
+  },
 ] as const;
 
 type Pattern = (typeof cloths)[number]['pattern'];
@@ -39,7 +64,15 @@ type SwatchProps = {
 };
 
 /** A fabric swatch with stitched border, woven pattern, grain and a tag. Decorative. */
-export function Swatch({ index, number, label, icon, pinked = true, size = 'lg', className }: SwatchProps) {
+export function Swatch({
+  index,
+  number,
+  label,
+  icon,
+  pinked = true,
+  size = 'lg',
+  className,
+}: SwatchProps) {
   const cloth = clothFor(index);
   return (
     <div
@@ -76,11 +109,18 @@ export function Swatch({ index, number, label, icon, pinked = true, size = 'lg',
         <span
           className={cn(
             'absolute flex flex-col rounded-md bg-background text-foreground shadow-sm',
-            size === 'lg' ? 'bottom-10 left-7 gap-0.5 px-4 py-3 sm:bottom-12 sm:left-9' : 'top-4 left-4 px-2.5 py-1.5',
+            size === 'lg'
+              ? 'bottom-10 left-7 gap-0.5 px-4 py-3 sm:bottom-12 sm:left-9'
+              : 'top-4 left-4 px-2.5 py-1.5',
           )}
         >
           {number && (
-            <span className={cn('font-display italic', size === 'lg' ? 'text-h3 leading-none' : 'text-body leading-none')}>
+            <span
+              className={cn(
+                'font-display italic',
+                size === 'lg' ? 'text-h3 leading-none' : 'text-body leading-none',
+              )}
+            >
               {number}
             </span>
           )}
@@ -105,7 +145,9 @@ function Weave({ pattern, className }: { pattern: Pattern; className?: string })
     },
     herringbone: {
       size: 16,
-      node: <path d="M0 12 8 4l8 8M0 16l8-8 8 8" fill="none" stroke="currentColor" strokeWidth="1.25" />,
+      node: (
+        <path d="M0 12 8 4l8 8M0 16l8-8 8 8" fill="none" stroke="currentColor" strokeWidth="1.25" />
+      ),
     },
     birdseye: {
       size: 12,

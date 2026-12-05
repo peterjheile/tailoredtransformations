@@ -39,10 +39,21 @@ export default async function ServicesPage() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(servicesJsonLd) }} />
-      <ServicesHero content={servicesPage.hero} services={services} numberPrefix={servicesPage.detail.numberPrefix} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd(servicesJsonLd) }}
+      />
+      <ServicesHero
+        content={servicesPage.hero}
+        services={services}
+        numberPrefix={servicesPage.detail.numberPrefix}
+      />
       <ClientsBand content={servicesPage.clients} />
-      <ServiceIndex content={servicesPage.index} services={services} numberPrefix={servicesPage.detail.numberPrefix} />
+      <ServiceIndex
+        content={servicesPage.index}
+        services={services}
+        numberPrefix={servicesPage.detail.numberPrefix}
+      />
       <FitGuide content={servicesPage.fit} services={services} />
       <WaysToWork content={servicesPage.ways} services={services} />
       <ClosingInvite id="services-closing-title" {...servicesPage.closing} />

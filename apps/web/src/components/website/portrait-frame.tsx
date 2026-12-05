@@ -31,11 +31,24 @@ export function PortraitFrame({ image, monogram, sizes, priority, className }: P
       {image.placeholder ? (
         <PortraitArt monogram={monogram} label={image.alt} />
       ) : (
-        <Image src={image.src} alt={image.alt} fill sizes={sizes} priority={priority} className="object-cover" />
+        <Image
+          src={image.src}
+          alt={image.alt}
+          fill
+          sizes={sizes}
+          priority={priority}
+          className="object-cover"
+        />
       )}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-grain opacity-30 mix-blend-overlay" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-grain opacity-30 mix-blend-overlay"
+      />
       {image.placeholder && (
-        <PlaceholderTag label="Portrait to come" className="top-[9%] left-1/2 -translate-x-1/2 whitespace-nowrap" />
+        <PlaceholderTag
+          label="Portrait to come"
+          className="top-[9%] left-1/2 -translate-x-1/2 whitespace-nowrap"
+        />
       )}
     </div>
   );

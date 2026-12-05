@@ -5,7 +5,13 @@ import { Reveal } from '../reveal';
 import { Container, Section } from '../section';
 
 /** "Sound familiar?": the needs the service answers, set as large serif lines. */
-export function ServiceNeeds({ service, content }: { service: Service; content: ServicesPageContent['detail']['needs'] }) {
+export function ServiceNeeds({
+  service,
+  content,
+}: {
+  service: Service;
+  content: ServicesPageContent['detail']['needs'];
+}) {
   return (
     <Section aria-labelledby="needs-title">
       <Container className="grid gap-stack lg:grid-cols-12 lg:gap-x-12">

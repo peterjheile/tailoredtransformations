@@ -48,9 +48,18 @@ export function ServicePicker({
   labelledBy,
   firstId,
 }: Props) {
-  const all = [...options, { slug: NOT_SURE, title: notSureLabel, shortTitle: notSureLabel, number: '' }];
+  const all = [
+    ...options,
+    { slug: NOT_SURE, title: notSureLabel, shortTitle: notSureLabel, number: '' },
+  ];
   return (
-    <div role="radiogroup" aria-labelledby={labelledBy} aria-describedby={describedBy} aria-invalid={invalid || undefined} className="grid gap-3 sm:grid-cols-2">
+    <div
+      role="radiogroup"
+      aria-labelledby={labelledBy}
+      aria-describedby={describedBy}
+      aria-invalid={invalid || undefined}
+      className="grid gap-3 sm:grid-cols-2"
+    >
       {all.map((option, i) => {
         const isNotSure = option.slug === NOT_SURE;
         return (
@@ -82,7 +91,9 @@ export function ServicePicker({
               <span className="font-mono text-eyebrow font-normal text-muted-foreground uppercase">
                 {isNotSure ? notSureNote : `${numberPrefix} ${option.number}`}
               </span>
-              <span className="text-small leading-snug font-semibold text-foreground">{option.title}</span>
+              <span className="text-small leading-snug font-semibold text-foreground">
+                {option.title}
+              </span>
             </span>
             <span
               aria-hidden="true"

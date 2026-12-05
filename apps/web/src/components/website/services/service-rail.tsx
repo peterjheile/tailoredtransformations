@@ -30,7 +30,10 @@ export function ServiceRail({ items, label }: { items: RailItem[]; label: string
     return () => observer.disconnect();
   }, [items]);
 
-  const activeIndex = Math.max(0, items.findIndex((i) => i.id === active));
+  const activeIndex = Math.max(
+    0,
+    items.findIndex((i) => i.id === active),
+  );
 
   return (
     <nav aria-label={label} className="relative pl-8">
@@ -54,8 +57,17 @@ export function ServiceRail({ items, label }: { items: RailItem[]; label: string
                   isActive ? 'text-foreground' : 'text-muted-foreground hover:text-foreground',
                 )}
               >
-                <span className={cn('font-display text-h4 font-normal italic', isActive && 'text-brand')}>{item.number}</span>
-                <span className={cn('text-small', isActive ? 'font-semibold' : 'font-medium')}>{item.label}</span>
+                <span
+                  className={cn(
+                    'font-display text-h4 font-normal italic',
+                    isActive && 'text-brand',
+                  )}
+                >
+                  {item.number}
+                </span>
+                <span className={cn('text-small', isActive ? 'font-semibold' : 'font-medium')}>
+                  {item.label}
+                </span>
               </a>
             </li>
           );

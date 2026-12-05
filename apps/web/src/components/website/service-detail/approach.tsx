@@ -7,7 +7,13 @@ import { Container, Section } from '../section';
 import { SectionHeading } from '../section-heading';
 
 /** How the service helps: steps hung from a tape measure that unrolls in view. */
-export function ServiceApproach({ service, content }: { service: Service; content: ServicesPageContent['detail']['approach'] }) {
+export function ServiceApproach({
+  service,
+  content,
+}: {
+  service: Service;
+  content: ServicesPageContent['detail']['approach'];
+}) {
   const cols = service.approach.length;
   return (
     <Section tone="tint" aria-labelledby="approach-title" className="relative overflow-hidden">
@@ -44,7 +50,10 @@ export function ServiceApproach({ service, content }: { service: Service; conten
                 className="relative flex flex-col gap-3 border-t border-brand/25 pt-6 md:border-t-0 md:pt-0"
               >
                 <span aria-hidden="true" className="hidden h-10 w-px bg-brand md:block" />
-                <span aria-hidden="true" className="-mt-1 hidden size-2 -translate-x-[3.5px] rounded-full bg-highlight md:block" />
+                <span
+                  aria-hidden="true"
+                  className="-mt-1 hidden size-2 -translate-x-[3.5px] rounded-full bg-highlight md:block"
+                />
                 <p aria-hidden="true" className="font-display text-h1 text-brand italic md:pt-2">
                   {String(i + 1).padStart(2, '0')}
                 </p>

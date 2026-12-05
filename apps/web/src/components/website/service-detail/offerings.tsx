@@ -4,7 +4,13 @@ import { Reveal } from '../reveal';
 import { Container, Section } from '../section';
 
 /** What the service covers, then the formats it comes in, as tagged cards. */
-export function ServiceOfferings({ service, content }: { service: Service; content: ServicesPageContent['detail']['offerings'] }) {
+export function ServiceOfferings({
+  service,
+  content,
+}: {
+  service: Service;
+  content: ServicesPageContent['detail']['offerings'];
+}) {
   return (
     <Section aria-labelledby="offerings-title">
       <Container className="flex flex-col gap-section-sm">
@@ -17,8 +23,16 @@ export function ServiceOfferings({ service, content }: { service: Service; conte
           </Reveal>
           <ul className="grid gap-x-10 sm:grid-cols-2 lg:col-span-8">
             {service.offerings.items.map((item, i) => (
-              <Reveal as="li" key={item} index={i % 2} className="flex gap-4 border-b border-border py-5">
-                <span aria-hidden="true" className="mt-[0.8em] w-5 shrink-0 border-t-2 border-dashed border-highlight" />
+              <Reveal
+                as="li"
+                key={item}
+                index={i % 2}
+                className="flex gap-4 border-b border-border py-5"
+              >
+                <span
+                  aria-hidden="true"
+                  className="mt-[0.8em] w-5 shrink-0 border-t-2 border-dashed border-highlight"
+                />
                 <span className="text-h4 font-medium text-foreground">{item}</span>
               </Reveal>
             ))}
@@ -34,7 +48,10 @@ export function ServiceOfferings({ service, content }: { service: Service; conte
               <Reveal as="li" key={format.name} index={i} className="flex">
                 <article className="relative flex w-full flex-col gap-4 overflow-hidden rounded-2xl border bg-card p-6 pt-9 text-card-foreground shadow-xs sm:p-7 sm:pt-10">
                   {/* tape edge */}
-                  <span aria-hidden="true" className="absolute inset-x-0 top-0 h-3 bg-ruler text-brand/35" />
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 top-0 h-3 bg-ruler text-brand/35"
+                  />
                   <p className="w-fit rounded-full bg-highlight-subtle px-3 py-1 font-mono text-eyebrow text-highlight-subtle-foreground uppercase">
                     {format.length}
                   </p>
@@ -44,7 +61,10 @@ export function ServiceOfferings({ service, content }: { service: Service; conte
                     <ul className="mt-auto flex flex-col gap-2 border-t border-dashed border-border pt-4">
                       {format.includes.map((item) => (
                         <li key={item} className="flex gap-2.5 text-small text-foreground">
-                          <span aria-hidden="true" className="mt-[0.55em] size-1.5 shrink-0 rounded-full bg-brand" />
+                          <span
+                            aria-hidden="true"
+                            className="mt-[0.55em] size-1.5 shrink-0 rounded-full bg-brand"
+                          />
                           {item}
                         </li>
                       ))}

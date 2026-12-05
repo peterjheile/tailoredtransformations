@@ -22,9 +22,14 @@ export function TapeMeasure({ marks = 24, onMount = false, className }: TapeMeas
     <motion.div
       aria-hidden="true"
       initial={{ clipPath: 'inset(0 100% 0 0)' }}
-      {...(onMount ? { animate: shown } : { whileInView: shown, viewport: { once: true, margin: '-10% 0px' } })}
+      {...(onMount
+        ? { animate: shown }
+        : { whileInView: shown, viewport: { once: true, margin: '-10% 0px' } })}
       transition={{ duration: duration.reveal * 2, ease: ease.brand, delay: onMount ? 0.4 : 0 }}
-      className={cn('pointer-events-none relative h-8 overflow-hidden rounded-[3px] bg-highlight text-highlight-foreground shadow-sm', className)}
+      className={cn(
+        'pointer-events-none relative h-8 overflow-hidden rounded-[3px] bg-highlight text-highlight-foreground shadow-sm',
+        className,
+      )}
     >
       <div className="absolute inset-x-0 top-0 h-full bg-ruler opacity-45 [background-position:left_top] [transform:scaleY(-1)]" />
       <div className="absolute inset-0 flex">

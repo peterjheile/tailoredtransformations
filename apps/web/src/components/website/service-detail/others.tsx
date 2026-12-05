@@ -26,7 +26,10 @@ export function OtherServices({ others, content, numberPrefix }: Props) {
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {others.map(({ service, index }, i) => (
             <Reveal as="li" key={service.slug} index={i} className="flex">
-              <Link href={serviceHref(service)} className="group flex w-full flex-col gap-4 text-foreground no-underline">
+              <Link
+                href={serviceHref(service)}
+                className="group flex w-full flex-col gap-4 text-foreground no-underline"
+              >
                 <Swatch
                   index={index}
                   size="sm"
@@ -34,11 +37,16 @@ export function OtherServices({ others, content, numberPrefix }: Props) {
                   number={`${numberPrefix} ${serviceNumber(service)}`}
                   className="aspect-[4/3] w-full shadow-xs transition-all duration-(--duration-base) ease-brand group-hover:-translate-y-1 group-hover:shadow-card"
                 />
-                <h3 className="text-h4 transition-colors duration-(--duration-base) group-hover:text-brand">{service.title}</h3>
+                <h3 className="text-h4 transition-colors duration-(--duration-base) group-hover:text-brand">
+                  {service.title}
+                </h3>
                 <p className="text-small text-muted-foreground">{service.tagline}</p>
                 <span className="mt-auto inline-flex items-center gap-1.5 text-small font-semibold text-brand">
                   {service.shortTitle}
-                  <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-(--duration-base) ease-brand group-hover:translate-x-1" />
+                  <ArrowRight
+                    aria-hidden="true"
+                    className="size-4 transition-transform duration-(--duration-base) ease-brand group-hover:translate-x-1"
+                  />
                 </span>
               </Link>
             </Reveal>

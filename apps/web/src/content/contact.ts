@@ -55,7 +55,12 @@ export const contactPage = {
       { kind: 'email', label: 'Email', icon: 'mail' },
       { kind: 'phone', label: 'Phone', icon: 'phone' },
       { kind: 'linkedin', label: 'LinkedIn', icon: 'linkedin', linkText: 'Connect with Rod' },
-      { kind: 'scheduling', label: 'Book a time', icon: 'calendar', linkText: 'Pick a slot that suits you' },
+      {
+        kind: 'scheduling',
+        label: 'Book a time',
+        icon: 'calendar',
+        linkText: 'Pick a slot that suits you',
+      },
       { kind: 'location', label: 'Where', icon: 'map-pin' },
       { kind: 'hours', label: 'Hours', icon: 'clock' },
     ] satisfies DirectLine[],
@@ -100,7 +105,8 @@ export const contactPage = {
       },
       consent: {
         // SOURCE: "Privacy acknowledgment". DRAFT wording.
-        label: 'I agree that Tailored Transformations may use these details to reply to my inquiry, as described in the',
+        label:
+          'I agree that Tailored Transformations may use these details to reply to my inquiry, as described in the',
         linkText: 'Privacy Policy',
         href: '/privacy-policy',
       },
@@ -110,8 +116,10 @@ export const contactPage = {
      * DRAFT. Services the admin adds later fall back to `default`.
      */
     prompts: {
-      default: 'Helpful to include: your role, your organization, and what you would like to be different six months from now.',
-      [NOT_SURE]: 'Helpful to include: what is changing for you or your organization, and what you have already tried.',
+      default:
+        'Helpful to include: your role, your organization, and what you would like to be different six months from now.',
+      [NOT_SURE]:
+        'Helpful to include: what is changing for you or your organization, and what you have already tried.',
       'executive-organizational-advising':
         'Helpful to include: the decision or transformation in front of you, who is involved, and your timeline.',
       'life-sciences-advising':
@@ -120,7 +128,8 @@ export const contactPage = {
         'Helpful to include: your role, the transition or goal you are working on, and how you like to be supported.',
       'team-building':
         'Helpful to include: the team, its size, what is getting in the way, and any offsite or retreat dates.',
-      speaking: 'Helpful to include: the event, date, location, audience size and the format (keynote, panel, workshop).',
+      speaking:
+        'Helpful to include: the event, date, location, audience size and the format (keynote, panel, workshop).',
     } as Record<string, string>,
 
     submit: 'Send inquiry',
@@ -155,7 +164,8 @@ export const contactPage = {
       organizationTooLong: 'Please keep this under 120 characters.',
       serviceInvalid: 'Please choose one of the options.',
       messageRequired: 'Please add a short message.',
-      messageTooShort: 'A little more detail helps Rod prepare. Please write at least {min} characters.',
+      messageTooShort:
+        'A little more detail helps Rod prepare. Please write at least {min} characters.',
       messageTooLong: 'Please keep your message under {max} characters.',
       consentRequired: 'Please confirm you agree, so we can use your details to reply.',
     },
@@ -181,7 +191,11 @@ export const contactPage = {
     titleEmphasis: 'fit.',
     // DRAFT: timings need Rod's confirmation
     steps: [
-      { title: 'You reach out', when: 'Today', body: 'A few lines are enough. Share what is changing and what is at stake.' },
+      {
+        title: 'You reach out',
+        when: 'Today',
+        body: 'A few lines are enough. Share what is changing and what is at stake.',
+      },
       {
         title: 'A personal reply',
         when: 'Within 2 business days',
@@ -205,5 +219,7 @@ export type ContactPageContent = typeof contactPage;
 
 /** Fills {tokens} in a content string. */
 export function fill(template: string, values: Record<string, string | number>) {
-  return template.replace(/\{(\w+)\}/g, (match, key: string) => (key in values ? String(values[key]) : match));
+  return template.replace(/\{(\w+)\}/g, (match, key: string) =>
+    key in values ? String(values[key]) : match,
+  );
 }

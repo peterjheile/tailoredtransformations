@@ -81,12 +81,12 @@
   --color-ink-950: oklch(0.19 0.016 215); /* #0b1618 */
 
   /* Status hues (used only through semantic tokens below) */
-  --color-danger-light: oklch(0.55 0.2 25);    /* #cc272e */
-  --color-danger-dark: oklch(0.68 0.18 25);    /* #f3625d */
+  --color-danger-light: oklch(0.55 0.2 25); /* #cc272e */
+  --color-danger-dark: oklch(0.68 0.18 25); /* #f3625d */
   --color-success-light: oklch(0.52 0.12 155); /* #187c49 */
-  --color-success-dark: oklch(0.75 0.13 155);  /* #62c689 */
-  --color-warning-light: oklch(0.55 0.12 70);  /* #9d6300 */
-  --color-warning-dark: oklch(0.82 0.13 80);   /* #f0ba59 */
+  --color-success-dark: oklch(0.75 0.13 155); /* #62c689 */
+  --color-warning-light: oklch(0.55 0.12 70); /* #9d6300 */
+  --color-warning-dark: oklch(0.82 0.13 80); /* #f0ba59 */
 }
 
 /* --------------------------------------------------------------------------
@@ -97,47 +97,47 @@
   --radius: 0.75rem;
 
   /* Surfaces */
-  --background: var(--color-stone-50);           /* warm linen white */
-  --foreground: var(--color-ink-900);            /* 15.8:1 */
+  --background: var(--color-stone-50); /* warm linen white */
+  --foreground: var(--color-ink-900); /* 15.8:1 */
   --card: oklch(1 0 0);
-  --card-foreground: var(--color-ink-900);       /* 16.3:1 */
+  --card-foreground: var(--color-ink-900); /* 16.3:1 */
   --popover: oklch(1 0 0);
   --popover-foreground: var(--color-ink-900);
 
   /* Actions */
-  --primary: var(--color-spruce-700);            /* main CTA */
-  --primary-foreground: oklch(1 0 0);            /* 6.9:1 */
+  --primary: var(--color-spruce-700); /* main CTA */
+  --primary-foreground: oklch(1 0 0); /* 6.9:1 */
   --secondary: var(--color-stone-200);
-  --secondary-foreground: var(--color-ink-900);  /* 13.9:1 */
+  --secondary-foreground: var(--color-ink-900); /* 13.9:1 */
 
   /* Quiet UI */
   --muted: var(--color-stone-100);
-  --muted-foreground: var(--color-ink-600);      /* 7.1:1 on muted, 7.4:1 on bg */
-  --accent: var(--color-spruce-50);              /* hover/selected rows, menu items */
-  --accent-foreground: var(--color-spruce-800);  /* 8.6:1 */
+  --muted-foreground: var(--color-ink-600); /* 7.1:1 on muted, 7.4:1 on bg */
+  --accent: var(--color-spruce-50); /* hover/selected rows, menu items */
+  --accent-foreground: var(--color-spruce-800); /* 8.6:1 */
 
   /* Feedback */
   --destructive: var(--color-danger-light);
-  --destructive-foreground: oklch(1 0 0);        /* 5.4:1 */
-  --success: var(--color-success-light);         /* 5.1:1 as text on bg */
+  --destructive-foreground: oklch(1 0 0); /* 5.4:1 */
+  --success: var(--color-success-light); /* 5.1:1 as text on bg */
   --success-foreground: oklch(1 0 0);
-  --warning: var(--color-warning-light);         /* 4.8:1 as text on bg */
+  --warning: var(--color-warning-light); /* 4.8:1 as text on bg */
   --warning-foreground: oklch(1 0 0);
 
   /* Lines & focus */
-  --border: var(--color-stone-300);              /* decorative dividers */
-  --input: var(--color-stone-600);               /* form field outline: 3.5:1 */
-  --ring: var(--color-spruce-500);               /* focus ring: 3.2:1 */
+  --border: var(--color-stone-300); /* decorative dividers */
+  --input: var(--color-stone-600); /* form field outline: 3.5:1 */
+  --ring: var(--color-spruce-500); /* focus ring: 3.2:1 */
 
   /* Brand extras */
-  --brand: var(--color-spruce-700);              /* links, eyebrows, icons: 6.6:1 */
+  --brand: var(--color-spruce-700); /* links, eyebrows, icons: 6.6:1 */
   --brand-foreground: oklch(1 0 0);
-  --brand-subtle: var(--color-spruce-50);        /* tinted panels, badges */
+  --brand-subtle: var(--color-spruce-50); /* tinted panels, badges */
   --brand-subtle-foreground: var(--color-spruce-800); /* 8.6:1 */
-  --highlight: var(--color-apricot-400);         /* fills, underlines, dots; never as text */
-  --highlight-foreground: var(--color-ink-950);  /* text on highlight fill: 9.3:1 */
-  --highlight-text: var(--color-apricot-700);    /* apricot as text: 5.3:1 */
-  --highlight-subtle: var(--color-apricot-100);  /* warm panels, quote blocks */
+  --highlight: var(--color-apricot-400); /* fills, underlines, dots; never as text */
+  --highlight-foreground: var(--color-ink-950); /* text on highlight fill: 9.3:1 */
+  --highlight-text: var(--color-apricot-700); /* apricot as text: 5.3:1 */
+  --highlight-subtle: var(--color-apricot-100); /* warm panels, quote blocks */
   --highlight-subtle-foreground: var(--color-apricot-800); /* 6.7:1 */
 
   /* Tint band: soft spruce sections to break up long pages */
@@ -146,9 +146,9 @@
 
   /* Inverse band: deep spruce footer / closing CTA inside the light site */
   --inverse: var(--color-spruce-950);
-  --inverse-foreground: var(--color-stone-50);   /* 15.2:1 */
+  --inverse-foreground: var(--color-stone-50); /* 15.2:1 */
   --inverse-muted-foreground: var(--color-spruce-200); /* 11.7:1 */
-  --inverse-brand: var(--color-apricot-300);     /* 9.8:1 */
+  --inverse-brand: var(--color-apricot-300); /* 9.8:1 */
   --inverse-border: oklch(1 0 0 / 0.14);
 
   /* Gradients */
@@ -163,18 +163,16 @@
     var(--color-stone-50) 45%,
     var(--color-spruce-50) 100%
   );
-  --gradient-hero: radial-gradient(
-      90% 70% at 90% 0%,
-      oklch(0.91 0.06 58 / 0.55) 0%,
-      transparent 60%
-    ),
+  --gradient-hero:
+    radial-gradient(90% 70% at 90% 0%, oklch(0.91 0.06 58 / 0.55) 0%, transparent 60%),
     radial-gradient(70% 60% at 0% 100%, oklch(0.945 0.028 185 / 0.8) 0%, transparent 60%),
     var(--color-stone-50);
 
   /* About page: deep spruce dusk with an apricot sun rising, used behind
      the arch portrait (and as its stand-in until the photo exists).
      Same in both themes. */
-  --gradient-portrait: radial-gradient(
+  --gradient-portrait:
+    radial-gradient(
       55% 40% at 50% 82%,
       oklch(0.85 0.095 58 / 0.95) 0%,
       oklch(0.72 0.13 58 / 0.45) 40%,
@@ -194,14 +192,10 @@
 
   /* Elevation: ink-tinted, soft */
   --elevation-xs: 0 1px 2px oklch(0.24 0.02 215 / 0.05);
-  --elevation-sm: 0 1px 2px oklch(0.24 0.02 215 / 0.05),
-    0 2px 6px oklch(0.24 0.02 215 / 0.05);
-  --elevation-md: 0 2px 4px oklch(0.24 0.02 215 / 0.04),
-    0 10px 28px oklch(0.24 0.02 215 / 0.07);
-  --elevation-lg: 0 4px 8px oklch(0.24 0.02 215 / 0.04),
-    0 24px 56px oklch(0.24 0.02 215 / 0.1);
-  --elevation-glow: 0 0 0 1px oklch(0.63 0.095 185 / 0.25),
-    0 10px 32px oklch(0.63 0.095 185 / 0.2);
+  --elevation-sm: 0 1px 2px oklch(0.24 0.02 215 / 0.05), 0 2px 6px oklch(0.24 0.02 215 / 0.05);
+  --elevation-md: 0 2px 4px oklch(0.24 0.02 215 / 0.04), 0 10px 28px oklch(0.24 0.02 215 / 0.07);
+  --elevation-lg: 0 4px 8px oklch(0.24 0.02 215 / 0.04), 0 24px 56px oklch(0.24 0.02 215 / 0.1);
+  --elevation-glow: 0 0 0 1px oklch(0.63 0.095 185 / 0.25), 0 10px 32px oklch(0.63 0.095 185 / 0.2);
 
   /* Charts (admin) */
   --chart-1: var(--color-spruce-600);
@@ -230,40 +224,40 @@
    -------------------------------------------------------------------------- */
 .dark {
   --background: var(--color-ink-950);
-  --foreground: var(--color-stone-100);          /* 16.9:1 */
+  --foreground: var(--color-stone-100); /* 16.9:1 */
   --card: var(--color-ink-900);
-  --card-foreground: var(--color-stone-100);     /* 15.0:1 */
+  --card-foreground: var(--color-stone-100); /* 15.0:1 */
   --popover: var(--color-ink-900);
   --popover-foreground: var(--color-stone-100);
 
   --primary: var(--color-spruce-300);
-  --primary-foreground: var(--color-ink-950);    /* 10.8:1 */
+  --primary-foreground: var(--color-ink-950); /* 10.8:1 */
   --secondary: var(--color-ink-800);
   --secondary-foreground: var(--color-stone-100); /* 12.4:1 */
 
   --muted: var(--color-ink-800);
-  --muted-foreground: var(--color-ink-300);      /* 6.3:1 on muted, 8.6:1 on bg */
+  --muted-foreground: var(--color-ink-300); /* 6.3:1 on muted, 8.6:1 on bg */
   --accent: var(--color-ink-800);
-  --accent-foreground: var(--color-spruce-200);  /* 10.1:1 */
+  --accent-foreground: var(--color-spruce-200); /* 10.1:1 */
 
   --destructive: var(--color-danger-dark);
   --destructive-foreground: var(--color-ink-950); /* 5.9:1 */
-  --success: var(--color-success-dark);          /* 8.7:1 */
+  --success: var(--color-success-dark); /* 8.7:1 */
   --success-foreground: var(--color-ink-950);
-  --warning: var(--color-warning-dark);          /* 10.4:1 */
+  --warning: var(--color-warning-dark); /* 10.4:1 */
   --warning-foreground: var(--color-ink-950);
 
   --border: oklch(1 0 0 / 0.1);
-  --input: var(--color-ink-400);                 /* 4.9:1 on card */
-  --ring: var(--color-spruce-400);               /* 8.0:1 */
+  --input: var(--color-ink-400); /* 4.9:1 on card */
+  --ring: var(--color-spruce-400); /* 8.0:1 */
 
-  --brand: var(--color-spruce-300);              /* 10.8:1 on bg, 9.6:1 on card */
+  --brand: var(--color-spruce-300); /* 10.8:1 on bg, 9.6:1 on card */
   --brand-foreground: var(--color-ink-950);
   --brand-subtle: oklch(0.63 0.095 185 / 0.16);
   --brand-subtle-foreground: var(--color-spruce-200);
   --highlight: var(--color-apricot-400);
   --highlight-foreground: var(--color-ink-950);
-  --highlight-text: var(--color-apricot-300);    /* 11.4:1 */
+  --highlight-text: var(--color-apricot-300); /* 11.4:1 */
   --highlight-subtle: oklch(0.79 0.12 58 / 0.14);
   --highlight-subtle-foreground: var(--color-apricot-200);
 
@@ -282,11 +276,8 @@
     var(--color-ink-950) 50%,
     oklch(0.39 0.068 185 / 0.45) 100%
   );
-  --gradient-hero: radial-gradient(
-      90% 70% at 90% 0%,
-      oklch(0.45 0.09 58 / 0.35) 0%,
-      transparent 60%
-    ),
+  --gradient-hero:
+    radial-gradient(90% 70% at 90% 0%, oklch(0.45 0.09 58 / 0.35) 0%, transparent 60%),
     radial-gradient(70% 60% at 0% 100%, oklch(0.39 0.068 185 / 0.45) 0%, transparent 60%),
     var(--color-ink-950);
 
@@ -294,8 +285,7 @@
   --elevation-sm: 0 1px 2px oklch(0 0 0 / 0.3), 0 2px 6px oklch(0 0 0 / 0.25);
   --elevation-md: 0 2px 4px oklch(0 0 0 / 0.3), 0 10px 28px oklch(0 0 0 / 0.35);
   --elevation-lg: 0 4px 8px oklch(0 0 0 / 0.3), 0 24px 56px oklch(0 0 0 / 0.45);
-  --elevation-glow: 0 0 0 1px oklch(0.82 0.075 185 / 0.3),
-    0 10px 32px oklch(0.82 0.075 185 / 0.18);
+  --elevation-glow: 0 0 0 1px oklch(0.82 0.075 185 / 0.3), 0 10px 32px oklch(0.82 0.075 185 / 0.18);
 
   --chart-1: var(--color-spruce-300);
   --chart-2: var(--color-apricot-300);
@@ -470,9 +460,9 @@
   --container-wide: 84rem;
 
   /* Motion. Mirror these in src/lib/motion.ts for Motion (it needs JS numbers). */
-  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);     /* calm, decisive ease-out */
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1); /* calm, decisive ease-out */
   --ease-in-out-brand: cubic-bezier(0.65, 0, 0.35, 1);
-  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);  /* small overshoot, use sparingly */
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1); /* small overshoot, use sparingly */
 
   --animate-fade-up: fade-up 0.7s var(--ease-brand) both;
   --animate-fade-in: fade-in 0.5s var(--ease-brand) both;
@@ -508,11 +498,11 @@
 
 /* Durations aren't a Tailwind theme namespace; use duration-(--duration-base) */
 :root {
-  --duration-fast: 150ms;   /* hovers, toggles */
-  --duration-base: 250ms;   /* buttons, menus, popovers */
-  --duration-slow: 450ms;   /* drawers, accordions */
+  --duration-fast: 150ms; /* hovers, toggles */
+  --duration-base: 250ms; /* buttons, menus, popovers */
+  --duration-slow: 450ms; /* drawers, accordions */
   --duration-reveal: 700ms; /* scroll-in section reveals */
-  --stagger: 80ms;          /* delay between staggered children */
+  --stagger: 80ms; /* delay between staggered children */
   --duration-count: 1600ms; /* number count-ups */
 }
 
@@ -529,24 +519,35 @@
 }
 
 @utility bg-ruler {
-  background-image: linear-gradient(to right, currentColor 1px, transparent 1px),
+  background-image:
+    linear-gradient(to right, currentColor 1px, transparent 1px),
     linear-gradient(to right, currentColor 1px, transparent 1px);
-  background-size: var(--ruler-step-major) 100%, var(--ruler-step) 40%;
-  background-position: left bottom, left bottom;
+  background-size:
+    var(--ruler-step-major) 100%,
+    var(--ruler-step) 40%;
+  background-position:
+    left bottom,
+    left bottom;
   background-repeat: repeat-x;
 }
 
 @utility bg-ruler-y {
-  background-image: linear-gradient(to bottom, currentColor 1px, transparent 1px),
+  background-image:
+    linear-gradient(to bottom, currentColor 1px, transparent 1px),
     linear-gradient(to bottom, currentColor 1px, transparent 1px);
-  background-size: 100% var(--ruler-step-major), 40% var(--ruler-step);
-  background-position: left top, left top;
+  background-size:
+    100% var(--ruler-step-major),
+    40% var(--ruler-step);
+  background-position:
+    left top,
+    left top;
   background-repeat: repeat-y;
 }
 
 /* Mask only (alpha), so it works on any background. Teeth are --pinked-size wide. */
 @utility edge-pinked {
-  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--pinked-size) 100%;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% /
+    var(--pinked-size) 100%;
 }
 
 /* --------------------------------------------------------------------------

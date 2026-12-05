@@ -15,7 +15,12 @@ type ConcentricArcsProps = {
 export function ConcentricArcs({ rings = 6, arch = false, className }: ConcentricArcsProps) {
   const step = 48 / rings;
   return (
-    <svg aria-hidden="true" viewBox="0 0 100 100" fill="none" className={cn('pointer-events-none', className)}>
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 100 100"
+      fill="none"
+      className={cn('pointer-events-none', className)}
+    >
       {Array.from({ length: rings }, (_, i) => {
         const r = 50 - i * step;
         return arch ? (
@@ -27,7 +32,15 @@ export function ConcentricArcs({ rings = 6, arch = false, className }: Concentri
             vectorEffect="non-scaling-stroke"
           />
         ) : (
-          <circle key={r} cx="50" cy="50" r={r} stroke="currentColor" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+          <circle
+            key={r}
+            cx="50"
+            cy="50"
+            r={r}
+            stroke="currentColor"
+            strokeWidth="1"
+            vectorEffect="non-scaling-stroke"
+          />
         );
       })}
     </svg>

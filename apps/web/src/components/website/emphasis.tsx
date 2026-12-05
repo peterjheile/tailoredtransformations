@@ -20,11 +20,23 @@ type EmphasisProps = {
  * apricot stroke underneath that draws itself in. Decorative stroke only:
  * the word itself is a plain <em>.
  */
-export function Emphasis({ children, delay = 0.2, onMount = false, inverse = false, className }: EmphasisProps) {
+export function Emphasis({
+  children,
+  delay = 0.2,
+  onMount = false,
+  inverse = false,
+  className,
+}: EmphasisProps) {
   const draw = { pathLength: 1, opacity: 1 };
   const transition = { duration: duration.reveal * 1.4, ease: ease.inOut, delay };
   return (
-    <em className={cn('relative inline-block whitespace-nowrap', inverse ? 'text-inverse-brand' : 'text-brand', className)}>
+    <em
+      className={cn(
+        'relative inline-block whitespace-nowrap',
+        inverse ? 'text-inverse-brand' : 'text-brand',
+        className,
+      )}
+    >
       {children}
       <motion.svg
         aria-hidden="true"
@@ -40,7 +52,9 @@ export function Emphasis({ children, delay = 0.2, onMount = false, inverse = fal
           strokeLinecap="round"
           vectorEffect="non-scaling-stroke"
           initial={{ pathLength: 0, opacity: 0 }}
-          {...(onMount ? { animate: draw } : { whileInView: draw, viewport: { once: true, margin: '-10% 0px' } })}
+          {...(onMount
+            ? { animate: draw }
+            : { whileInView: draw, viewport: { once: true, margin: '-10% 0px' } })}
           transition={transition}
         />
       </motion.svg>

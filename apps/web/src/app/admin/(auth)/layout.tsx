@@ -2,6 +2,7 @@ import { Suspense, type ReactNode } from 'react';
 import { redirect } from 'next/navigation';
 import { getSession } from '@/lib/auth-server';
 import AuthLoading from '@/components/auth/auth-loading';
+import { AuthShell } from '@/components/admin/auth-shell';
 
 async function AuthGuard({ children }: { children: ReactNode }) {
   const session = await getSession();
@@ -14,7 +15,7 @@ async function AuthGuard({ children }: { children: ReactNode }) {
     redirect('/admin/unauthorized');
   }
 
-  return <>{children}</>;
+  return <AuthShell>{children}</AuthShell>;
 }
 
 export default function AuthLayout({ children }: { children: ReactNode }) {

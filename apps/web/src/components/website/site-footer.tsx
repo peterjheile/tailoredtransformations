@@ -76,7 +76,7 @@ export async function SiteFooter() {
 
         <div className="mt-stack flex flex-col gap-3 border-t border-inverse-border pt-6 text-small text-inverse-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © <FullYear/> {site.legalName}. All rights reserved.
+            © <FullYear /> {site.legalName}. All rights reserved.
           </p>
           <ul className="flex gap-6">
             {site.footer.legal.map((item) => (

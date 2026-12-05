@@ -24,7 +24,11 @@ export function ClosingInvite({ id, title, titleEmphasis, body, ctas }: Props) {
     <Section tone="dawn" aria-labelledby={id} className="relative isolate overflow-hidden pb-0">
       <Container className="relative flex flex-col items-center">
         <div className="relative w-full max-w-4xl">
-          <ConcentricArcs arch rings={5} className="absolute inset-x-0 bottom-0 -z-10 mx-auto aspect-square w-full text-brand/25" />
+          <ConcentricArcs
+            arch
+            rings={5}
+            className="absolute inset-x-0 bottom-0 -z-10 mx-auto aspect-square w-full text-brand/25"
+          />
           <Reveal className="mx-auto flex max-w-2xl flex-col items-center gap-6 px-4 pt-[18%] pb-section text-center">
             <h2 id={id} className="text-h1">
               {title} <Emphasis>{titleEmphasis}</Emphasis>

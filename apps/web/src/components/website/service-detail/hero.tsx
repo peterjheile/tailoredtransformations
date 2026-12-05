@@ -26,14 +26,20 @@ export function ServiceHero({ service, index, content }: Props) {
       aria-labelledby="service-title"
       className="relative isolate overflow-hidden bg-(image:--gradient-hero) pt-10 pb-section sm:pt-12"
     >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-grain opacity-[0.07] mix-blend-multiply" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-grain opacity-[0.07] mix-blend-multiply"
+      />
 
       <Container size="wide" className="flex flex-col gap-section-sm">
         <Reveal onMount>
           <nav aria-label="Breadcrumb">
             <ol className="flex items-center gap-2 text-small text-muted-foreground">
               <li>
-                <Link href="/services" className="font-semibold text-muted-foreground no-underline transition-colors duration-(--duration-fast) hover:text-foreground">
+                <Link
+                  href="/services"
+                  className="font-semibold text-muted-foreground no-underline transition-colors duration-(--duration-fast) hover:text-foreground"
+                >
                   {content.breadcrumbLabel}
                 </Link>
               </li>
@@ -79,8 +85,15 @@ export function ServiceHero({ service, index, content }: Props) {
             </Reveal>
           </div>
 
-          <Reveal onMount index={2} className="relative mx-auto w-full max-w-sm sm:max-w-md lg:col-span-5 lg:max-w-none lg:pl-8">
-            <div aria-hidden="true" className="absolute top-[10%] bottom-[16%] -left-2 hidden w-5 bg-ruler-y text-brand/35 sm:block lg:left-0" />
+          <Reveal
+            onMount
+            index={2}
+            className="relative mx-auto w-full max-w-sm sm:max-w-md lg:col-span-5 lg:max-w-none lg:pl-8"
+          >
+            <div
+              aria-hidden="true"
+              className="absolute top-[10%] bottom-[16%] -left-2 hidden w-5 bg-ruler-y text-brand/35 sm:block lg:left-0"
+            />
             <Swatch
               index={index}
               icon={service.icon}

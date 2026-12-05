@@ -24,7 +24,11 @@ export function FanCard({ angle, shift, index, children }: FanCardProps) {
       initial={{ rotate: 0, x: '0%', opacity: 0, y: 24 }}
       animate={{ rotate: angle, x: `${shift}%`, opacity: 1, y: 0 }}
       whileHover={{ y: -14 }}
-      transition={{ duration: duration.reveal * 1.6, ease: ease.brand, delay: 0.35 + index * stagger }}
+      transition={{
+        duration: duration.reveal * 1.6,
+        ease: ease.brand,
+        delay: 0.35 + index * stagger,
+      }}
     >
       {children}
     </motion.div>

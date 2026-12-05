@@ -4,6 +4,11 @@ import { useState, type SubmitEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { authClient } from '@/lib/auth-client';
 import Link from 'next/link';
+import { Loader2Icon } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field';
+import { Input } from '@/components/ui/input';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -45,50 +50,61 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center p-6">
-      <form onSubmit={handleSubmit} className="flex w-full max-w-sm flex-col gap-4">
-        <h1 className="text-2xl font-semibold">Administrator Login</h1>
+    <Card>
+      <CardHeader>
+        <CardTitle>
+          <h1 className="font-sans text-h4 font-semibold">Administrator login</h1>
+        </CardTitle>
+        <CardDescription>Sign in to manage the website.</CardDescription>
+      </CardHeader>
 
-        <label htmlFor="email">Email</label>
-        <input
-          id="email"
-          type="email"
-          autoComplete="email"
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
-          className="rounded-md border p-3"
-          required
-        />
+      <CardContent>
+        <form onSubmit={handleSubmit} aria-busy={isLoading}>
+          <FieldGroup>
+            <Field>
+              <FieldLabel htmlFor="email">Email</FieldLabel>
+              <Input
+                id="email"
+                type="email"
+                autoComplete="email"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                aria-invalid={Boolean(error) || undefined}
+                required
+              />
+            </Field>
 
-        <label htmlFor="password">Password</label>
-        <input
-          id="password"
-          type="password"
-          autoComplete="current-password"
-          value={password}
-          onChange={(event) => setPassword(event.target.value)}
-          className="rounded-md border p-3"
-          required
-        />
+            <Field>
+              <FieldLabel htmlFor="password">Password</FieldLabel>
+              <Input
+                id="password"
+                type="password"
+                autoComplete="current-password"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                aria-invalid={Boolean(error) || undefined}
+                required
+              />
+            </Field>
 
-        {error && (
-          <p role="alert" className="text-sm text-red-500">
-            {error}
-          </p>
-        )}
+            {error && <FieldError>{error}</FieldError>}
 
-        <button
-          type="submit"
-          disabled={isLoading}
-          className="rounded-md bg-blue-600 p-3 text-white disabled:opacity-50"
-        >
-          {isLoading ? 'Signing in...' : 'Sign in'}
-        </button>
+            <Field>
+              <Button type="submit" size="lg" disabled={isLoading}>
+                {isLoading && <Loader2Icon className="animate-spin" aria-hidden="true" />}
+                {isLoading ? 'Signing in...' : 'Sign in'}
+              </Button>
 
-        <Link href="/admin/forgot-password" className="text-sm underline">
-          Forgot password?
-        </Link>
-      </form>
-    </main>
+              <Link
+                href="/admin/forgot-password"
+                className="text-center text-small text-muted-foreground underline hover:text-foreground"
+              >
+                Forgot password?
+              </Link>
+            </Field>
+          </FieldGroup>
+        </form>
+      </CardContent>
+    </Card>
   );
 }

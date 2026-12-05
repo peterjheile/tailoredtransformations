@@ -3,6 +3,18 @@
 import { useState, type SubmitEvent } from 'react';
 import Link from 'next/link';
 import { authClient } from '@/lib/auth-client';
+import { ArrowLeftIcon, Loader2Icon, MailCheckIcon } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field';
+import { Input } from '@/components/ui/input';
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState('');
@@ -36,51 +48,63 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center p-6">
-      <div className="flex w-full max-w-sm flex-col gap-4">
-        <h1 className="text-2xl font-semibold">Forgot Password</h1>
+    <Card>
+      <CardHeader>
+        <CardTitle>
+          <h1 className="font-sans text-h4 font-semibold">Forgot password</h1>
+        </CardTitle>
+        {!isSubmitted && (
+          <CardDescription>Enter your email address to request a password reset.</CardDescription>
+        )}
+      </CardHeader>
 
+      <CardContent>
         {isSubmitted ? (
-          <p role="status">
-            If an account exists with that email address, you will receive a password reset link
-            shortly.
-          </p>
+          <div role="status" className="flex gap-3 rounded-lg bg-muted p-4 text-small">
+            <MailCheckIcon className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
+            <p>
+              If an account exists with that email address, you will receive a password reset link
+              shortly.
+            </p>
+          </div>
         ) : (
-          <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-            <p className="text-sm">Enter your email address to request a password reset.</p>
+          <form onSubmit={handleSubmit} aria-busy={isLoading}>
+            <FieldGroup>
+              <Field>
+                <FieldLabel htmlFor="email">Email</FieldLabel>
+                <Input
+                  id="email"
+                  type="email"
+                  autoComplete="email"
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                  aria-invalid={Boolean(error) || undefined}
+                  required
+                />
+              </Field>
 
-            <label htmlFor="email">Email</label>
+              {error && <FieldError>{error}</FieldError>}
 
-            <input
-              id="email"
-              type="email"
-              autoComplete="email"
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              className="rounded-md border p-3"
-              required
-            />
-
-            {error && (
-              <p role="alert" className="text-sm text-red-500">
-                {error}
-              </p>
-            )}
-
-            <button
-              type="submit"
-              disabled={isLoading}
-              className="rounded-md bg-blue-600 p-3 text-white disabled:opacity-50"
-            >
-              {isLoading ? 'Sending...' : 'Send reset link'}
-            </button>
+              <Field>
+                <Button type="submit" size="lg" disabled={isLoading}>
+                  {isLoading && <Loader2Icon className="animate-spin" aria-hidden="true" />}
+                  {isLoading ? 'Sending...' : 'Send reset link'}
+                </Button>
+              </Field>
+            </FieldGroup>
           </form>
         )}
+      </CardContent>
 
-        <Link href="/admin/login" className="text-sm underline">
+      <CardFooter className="justify-center">
+        <Link
+          href="/admin/login"
+          className="inline-flex items-center gap-1.5 text-small text-muted-foreground underline hover:text-foreground"
+        >
+          <ArrowLeftIcon className="size-4" aria-hidden="true" />
           Return to login
         </Link>
-      </div>
-    </main>
+      </CardFooter>
+    </Card>
   );
 }
