@@ -10,10 +10,12 @@ export async function cleanTestDatabase(prisma: PrismaClient) {
   }
 
   await prisma.$transaction([
+    prisma.service.deleteMany(),
     prisma.twoFactor.deleteMany(),
     prisma.session.deleteMany(),
     prisma.account.deleteMany(),
     prisma.verification.deleteMany(),
     prisma.user.deleteMany(),
   ]);
+  
 }
