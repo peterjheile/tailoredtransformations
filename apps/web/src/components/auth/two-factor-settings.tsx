@@ -4,6 +4,16 @@ import { useState, type SubmitEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { QRCodeSVG } from 'qrcode.react';
 import { authClient } from '@/lib/auth-client';
+import { Loader2Icon, ShieldCheckIcon } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from '@/components/ui/field';
+import { Input } from '@/components/ui/input';
 
 interface TwoFactorSettingsProps {
   enabled: boolean;
@@ -175,189 +185,203 @@ export default function TwoFactorSettings({ enabled, required = false }: TwoFact
   }
 
   return (
-    <div className="flex w-full max-w-md flex-col gap-4">
-      <h2 className="text-xl font-semibold">Two-Factor Authentication</h2>
+    <section aria-labelledby="two-factor-heading" className="flex w-full max-w-md flex-col gap-5">
+      <h2 id="two-factor-heading" className="font-sans text-body font-semibold">
+        Two-factor authentication
+      </h2>
 
       {step === 'initial' && enabled && (
-        <div className="flex flex-col gap-4">
-          <p className="text-sm text-green-600">Two-factor authentication is enabled.</p>
+        <div className="flex flex-col gap-5">
+          <p className="inline-flex items-center gap-2 text-small font-medium text-success">
+            <ShieldCheckIcon className="size-5" aria-hidden="true" />
+            Two-factor authentication is enabled.
+          </p>
 
           {!managementAction && (
-            <div className="flex flex-col gap-3">
-              <button
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <Button
                 type="button"
+                variant="outline"
                 onClick={() => handleManagementAction('regenerate')}
-                className="rounded-md border p-3"
               >
                 Generate new backup codes
-              </button>
+              </Button>
 
-              <button
+              <Button
                 type="button"
+                variant="destructive"
                 onClick={() => handleManagementAction('disable')}
-                className="rounded-md bg-red-600 p-3 text-white"
               >
                 Disable two-factor authentication
-              </button>
+              </Button>
             </div>
           )}
 
           {managementAction && (
             <form
               onSubmit={managementAction === 'disable' ? handleDisable : handleRegenerate}
-              className="flex flex-col gap-4"
+              aria-busy={isLoading}
+              className="flex flex-col gap-5 rounded-lg border p-4"
             >
-              <h3 className="font-semibold">
-                {managementAction === 'disable'
-                  ? 'Disable two-factor authentication'
-                  : 'Generate new backup codes'}
-              </h3>
+              <div className="flex flex-col gap-1">
+                <h3 className="text-body font-semibold">
+                  {managementAction === 'disable'
+                    ? 'Disable two-factor authentication'
+                    : 'Generate new backup codes'}
+                </h3>
 
-              <p className="text-sm">
-                {managementAction === 'disable'
-                  ? 'Disabling two-factor authentication will reduce the security of your account.'
-                  : 'Generating new backup codes will invalidate all of your existing backup codes.'}
-              </p>
+                <p className="text-small text-muted-foreground">
+                  {managementAction === 'disable'
+                    ? 'Disabling two-factor authentication will reduce the security of your account.'
+                    : 'Generating new backup codes will invalidate all of your existing backup codes.'}
+                </p>
+              </div>
 
-              <label htmlFor="management-password">Current password</label>
+              <Field>
+                <FieldLabel htmlFor="management-password">Current password</FieldLabel>
+                <Input
+                  id="management-password"
+                  type="password"
+                  autoComplete="current-password"
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
+                  aria-invalid={Boolean(error) || undefined}
+                  required
+                />
+              </Field>
 
-              <input
-                id="management-password"
-                type="password"
-                autoComplete="current-password"
-                value={password}
-                onChange={(event) => setPassword(event.target.value)}
-                className="rounded-md border p-3"
-                required
-              />
+              <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+                <Button
+                  type="button"
+                  variant="ghost"
+                  disabled={isLoading}
+                  onClick={() => handleManagementAction(null)}
+                >
+                  Cancel
+                </Button>
 
-              <button
-                type="submit"
-                disabled={isLoading}
-                className={`rounded-md p-3 text-white disabled:opacity-50 ${
-                  managementAction === 'disable' ? 'bg-red-600' : 'bg-blue-600'
-                }`}
-              >
-                {isLoading
-                  ? 'Processing...'
-                  : managementAction === 'disable'
-                    ? 'Confirm and disable'
-                    : 'Generate backup codes'}
-              </button>
-
-              <button
-                type="button"
-                disabled={isLoading}
-                onClick={() => handleManagementAction(null)}
-                className="text-sm underline"
-              >
-                Cancel
-              </button>
+                <Button
+                  type="submit"
+                  variant={managementAction === 'disable' ? 'destructive' : 'default'}
+                  disabled={isLoading}
+                >
+                  {isLoading && <Loader2Icon className="animate-spin" aria-hidden="true" />}
+                  {isLoading
+                    ? 'Processing...'
+                    : managementAction === 'disable'
+                      ? 'Confirm and disable'
+                      : 'Generate backup codes'}
+                </Button>
+              </div>
             </form>
           )}
         </div>
       )}
 
       {step === 'initial' && !enabled && (
-        <form onSubmit={handleEnable} className="flex flex-col gap-4">
-          <p className="text-sm">
-            Protect your account with an additional verification code from an authenticator app.
-          </p>
+        <form onSubmit={handleEnable} aria-busy={isLoading}>
+          <FieldGroup>
+            <p className="text-small text-muted-foreground">
+              Protect your account with an additional verification code from an authenticator app.
+            </p>
 
-          <label htmlFor="two-factor-password">Current password</label>
+            <Field>
+              <FieldLabel htmlFor="two-factor-password">Current password</FieldLabel>
+              <Input
+                id="two-factor-password"
+                type="password"
+                autoComplete="current-password"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                aria-invalid={Boolean(error) || undefined}
+                required
+              />
+            </Field>
 
-          <input
-            id="two-factor-password"
-            type="password"
-            autoComplete="current-password"
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-            className="rounded-md border p-3"
-            required
-          />
-
-          <button
-            type="submit"
-            disabled={isLoading}
-            className="rounded-md bg-blue-600 p-3 text-white disabled:opacity-50"
-          >
-            {isLoading ? 'Preparing setup...' : 'Set up two-factor authentication'}
-          </button>
+            <Field>
+              <Button type="submit" size="lg" disabled={isLoading}>
+                {isLoading && <Loader2Icon className="animate-spin" aria-hidden="true" />}
+                {isLoading ? 'Preparing setup...' : 'Set up two-factor authentication'}
+              </Button>
+            </Field>
+          </FieldGroup>
         </form>
       )}
 
       {step === 'verify' && (
-        <form onSubmit={handleVerify} className="flex flex-col gap-4">
-          <p className="text-sm">Scan this QR code using your authenticator app.</p>
+        <form onSubmit={handleVerify} aria-busy={isLoading}>
+          <FieldGroup>
+            <div className="flex flex-col items-center gap-4 rounded-lg border p-4">
+              <p className="text-center text-small text-muted-foreground">
+                Scan this QR code using your authenticator app.
+              </p>
 
-          <div className="w-fit rounded-md bg-white p-4">
-            <QRCodeSVG value={totpURI} size={200} />
-          </div>
+              {/* Quiet zone stays white in dark mode so phones can scan it. */}
+              <div className="w-fit rounded-md bg-qr-surface p-4">
+                <QRCodeSVG value={totpURI} size={200} />
+              </div>
+            </div>
 
-          <p className="text-sm">
-            Enter the six-digit code generated by your app to complete the setup.
-          </p>
+            <Field>
+              <FieldLabel htmlFor="two-factor-code">Authentication code</FieldLabel>
+              <FieldDescription>
+                Enter the six-digit code generated by your app to complete the setup.
+              </FieldDescription>
+              <Input
+                id="two-factor-code"
+                type="text"
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                value={code}
+                onChange={(event) => setCode(event.target.value)}
+                maxLength={6}
+                aria-invalid={Boolean(error) || undefined}
+                className="h-11 text-center indent-[0.5em] font-mono tracking-[0.5em] md:text-base"
+                required
+              />
+            </Field>
 
-          <label htmlFor="two-factor-code">Authentication code</label>
-
-          <input
-            id="two-factor-code"
-            type="text"
-            inputMode="numeric"
-            autoComplete="one-time-code"
-            value={code}
-            onChange={(event) => setCode(event.target.value)}
-            maxLength={6}
-            className="rounded-md border p-3"
-            required
-          />
-
-          <button
-            type="submit"
-            disabled={isLoading}
-            className="rounded-md bg-blue-600 p-3 text-white disabled:opacity-50"
-          >
-            {isLoading ? 'Verifying...' : 'Verify and enable'}
-          </button>
+            <Field>
+              <Button type="submit" size="lg" disabled={isLoading}>
+                {isLoading && <Loader2Icon className="animate-spin" aria-hidden="true" />}
+                {isLoading ? 'Verifying...' : 'Verify and enable'}
+              </Button>
+            </Field>
+          </FieldGroup>
         </form>
       )}
 
       {step === 'complete' && (
-        <div className="flex flex-col gap-4">
-          <p role="status" className="text-green-600">
+        <div className="flex flex-col gap-5">
+          <p role="status" className="inline-flex items-center gap-2 font-medium text-success">
+            <ShieldCheckIcon className="size-5" aria-hidden="true" />
             Your backup codes are ready.
           </p>
 
-          <h3 className="font-semibold">Backup codes</h3>
+          <div className="flex flex-col gap-1">
+            <h3 className="text-body font-semibold">Backup codes</h3>
 
-          <p className="text-sm">
-            Save these codes somewhere secure. Each code can be used once if you lose access to your
-            authenticator app.
-          </p>
+            <p className="text-small text-muted-foreground">
+              Save these codes somewhere secure. Each code can be used once if you lose access to
+              your authenticator app.
+            </p>
+          </div>
 
-          <div className="grid grid-cols-2 gap-2 rounded-md border p-4">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-2 rounded-lg border bg-muted p-4">
             {backupCodes.map((backupCode) => (
-              <code key={backupCode} className="text-sm">
+              <code key={backupCode} className="font-mono text-small">
                 {backupCode}
               </code>
             ))}
           </div>
 
-          <button
-            type="button"
-            onClick={handleComplete}
-            className="rounded-md bg-blue-600 p-3 text-white"
-          >
+          <Button type="button" size="lg" onClick={handleComplete}>
             I have saved my backup codes
-          </button>
+          </Button>
         </div>
       )}
 
-      {error && (
-        <p role="alert" className="text-sm text-red-500">
-          {error}
-        </p>
-      )}
-    </div>
+      {error && <FieldError>{error}</FieldError>}
+    </section>
   );
 }

@@ -6,6 +6,25 @@ import Link from 'next/link';
 import { authClient } from '@/lib/auth-client';
 
 import { MIN_PASSWORD_LENGTH, MAX_PASSWORD_LENGTH } from '@/lib/auth.constants';
+import { ArrowLeftIcon, CircleCheckIcon, Loader2Icon, TriangleAlertIcon } from 'lucide-react';
+import { Button, buttonVariants } from '@/components/ui/button';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from '@/components/ui/field';
+import { Input } from '@/components/ui/input';
+import { cn } from '@/lib/utils';
 
 export default function ResetPasswordForm() {
   const searchParams = useSearchParams();
@@ -66,83 +85,122 @@ export default function ResetPasswordForm() {
 
   if (isSuccess) {
     return (
-      <div className="flex flex-col gap-4">
-        <h1 className="text-2xl font-semibold">Password Reset Successful</h1>
+      <Card>
+        <CardHeader>
+          <CardTitle>
+            <h1 className="font-sans text-h4 font-semibold">Password reset successful</h1>
+          </CardTitle>
+        </CardHeader>
 
-        <p role="status">
-          Your password has been updated. You can now sign in with your new password.
-        </p>
+        <CardContent>
+          <div role="status" className="flex gap-3 rounded-lg bg-muted p-4 text-small">
+            <CircleCheckIcon className="mt-0.5 size-5 shrink-0 text-success" aria-hidden="true" />
+            <p>Your password has been updated. You can now sign in with your new password.</p>
+          </div>
+        </CardContent>
 
-        <Link href="/admin/login" className="text-sm underline">
-          Return to login
-        </Link>
-      </div>
+        <CardFooter>
+          <Link href="/admin/login" className={cn(buttonVariants({ size: 'lg' }), 'w-full no-underline')}>
+            Return to login
+          </Link>
+        </CardFooter>
+      </Card>
     );
   }
 
   if (!token || tokenError) {
     return (
-      <div className="flex flex-col gap-4">
-        <h1 className="text-2xl font-semibold">Invalid Reset Link</h1>
+      <Card>
+        <CardHeader>
+          <CardTitle>
+            <h1 className="font-sans text-h4 font-semibold">Invalid reset link</h1>
+          </CardTitle>
+        </CardHeader>
 
-        <p>This password reset link is invalid or has expired. Please request a new one.</p>
+        <CardContent>
+          <div className="flex gap-3 rounded-lg bg-muted p-4 text-small">
+            <TriangleAlertIcon className="mt-0.5 size-5 shrink-0 text-warning" aria-hidden="true" />
+            <p>This password reset link is invalid or has expired. Please request a new one.</p>
+          </div>
+        </CardContent>
 
-        <Link href="/admin/forgot-password" className="text-sm underline">
-          Request a new reset link
-        </Link>
-      </div>
+        <CardFooter>
+          <Link
+            href="/admin/forgot-password"
+            className={cn(buttonVariants({ size: 'lg' }), 'w-full no-underline')}
+          >
+            Request a new reset link
+          </Link>
+        </CardFooter>
+      </Card>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-      <h1 className="text-2xl font-semibold">Reset Password</h1>
+    <Card>
+      <CardHeader>
+        <CardTitle>
+          <h1 className="font-sans text-h4 font-semibold">Reset password</h1>
+        </CardTitle>
+        <CardDescription>Enter a new password for your account.</CardDescription>
+      </CardHeader>
 
-      <p className="text-sm">Enter a new password for your account.</p>
+      <CardContent>
+        <form onSubmit={handleSubmit} aria-busy={isLoading}>
+          <FieldGroup>
+            <Field>
+              <FieldLabel htmlFor="password">New password</FieldLabel>
+              <Input
+                id="password"
+                type="password"
+                autoComplete="new-password"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                minLength={MIN_PASSWORD_LENGTH}
+                maxLength={MAX_PASSWORD_LENGTH}
+                aria-invalid={Boolean(error) || undefined}
+                aria-describedby="password-hint"
+                required
+              />
+              <FieldDescription id="password-hint">
+                {MIN_PASSWORD_LENGTH} to {MAX_PASSWORD_LENGTH} characters.
+              </FieldDescription>
+            </Field>
 
-      <label htmlFor="password">New password</label>
+            <Field>
+              <FieldLabel htmlFor="confirm-password">Confirm password</FieldLabel>
+              <Input
+                id="confirm-password"
+                type="password"
+                autoComplete="new-password"
+                value={confirmPassword}
+                onChange={(event) => setConfirmPassword(event.target.value)}
+                aria-invalid={Boolean(error) || undefined}
+                required
+              />
+            </Field>
 
-      <input
-        id="password"
-        type="password"
-        autoComplete="new-password"
-        value={password}
-        onChange={(event) => setPassword(event.target.value)}
-        minLength={MIN_PASSWORD_LENGTH}
-        maxLength={MAX_PASSWORD_LENGTH}
-        className="rounded-md border p-3"
-        required
-      />
+            {error && <FieldError>{error}</FieldError>}
 
-      <label htmlFor="confirm-password">Confirm password</label>
+            <Field>
+              <Button type="submit" size="lg" disabled={isLoading}>
+                {isLoading && <Loader2Icon className="animate-spin" aria-hidden="true" />}
+                {isLoading ? 'Resetting password...' : 'Reset password'}
+              </Button>
+            </Field>
+          </FieldGroup>
+        </form>
+      </CardContent>
 
-      <input
-        id="confirm-password"
-        type="password"
-        autoComplete="new-password"
-        value={confirmPassword}
-        onChange={(event) => setConfirmPassword(event.target.value)}
-        className="rounded-md border p-3"
-        required
-      />
-
-      {error && (
-        <p role="alert" className="text-sm text-red-500">
-          {error}
-        </p>
-      )}
-
-      <button
-        type="submit"
-        disabled={isLoading}
-        className="rounded-md bg-blue-600 p-3 text-white disabled:opacity-50"
-      >
-        {isLoading ? 'Resetting password...' : 'Reset password'}
-      </button>
-
-      <Link href="/admin/login" className="text-sm underline">
-        Return to login
-      </Link>
-    </form>
+      <CardFooter className="justify-center">
+        <Link
+          href="/admin/login"
+          className="inline-flex items-center gap-1.5 text-small text-muted-foreground underline hover:text-foreground"
+        >
+          <ArrowLeftIcon className="size-4" aria-hidden="true" />
+          Return to login
+        </Link>
+      </CardFooter>
+    </Card>
   );
 }

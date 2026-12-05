@@ -1,14 +1,15 @@
 import { Suspense } from 'react';
 import ResetPasswordForm from '@/components/auth/reset-password-form';
+import { AuthShell } from '@/components/admin/auth-shell';
 
 export default function ResetPasswordPage() {
   return (
-    <main className="flex min-h-screen items-center justify-center p-6">
-      <div className="w-full max-w-sm">
-        <Suspense fallback={<p>Loading...</p>}>
-          <ResetPasswordForm />
-        </Suspense>
-      </div>
-    </main>
+    <AuthShell>
+      <Suspense
+        fallback={<p className="text-center text-small text-muted-foreground">Loading...</p>}
+      >
+        <ResetPasswordForm />
+      </Suspense>
+    </AuthShell>
   );
 }

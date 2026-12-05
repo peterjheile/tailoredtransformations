@@ -4,6 +4,15 @@ import { requireAdminRole } from '@/lib/auth-server';
 import AuthLoading from '@/components/auth/auth-loading';
 import LogoutButton from '@/components/auth/logout-button';
 import TwoFactorSettings from '@/components/auth/two-factor-settings';
+import { AuthShell } from '@/components/admin/auth-shell';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
 
 async function SetupTwoFactorContent() {
   const { user } = await requireAdminRole();
@@ -13,20 +22,27 @@ async function SetupTwoFactorContent() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center p-6">
-      <div className="flex w-full max-w-md flex-col gap-6">
-        <h1 className="text-2xl font-semibold">Secure Your Account</h1>
+    <AuthShell size="md">
+      <Card>
+        <CardHeader>
+          <CardTitle>
+            <h1 className="font-sans text-h4 font-semibold">Secure your account</h1>
+          </CardTitle>
+          <CardDescription>
+            Two-factor authentication is required for all administrator accounts. Complete the
+            setup below to access your dashboard.
+          </CardDescription>
+        </CardHeader>
 
-        <p>
-          Two-factor authentication is required for all administrator accounts. Complete the setup
-          below to access your dashboard.
-        </p>
+        <CardContent>
+          <TwoFactorSettings enabled={false} required />
+        </CardContent>
 
-        <TwoFactorSettings enabled={false} required />
-
-        <LogoutButton redirectTo="/admin/login" />
-      </div>
-    </main>
+        <CardFooter className="justify-center border-t">
+          <LogoutButton redirectTo="/admin/login" />
+        </CardFooter>
+      </Card>
+    </AuthShell>
   );
 }
 

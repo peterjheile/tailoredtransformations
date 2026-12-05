@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { authClient } from '@/lib/auth-client';
+import { Loader2Icon, LogOutIcon } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 interface LogoutButtonProps {
   redirectTo?: string;
@@ -36,18 +38,18 @@ export default function LogoutButton({ redirectTo = '/' }: LogoutButtonProps) {
   }
 
   return (
-    <div>
-      <button
-        type="button"
-        onClick={handleLogout}
-        disabled={isLoading}
-        className="rounded-md bg-red-600 px-4 py-2 text-white disabled:opacity-50"
-      >
+    <div className="flex flex-col items-center gap-2">
+      <Button type="button" variant="outline" onClick={handleLogout} disabled={isLoading}>
+        {isLoading ? (
+          <Loader2Icon className="animate-spin" aria-hidden="true" />
+        ) : (
+          <LogOutIcon aria-hidden="true" />
+        )}
         {isLoading ? 'Signing out...' : 'Sign out'}
-      </button>
+      </Button>
 
       {error && (
-        <p role="alert" className="mt-2 text-sm text-red-500">
+        <p role="alert" className="text-small text-destructive">
           {error}
         </p>
       )}
