@@ -5,3 +5,6 @@ allowBuilds:
   '@prisma/engines': true
   esbuild: false
   prisma: true
+overrides:
+  '@prisma/config>effect': '3.22.1'
+  '@nestjs/cli>minimatch': '11.0.10'

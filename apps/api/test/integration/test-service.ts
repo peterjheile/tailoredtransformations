@@ -2,9 +2,13 @@ import { randomUUID } from 'node:crypto';
 
 import type { CreateServiceDto } from '../../src/services/dto/create-service.dto.js';
 
+type ServicePayload = {
+  [K in keyof CreateServiceDto]: CreateServiceDto[K];
+};
+
 export function createServicePayload(
-  overrides: Partial<CreateServiceDto> = {},
-): CreateServiceDto {
+  overrides: Partial<ServicePayload> = {},
+): ServicePayload {
   return {
     slug: `test-service-${randomUUID()}`,
     title: 'Test Advisory Service',

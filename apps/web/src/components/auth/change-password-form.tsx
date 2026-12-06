@@ -1,9 +1,13 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useState, type SubmitEvent } from 'react';
 import { authClient } from '@/lib/auth-client';
 
 import { MIN_PASSWORD_LENGTH, MAX_PASSWORD_LENGTH } from '@/lib/auth.constants';
+import { CircleCheckIcon, Loader2Icon } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Field, FieldDescription, FieldGroup, FieldLabel } from '@/components/ui/field';
+import { Input } from '@/components/ui/input';
 
 export default function ChangePasswordForm() {
   const [currentPassword, setCurrentPassword] = useState('');
@@ -14,7 +18,7 @@ export default function ChangePasswordForm() {
   const [isSuccess, setIsSuccess] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
 
     setError('');
@@ -63,66 +67,90 @@ export default function ChangePasswordForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex w-full max-w-md flex-col gap-4">
-      <h2 className="text-xl font-semibold">Change Password</h2>
+    <form
+      onSubmit={handleSubmit}
+      aria-labelledby="change-password-heading"
+      aria-busy={isLoading}
+      className="flex w-full max-w-md flex-col gap-5"
+    >
+      <div className="flex flex-col gap-1">
+        <h2 id="change-password-heading" className="font-sans text-body font-semibold">
+          Change password
+        </h2>
+        <p className="text-small text-muted-foreground">
+          Changing your password signs you out on your other devices.
+        </p>
+      </div>
 
-      <label htmlFor="current-password">Current password</label>
+      <FieldGroup className="gap-4">
+        <Field>
+          <FieldLabel htmlFor="current-password">Current password</FieldLabel>
+          <Input
+            id="current-password"
+            type="password"
+            autoComplete="current-password"
+            value={currentPassword}
+            onChange={(event) => setCurrentPassword(event.target.value)}
+            aria-invalid={Boolean(error) || undefined}
+            required
+          />
+        </Field>
 
-      <input
-        id="current-password"
-        type="password"
-        autoComplete="current-password"
-        value={currentPassword}
-        onChange={(event) => setCurrentPassword(event.target.value)}
-        className="rounded-md border p-3"
-        required
-      />
+        <Field>
+          <FieldLabel htmlFor="new-password">New password</FieldLabel>
+          <Input
+            id="new-password"
+            type="password"
+            autoComplete="new-password"
+            value={newPassword}
+            onChange={(event) => setNewPassword(event.target.value)}
+            minLength={MIN_PASSWORD_LENGTH}
+            maxLength={MAX_PASSWORD_LENGTH}
+            aria-invalid={Boolean(error) || undefined}
+            aria-describedby="new-password-hint"
+            required
+          />
+          <FieldDescription id="new-password-hint">
+            Between {MIN_PASSWORD_LENGTH} and {MAX_PASSWORD_LENGTH} characters.
+          </FieldDescription>
+        </Field>
 
-      <label htmlFor="new-password">New password</label>
-
-      <input
-        id="new-password"
-        type="password"
-        autoComplete="new-password"
-        value={newPassword}
-        onChange={(event) => setNewPassword(event.target.value)}
-        minLength={MIN_PASSWORD_LENGTH}
-        maxLength={MAX_PASSWORD_LENGTH}
-        className="rounded-md border p-3"
-        required
-      />
-
-      <label htmlFor="confirm-password">Confirm new password</label>
-
-      <input
-        id="confirm-password"
-        type="password"
-        autoComplete="new-password"
-        value={confirmPassword}
-        onChange={(event) => setConfirmPassword(event.target.value)}
-        className="rounded-md border p-3"
-        required
-      />
+        <Field>
+          <FieldLabel htmlFor="confirm-password">Confirm new password</FieldLabel>
+          <Input
+            id="confirm-password"
+            type="password"
+            autoComplete="new-password"
+            value={confirmPassword}
+            onChange={(event) => setConfirmPassword(event.target.value)}
+            aria-invalid={Boolean(error) || undefined}
+            required
+          />
+        </Field>
+      </FieldGroup>
 
       {error && (
-        <p role="alert" className="text-sm text-red-500">
+        <p role="alert" className="text-small text-destructive">
           {error}
         </p>
       )}
 
       {isSuccess && (
-        <p role="status" className="text-sm text-green-600">
+        <p
+          role="status"
+          className="inline-flex items-center gap-2 text-small font-medium text-success"
+        >
+          <CircleCheckIcon className="size-4" aria-hidden="true" />
           Your password has been successfully updated.
         </p>
       )}
 
-      <button
-        type="submit"
-        disabled={isLoading}
-        className="rounded-md bg-blue-600 p-3 text-white disabled:opacity-50"
-      >
-        {isLoading ? 'Updating password...' : 'Change password'}
-      </button>
+      <div>
+        <Button type="submit" disabled={isLoading}>
+          {isLoading && <Loader2Icon className="animate-spin" aria-hidden="true" />}
+          {isLoading ? 'Updating password...' : 'Change password'}
+        </Button>
+      </div>
     </form>
   );
 }

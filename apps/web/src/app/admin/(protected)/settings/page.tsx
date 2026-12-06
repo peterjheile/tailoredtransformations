@@ -1,39 +1,25 @@
 import { Suspense } from 'react';
+import type { Metadata } from 'next';
 import { requireAdmin } from '@/lib/auth-server';
-import AuthLoading from '@/components/auth/auth-loading';
-import ChangePasswordForm from '@/components/auth/change-password-form';
-import TwoFactorSettings from '@/components/auth/two-factor-settings';
+import { PageBody, PageHeader } from '@/components/admin/page-header';
+import { FormSkeleton } from '@/components/admin/page-states';
+import { AccountSettings } from '@/components/admin/settings/account-settings';
+
+export const metadata: Metadata = { title: 'Settings' };
 
 async function SettingsContent() {
   const { user } = await requireAdmin();
 
-  return (
-    <main className="flex flex-col gap-8 p-6">
-      <h1 className="text-2xl font-semibold">Account Settings</h1>
-
-      <section className="flex flex-col gap-2">
-        <h2 className="text-xl font-semibold">Account Information</h2>
-
-        <p>Name: {user.name}</p>
-        <p>Email: {user.email}</p>
-        <p>Role: {user.role}</p>
-      </section>
-
-      <section className="border-t pt-6">
-        <ChangePasswordForm />
-      </section>
-
-      <section className="border-t pt-6">
-        <TwoFactorSettings enabled={user.twoFactorEnabled ?? false} />
-      </section>
-    </main>
-  );
+  return <AccountSettings user={user} />;
 }
 
 export default function SettingsPage() {
   return (
-    <Suspense fallback={<AuthLoading />}>
-      <SettingsContent />
-    </Suspense>
+    <PageBody>
+      <PageHeader title="Settings" description="Your account, password and sign-in security." />
+      <Suspense fallback={<FormSkeleton />}>
+        <SettingsContent />
+      </Suspense>
+    </PageBody>
   );
 }

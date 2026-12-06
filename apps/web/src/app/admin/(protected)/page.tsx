@@ -1,24 +1,49 @@
 import { Suspense } from 'react';
+import type { Metadata } from 'next';
 import { requireAdmin } from '@/lib/auth-server';
-import AuthLoading from '@/components/auth/auth-loading';
+import { fetchAdminServices } from '@/lib/api/admin-services';
+// TEMPORARY: swap for fetchAdminInquiries from '@/lib/api/admin-inquiries' (see lib/temporary/admin-inquiries.ts).
+import { fetchAdminInquiries } from '@/lib/temporary/admin-inquiries';
+import { DashboardView } from '@/components/admin/dashboard/dashboard-view';
+import { PageBody } from '@/components/admin/page-header';
+import { DashboardSkeleton } from '@/components/admin/page-states';
 
-async function AdminDashboard() {
+export const metadata: Metadata = { title: 'Dashboard' };
+
+async function DashboardContent() {
   const { user } = await requireAdmin();
 
+  // The dashboard requires a fresh timestamp for each authenticated request.
+  // eslint-disable-next-line react-hooks/purity
+  const now = Date.now();
+
+  const [services, inquiries] = await Promise.all([
+    fetchAdminServices().catch((error) => {
+      console.error('[admin] dashboard: could not load services', error);
+      return null;
+    }),
+    fetchAdminInquiries().catch((error) => {
+      console.error('[admin] dashboard: could not load inquiries', error);
+      return [];
+    }),
+  ]);
+
   return (
-    <main className="p-6">
-      <h1 className="text-2xl font-semibold">Admin Dashboard</h1>
-      <p>Welcome, {user.name}.</p>
-      <p>{user.email}</p>
-      <p>Role: {user.role}</p>
-    </main>
+    <DashboardView
+      user={{ name: user.name, email: user.email }}
+      services={services}
+      inquiries={inquiries}
+      now={now}
+    />
   );
 }
 
-export default function AdminPage() {
+export default function DashboardPage() {
   return (
-    <Suspense fallback={<AuthLoading />}>
-      <AdminDashboard />
-    </Suspense>
+    <PageBody>
+      <Suspense fallback={<DashboardSkeleton />}>
+        <DashboardContent />
+      </Suspense>
+    </PageBody>
   );
 }
