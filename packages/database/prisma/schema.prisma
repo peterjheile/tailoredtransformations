@@ -113,6 +113,7 @@ model Service {
 
   // Image
   imageUrl    String?
+  imageKey    String? @unique
   imageAlt    String?
   imageWidth  Int?
   imageHeight Int?

@@ -79,11 +79,6 @@ export function toServiceCreateData(
     summary: dto.summary,
     fit: dto.fit,
 
-    imageUrl: dto.image?.src ?? null,
-    imageAlt: dto.image?.alt ?? null,
-    imageWidth: dto.image?.width ?? null,
-    imageHeight: dto.image?.height ?? null,
-
     needs: dto.needs,
 
     approach: dto.approach.map((step) => ({
@@ -127,13 +122,6 @@ export function toServiceUpdateData(
 
   if (dto.summary !== undefined) data.summary = dto.summary;
   if (dto.fit !== undefined) data.fit = dto.fit;
-
-  if (dto.image !== undefined) {
-    data.imageUrl = dto.image?.src ?? null;
-    data.imageAlt = dto.image?.alt ?? null;
-    data.imageWidth = dto.image?.width ?? null;
-    data.imageHeight = dto.image?.height ?? null;
-  }
 
   if (dto.needs !== undefined) data.needs = dto.needs;
 
