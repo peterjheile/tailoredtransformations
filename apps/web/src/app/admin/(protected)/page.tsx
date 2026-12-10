@@ -2,8 +2,7 @@ import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { requireAdmin } from '@/lib/auth-server';
 import { fetchAdminServices } from '@/lib/api/admin-services';
-// TEMPORARY: swap for fetchAdminInquiries from '@/lib/api/admin-inquiries' (see lib/temporary/admin-inquiries.ts).
-import { fetchAdminInquiries } from '@/lib/temporary/admin-inquiries';
+import { fetchAdminInquiries } from '@/lib/api/admin-inquiries';
 import { DashboardView } from '@/components/admin/dashboard/dashboard-view';
 import { PageBody } from '@/components/admin/page-header';
 import { DashboardSkeleton } from '@/components/admin/page-states';
@@ -18,12 +17,12 @@ async function DashboardContent() {
   const now = Date.now();
 
   const [services, inquiries] = await Promise.all([
-    fetchAdminServices().catch((error) => {
-      console.error('[admin] dashboard: could not load services', error);
+    fetchAdminServices().catch(() => {
+      console.error('[admin] dashboard: could not load services');
       return null;
     }),
-    fetchAdminInquiries().catch((error) => {
-      console.error('[admin] dashboard: could not load inquiries', error);
+    fetchAdminInquiries().catch(() => {
+      console.error('[admin] dashboard: could not load inquiries');
       return [];
     }),
   ]);

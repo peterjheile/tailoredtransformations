@@ -2,22 +2,32 @@ import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { requireAdmin } from '@/lib/auth-server';
-// TEMPORARY: swap for fetchAdminInquiry from '@/lib/api/admin-inquiries' (see lib/temporary/admin-inquiries.ts).
-import { fetchAdminInquiry } from '@/lib/temporary/admin-inquiries';
+import { fetchAdminInquiry } from '@/lib/api/admin-inquiries';
 import { PageBody, PageHeader } from '@/components/admin/page-header';
-import { FormSkeleton } from '@/components/admin/page-states';
+import { FormSkeleton, LoadError } from '@/components/admin/page-states';
 import { InquiryDetail } from '@/components/admin/inquiries/inquiry-detail';
-import { SampleDataNotice } from '@/components/admin/inquiries/sample-data-notice';
 
 export const metadata: Metadata = { title: 'Inquiry' };
+
+const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 async function InquiryContent({ params }: { params: Promise<{ id: string }> }) {
   await requireAdmin();
 
   const { id } = await params;
-  const inquiry = await fetchAdminInquiry(id);
 
-  if (!inquiry) notFound();
+  if (!UUID_PATTERN.test(id)) notFound();
+
+  const inquiry = await fetchAdminInquiry(id).catch(() => {
+    console.error('[admin] inquiry: could not load');
+    return undefined;
+  });
+
+  if (inquiry === undefined) {
+    return <LoadError what="inquiry" />;
+  }
+
+  if (inquiry === null) notFound();
 
   return (
     <>
@@ -28,7 +38,6 @@ async function InquiryContent({ params }: { params: Promise<{ id: string }> }) {
           inquiry.serviceTitle ? `About ${inquiry.serviceTitle}` : 'Not sure which service yet'
         }
       />
-      <SampleDataNotice />
       <InquiryDetail key={inquiry.id} inquiry={inquiry} />
     </>
   );

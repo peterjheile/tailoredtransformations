@@ -15,8 +15,7 @@ import {
   Trash2Icon,
 } from 'lucide-react';
 import { toast } from 'sonner';
-// TEMPORARY: swap for the real inquiries server action (see lib/temporary/admin-inquiries.ts).
-import { setInquiryStatusAction } from '@/lib/temporary/admin-inquiries';
+import { setInquiryStatusAction } from '@/lib/actions/admin-inquiries';
 import { failureMessage, UNEXPECTED_ERROR } from '@/lib/admin/feedback';
 import type { AdminInquiry, InquiryStatus } from '@/lib/types/admin-inquiry';
 import { Badge } from '@/components/ui/badge';
@@ -34,7 +33,14 @@ import { contactMethodLabels, serviceLabel } from './inquiry-meta';
  */
 export function InquiryDetail({ inquiry: initialInquiry }: { inquiry: AdminInquiry }) {
   const router = useRouter();
+  const [previousInquiry, setPreviousInquiry] = useState(initialInquiry);
+
   const [inquiry, setInquiry] = useState(initialInquiry);
+
+  if (previousInquiry !== initialInquiry) {
+    setPreviousInquiry(initialInquiry);
+    setInquiry(initialInquiry);
+  }
   const [pendingStatus, setPendingStatus] = useState<InquiryStatus | null>(null);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const autoRead = useRef(false);
@@ -216,6 +222,7 @@ export function InquiryDetail({ inquiry: initialInquiry }: { inquiry: AdminInqui
               variant="ghost"
               className="justify-start text-destructive hover:text-destructive"
               onClick={() => setDeleteOpen(true)}
+              disabled={pendingStatus !== null}
             >
               <Trash2Icon aria-hidden="true" />
               Delete inquiry

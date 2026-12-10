@@ -13,8 +13,7 @@ import {
   Trash2Icon,
 } from 'lucide-react';
 import { toast } from 'sonner';
-// TEMPORARY: swap for the real inquiries server action (see lib/temporary/admin-inquiries.ts).
-import { setInquiryStatusAction } from '@/lib/temporary/admin-inquiries';
+import { setInquiryStatusAction } from '@/lib/actions/admin-inquiries';
 import { failureMessage, UNEXPECTED_ERROR } from '@/lib/admin/feedback';
 import type { AdminInquiry, InquiryStatus } from '@/lib/types/admin-inquiry';
 import { Button } from '@/components/ui/button';
@@ -63,7 +62,7 @@ import { cn } from '@/lib/utils';
 
 type StatusFilter = InquiryStatus | 'all';
 const statusTabs: { value: StatusFilter; label: string }[] = [
-  { value: 'all', label: 'All' },
+  { value: 'all', label: 'Inbox' },
   { value: 'new', label: 'New' },
   { value: 'read', label: 'Read' },
   { value: 'archived', label: 'Archived' },
@@ -82,7 +81,14 @@ export function InquiriesView({ inquiries: initialInquiries }: { inquiries: Admi
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
+  const [previousInquiries, setPreviousInquiries] = useState(initialInquiries);
+
   const [inquiries, setInquiries] = useState(initialInquiries);
+
+  if (previousInquiries !== initialInquiries) {
+    setPreviousInquiries(initialInquiries);
+    setInquiries(initialInquiries);
+  }
   const [pending, setPending] = useState<Set<string>>(new Set());
   const [deleteTarget, setDeleteTarget] = useState<AdminInquiry | null>(null);
 
@@ -98,7 +104,7 @@ export function InquiriesView({ inquiries: initialInquiries }: { inquiries: Admi
 
   const visible = inquiries.filter(
     (inquiry) =>
-      (status === 'all' || inquiry.status === status) &&
+      (status === 'all' ? inquiry.status !== 'archived' : inquiry.status === status) &&
       (service === ALL_SERVICES ||
         (service === NO_SERVICE ? inquiry.service === null : inquiry.service === service)),
   );
@@ -156,7 +162,7 @@ export function InquiriesView({ inquiries: initialInquiries }: { inquiries: Admi
               <TabsTrigger key={tab.value} value={tab.value} className="gap-1.5">
                 {tab.label}
                 <span className="text-xs text-muted-foreground tabular-nums">
-                  {counts[tab.value]}
+                  {tab.value === 'all' ? counts.new + counts.read : counts[tab.value]}
                 </span>
               </TabsTrigger>
             ))}

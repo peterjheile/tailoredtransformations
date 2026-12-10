@@ -3,8 +3,7 @@
 import { useState, useTransition } from 'react';
 import { Loader2Icon } from 'lucide-react';
 import { toast } from 'sonner';
-// TEMPORARY: swap for the real inquiries server action (see lib/temporary/admin-inquiries.ts).
-import { deleteInquiryAction } from '@/lib/temporary/admin-inquiries';
+import { deleteInquiryAction } from '@/lib/actions/admin-inquiries';
 import { failureMessage, UNEXPECTED_ERROR } from '@/lib/admin/feedback';
 import {
   AlertDialog,
@@ -39,7 +38,7 @@ export function DeleteInquiryDialog({
   }
 
   function handleDelete() {
-    if (!inquiry) return;
+    if (!inquiry || isPending) return;
     setError('');
 
     startTransition(async () => {

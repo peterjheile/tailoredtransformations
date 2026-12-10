@@ -138,3 +138,44 @@ model Service {
   @@index([isPublished, order])
   @@map("services")
 }
+
+
+
+
+
+enum InquiryStatus {
+  NEW
+  READ
+  ARCHIVED
+}
+
+enum InquiryContactMethod {
+  EMAIL
+  PHONE
+}
+
+model Inquiry {
+  id                  String               @id @default(uuid())
+
+  name                String
+  email               String
+  phone               String?
+  organization        String?
+
+  serviceSlug         String?
+  serviceTitle        String?
+
+  message             String
+  preferredContact    InquiryContactMethod
+  status              InquiryStatus        @default(NEW)
+
+  consentAt           DateTime
+  notificationSentAt  DateTime?
+
+  createdAt           DateTime             @default(now())
+  updatedAt           DateTime             @updatedAt
+
+  @@index([status, createdAt])
+  @@index([createdAt])
+  @@map("inquiries")
+}

@@ -26,7 +26,7 @@ import {
 import { DateText } from '@/components/admin/date-text';
 import { PageHeader } from '@/components/admin/page-header';
 import { InquiryStatusBadge, ServiceStatusBadge } from '@/components/admin/status-badge';
-import { SampleDataNotice } from '@/components/admin/inquiries/sample-data-notice';
+
 import { serviceLabel } from '@/components/admin/inquiries/inquiry-meta';
 import { cn } from '@/lib/utils';
 
@@ -119,9 +119,7 @@ export function DashboardView({
           <CardHeader>
             <CardTitle>Recent inquiries</CardTitle>
             <CardDescription>The latest messages from the contact form.</CardDescription>
-            <CardAction>
-              <SampleDataNotice compact />
-            </CardAction>
+            <CardAction></CardAction>
           </CardHeader>
           <CardContent>
             {recentInquiries.length === 0 ? (

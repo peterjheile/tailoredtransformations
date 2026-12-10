@@ -1,11 +1,4 @@
-/**
- * Admin view of a contact-form inquiry.
- *
- * Mirrors what the contact form already sends (InquiryPayload in
- * src/lib/inquiries.ts) plus the fields the backend adds when it stores it
- * (id, status, timestamps). Adjust to match the NestJS response once the
- * inquiries model exists; the admin screens only read these fields.
- */
+/** Administrator representation of a stored contact-form inquiry. */
 
 export type InquiryStatus = 'new' | 'read' | 'archived';
 
@@ -17,17 +10,24 @@ export type AdminInquiry = {
   email: string;
   phone: string | null;
   organization: string | null;
-  /** Service slug, or null for "Not sure yet" / nothing picked. */
+
+  /** Service slug at the time of submission. */
   service: string | null;
-  /** The service's title when the inquiry was sent (kept even if the service is renamed or deleted). */
+
+  /** Historical service title, preserved if renamed or deleted. */
   serviceTitle: string | null;
+
   message: string;
   preferredContact: InquiryContactMethod;
   status: InquiryStatus;
-  /** ISO time the visitor agreed to the privacy notice. */
+
+  /** ISO timestamp of the visitor's privacy acknowledgment. */
   consentAt: string;
-  /** ISO time the inquiry was received. */
+
+  /** ISO timestamp of inquiry creation. */
   createdAt: string;
+
+  /** ISO timestamp of the last database update. */
   updatedAt: string;
 };
 

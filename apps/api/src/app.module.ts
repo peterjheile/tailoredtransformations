@@ -9,6 +9,7 @@ import { EmailModule } from './email/email.module.js';
 import { ServicesModule } from './services/services.module.js';
 import { ValidationPipe } from '@nestjs/common';
 import { APP_PIPE } from '@nestjs/core';
+import { InquiriesModule } from './inquiries/inquiries.module.js';
 
 @Module({
   imports: [
@@ -21,6 +22,8 @@ import { APP_PIPE } from '@nestjs/core';
     AuthModule,
     EmailModule,
     ServicesModule,
+    ServicesModule,
+    InquiriesModule,
   ],
   controllers: [AppController],
   providers: [
