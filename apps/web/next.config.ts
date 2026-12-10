@@ -16,6 +16,7 @@ const nextConfig: NextConfig = {
     remotePatterns: storagePublicUrl
       ? [new URL(`${storagePublicUrl.replace(/\/+$/, '')}/services/**`)]
       : [],
+    qualities: [75, 90],
   },
 
   turbopack: {

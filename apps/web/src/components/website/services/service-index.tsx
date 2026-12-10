@@ -83,8 +83,9 @@ function ServiceEntry({
           number={`${numberPrefix} ${serviceNumber(service)}`}
           label={service.shortTitle}
           image={service.image}
-          sizes="(min-width: 1024px) 26vw, (min-width: 768px) 40vw, 90vw"
-          className="aspect-[16/10] w-full shadow-card md:aspect-[4/5]"
+          quality={90}
+          sizes="(min-width: 1280px) 480px, (min-width: 1024px) 35vw, (min-width: 768px) 40vw, 100vw"
+          className="aspect-[4/3] w-full shadow-lift md:aspect-[4/5]"
         />
       </Reveal>
 

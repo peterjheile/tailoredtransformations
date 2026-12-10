@@ -69,6 +69,7 @@ type SwatchProps = {
   image?: ImageAsset;
   /** next/image sizes, needed with `image`. */
   sizes?: string;
+  quality?: number;
   /** Load the photo eagerly (above the fold). */
   priority?: boolean;
   /** Hide the photo from assistive tech too (e.g. the hero's swatch book). */
@@ -90,6 +91,7 @@ export function Swatch({
   size = 'lg',
   image,
   sizes = '(min-width: 768px) 30vw, 90vw',
+  quality = 75,
   priority,
   decorative = false,
   className,
@@ -115,17 +117,21 @@ export function Swatch({
             alt={describesPhoto ? image.alt : ''}
             fill
             sizes={sizes}
+            quality={quality}
             priority={priority}
             className="object-cover"
           />
           {/* soft shade so the stitching, icon and tag stay legible on any photo */}
-          <div className="pointer-events-none absolute inset-0 bg-linear-to-b from-inverse/30 via-transparent to-inverse/40" />
-        </>
+<div className="pointer-events-none absolute inset-0 bg-linear-to-b from-inverse/15 via-transparent to-inverse/25" />        </>
       ) : (
         <Weave pattern={cloth.pattern} className={cn('absolute inset-0 size-full', cloth.weave)} />
       )}
-      <div className="pointer-events-none absolute inset-0 bg-grain opacity-25 mix-blend-overlay" />
-      {/* stitching */}
+<div
+  className={cn(
+    'pointer-events-none absolute inset-0 bg-grain mix-blend-overlay',
+    image ? 'opacity-5' : 'opacity-25',
+  )}
+/>      {/* stitching */}
       <div
         className={cn(
           'pointer-events-none absolute rounded-xl border border-dashed border-current opacity-40',

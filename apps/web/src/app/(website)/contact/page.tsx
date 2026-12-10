@@ -25,6 +25,7 @@ export default async function ContactPage() {
     title: s.title,
     shortTitle: s.shortTitle,
     number: serviceNumber(s),
+    image: s.image,
   }));
 
   const contactJsonLd = {

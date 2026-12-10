@@ -39,6 +39,9 @@ export function OtherServices({ others, content, numberPrefix }: Props) {
                   size="sm"
                   icon={service.icon}
                   number={`${numberPrefix} ${serviceNumber(service)}`}
+                  image={service.image}
+                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                  quality={90}
                   className="aspect-[4/3] w-full shadow-xs transition-all duration-(--duration-base) ease-brand group-hover:-translate-y-1 group-hover:shadow-card"
                 />
                 <h3 className="text-h4 transition-colors duration-(--duration-base) group-hover:text-brand">

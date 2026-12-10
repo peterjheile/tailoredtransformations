@@ -4,9 +4,16 @@ import { Check } from 'lucide-react';
 import { NOT_SURE } from '@/content/contact';
 import { cn } from '@/lib/utils';
 import { Swatch } from '../swatch';
+import type { ImageAsset } from '@/content/types';
+import Image from 'next/image';
 
-export type ServiceOption = { slug: string; title: string; shortTitle: string; number: string };
-
+export type ServiceOption = {
+  slug: string;
+  title: string;
+  shortTitle: string;
+  number: string;
+  image?: ImageAsset;
+};
 type Props = {
   name: string;
   options: ServiceOption[];
@@ -48,9 +55,14 @@ export function ServicePicker({
   labelledBy,
   firstId,
 }: Props) {
-  const all = [
+  const all: ServiceOption[] = [
     ...options,
-    { slug: NOT_SURE, title: notSureLabel, shortTitle: notSureLabel, number: '' },
+    {
+      slug: NOT_SURE,
+      title: notSureLabel,
+      shortTitle: notSureLabel,
+      number: '',
+    },
   ];
   return (
     <div
@@ -84,6 +96,10 @@ export function ServicePicker({
               <Swatch
                 index={i}
                 size="sm"
+                image={option.image}
+                sizes="128px"
+                quality={90}
+                decorative
                 className="h-14 w-11 shrink-0 rounded-t-md transition-transform duration-(--duration-slow) ease-spring [--pinked-size:0.5rem] group-has-checked:-rotate-6"
               />
             )}
