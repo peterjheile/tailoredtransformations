@@ -1,9 +1,23 @@
 import type { NextConfig } from 'next';
 
+const storagePublicUrl = process.env.STORAGE_PUBLIC_URL;
+
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+
+  experimental: {
+    serverActions: {
+      bodySizeLimit: '12mb',
+    },
+  },
+
+  images: {
+    remotePatterns: storagePublicUrl
+      ? [new URL(`${storagePublicUrl.replace(/\/+$/, '')}/services/**`)]
+      : [],
+  },
+
   turbopack: {
     rules: {
       '*.css': {
@@ -12,6 +26,7 @@ const nextConfig: NextConfig = {
       },
     },
   },
+
   async rewrites() {
     return [
       {

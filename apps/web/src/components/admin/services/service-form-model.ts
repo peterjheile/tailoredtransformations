@@ -1,6 +1,7 @@
 import type { IconName } from '@/content/types';
 import type {
   AdminService,
+  AdminServiceImage,
   CreateServiceInput,
   ServiceImageInput,
   UpdateServiceInput,
@@ -27,16 +28,20 @@ export type FormatRow = {
 
 /**
  * The image as the form sees it.
- *  - none:     no image (the public swatch draws its woven pattern)
- *  - existing: the service's current image, from the server
- *  - selected: a file picked in this session, previewed locally. PENDING
- *              INTEGRATION: it is not uploaded or saved until the upload
- *              endpoint exists (see service-image-field.tsx).
+ * - none: no image
+ * - existing: the service's currently stored image
+ * - selected: a local file that will be uploaded when saving
  */
 export type ImageState =
   | { kind: 'none' }
-  | { kind: 'existing'; image: ServiceImageInput }
-  | { kind: 'selected'; file: File; previewUrl: string; width: number; height: number };
+  | { kind: 'existing'; image: AdminServiceImage }
+  | {
+      kind: 'selected';
+      file: File;
+      previewUrl: string;
+      width: number;
+      height: number;
+    };
 
 export type ServiceFormValues = {
   title: string;
@@ -197,16 +202,20 @@ function contentFields(values: ServiceFormValues) {
   };
 }
 
-/** The image to send: only an existing image can be sent until uploads exist. */
-function imageForSave(values: ServiceFormValues): ServiceImageInput | null | undefined {
-  if (values.image.kind === 'existing') {
-    return { ...values.image.image, alt: values.imageAlt.trim() };
+/** Return only the administrator-controlled image metadata. */
+function imageForSave(values: ServiceFormValues): ServiceImageInput | undefined {
+  if (values.image.kind === 'none') {
+    return undefined;
   }
-  return undefined;
+
+  return {
+    alt: values.imageAlt.trim(),
+  };
 }
 
 export function toCreateInput(values: ServiceFormValues): CreateServiceInput {
-  const image = imageForSave(values);
+  const image = values.image.kind === 'selected' ? imageForSave(values) : undefined;
+
   return {
     slug: values.slug.trim(),
     ...contentFields(values),
@@ -216,20 +225,26 @@ export function toCreateInput(values: ServiceFormValues): CreateServiceInput {
 }
 
 /**
- * Update payload. Image rules:
- *  - removed (had one, now none)   -> image: null   (deletes it)
- *  - kept                          -> image with the current alt text
- *  - new file picked (pending)     -> image left out, so the current one stays
+ * Update payload image behavior:
+ * - removed: clear the existing image
+ * - unchanged: omit image metadata
+ * - alt text edited: update alt text only
+ * - selected: upload the selected file with its alt text
  */
 export function toUpdateInput(
   values: ServiceFormValues,
   original: AdminService,
 ): UpdateServiceInput {
-  const input: UpdateServiceInput = { ...contentFields(values), isPublished: values.isPublished };
+  const input: UpdateServiceInput = {
+    ...contentFields(values),
+    isPublished: values.isPublished,
+  };
 
   if (values.image.kind === 'none' && original.image) {
     input.image = null;
-  } else if (values.image.kind === 'existing') {
+  } else if (values.image.kind === 'selected') {
+    input.image = imageForSave(values);
+  } else if (values.image.kind === 'existing' && values.imageAlt.trim() !== original.image?.alt) {
     input.image = imageForSave(values);
   }
 
@@ -285,8 +300,14 @@ export function validate(values: ServiceFormValues, mode: 'create' | 'edit'): Fo
     errors.offeringsHeading = 'Add a heading for this list.';
   }
 
-  if (values.image.kind !== 'none' && !values.imageAlt.trim()) {
-    errors.imageAlt = 'Describe the image for people using screen readers.';
+  if (values.image.kind !== 'none') {
+    const alt = values.imageAlt.trim();
+
+    if (!alt) {
+      errors.imageAlt = 'Describe the image for people using screen readers.';
+    } else if (alt.length > 250) {
+      errors.imageAlt = 'Image alt text must not exceed 250 characters.';
+    }
   }
 
   if (values.isPublished) {

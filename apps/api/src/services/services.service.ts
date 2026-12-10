@@ -344,8 +344,11 @@ export class ServicesService {
         imageWidth: processed.width,
         imageHeight: processed.height,
       };
-    } catch {
-      this.logger.error(`Failed to upload service image: ${key}`);
+    } catch (error) {
+      this.logger.error(
+        `Failed to upload service image: ${key}`,
+        error instanceof Error ? error.stack : 'Unknown storage error',
+      );
 
       await this.deleteImageSafely(key);
 

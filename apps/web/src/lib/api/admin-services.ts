@@ -9,6 +9,7 @@ import type {
 } from '@/lib/types/admin-service';
 
 const SERVICES_PATH = 'admin/services';
+const MAX_IMAGE_SIZE = 10 * 1024 * 1024;
 
 export class AdminServicesApiError extends Error {
   constructor(
@@ -39,6 +40,37 @@ async function ensureSuccess(response: Response): Promise<void> {
   throw new AdminServicesApiError(response.status, message);
 }
 
+function createMutationBody(
+  data: CreateServiceInput | UpdateServiceInput,
+  image?: File,
+): Pick<RequestInit, 'body' | 'headers'> {
+  if (image === undefined) {
+    return {
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(data),
+    };
+  }
+
+  if (!(image instanceof File) || image.size === 0) {
+    throw new AdminServicesApiError(400, 'The selected image is invalid.');
+  }
+
+  if (image.size > MAX_IMAGE_SIZE) {
+    throw new AdminServicesApiError(413, 'Image must not exceed 10 MiB.');
+  }
+
+  const formData = new FormData();
+
+  formData.append('data', JSON.stringify(data));
+  formData.append('image', image);
+
+  return {
+    body: formData,
+  };
+}
+
 /** Retrieve all services, including unpublished services. */
 export async function fetchAdminServices(): Promise<AdminService[]> {
   const response = await authenticatedFetch(SERVICES_PATH);
@@ -62,13 +94,14 @@ export async function fetchAdminService(id: string): Promise<AdminService | null
 }
 
 /** Create a new service. */
-export async function createAdminService(data: CreateServiceInput): Promise<AdminService> {
+/** Create a new service. */
+export async function createAdminService(
+  data: CreateServiceInput,
+  image?: File,
+): Promise<AdminService> {
   const response = await authenticatedFetch(SERVICES_PATH, {
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(data),
+    ...createMutationBody(data, image),
   });
 
   await ensureSuccess(response);
@@ -77,16 +110,15 @@ export async function createAdminService(data: CreateServiceInput): Promise<Admi
 }
 
 /** Update an existing service. */
+/** Update an existing service. */
 export async function updateAdminService(
   id: string,
   data: UpdateServiceInput,
+  image?: File,
 ): Promise<AdminService> {
   const response = await authenticatedFetch(`${SERVICES_PATH}/${encodeURIComponent(id)}`, {
     method: 'PATCH',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(data),
+    ...createMutationBody(data, image),
   });
 
   await ensureSuccess(response);

@@ -10,7 +10,7 @@ export function handleAdminServiceError(error: unknown): ActionFailure {
         return {
           success: false,
           code: 'VALIDATION_ERROR',
-          message: 'Please check the submitted service information.',
+          message: 'Please check the submitted service information and image.',
         };
 
       case 401:
@@ -39,6 +39,27 @@ export function handleAdminServiceError(error: unknown): ActionFailure {
           success: false,
           code: 'CONFLICT',
           message: 'The operation conflicts with existing service data. Refresh and try again.',
+        };
+
+      case 413:
+        return {
+          success: false,
+          code: 'VALIDATION_ERROR',
+          message: 'The selected image must not exceed 10 MiB.',
+        };
+
+      case 415:
+        return {
+          success: false,
+          code: 'VALIDATION_ERROR',
+          message: 'The submitted request format is not supported.',
+        };
+
+      case 503:
+        return {
+          success: false,
+          code: 'UNAVAILABLE',
+          message: 'The service is temporarily unavailable. Please try again.',
         };
     }
   }

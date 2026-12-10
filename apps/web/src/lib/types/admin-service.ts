@@ -1,10 +1,14 @@
 import type { Service, ImageAsset } from '@/content/types';
 
-export type ServiceImageInput = Omit<ImageAsset, 'placeholder'>;
+export type AdminServiceImage = Omit<ImageAsset, 'placeholder'>;
+
+export type ServiceImageInput = {
+  alt: string;
+};
 
 export type AdminService = Omit<Service, 'image'> & {
   id: string;
-  image?: ServiceImageInput;
+  image?: AdminServiceImage;
   isPublished: boolean;
   createdAt: string;
   updatedAt: string;

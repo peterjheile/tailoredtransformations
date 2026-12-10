@@ -35,7 +35,7 @@ import { DateText } from '@/components/admin/date-text';
 import { ServiceStatusBadge } from '@/components/admin/status-badge';
 import { DeleteServiceDialog } from './delete-service-dialog';
 import { FormatListEditor, StepListEditor, TextListEditor } from './list-editors';
-import { IMAGE_UPLOAD_AVAILABLE, ServiceImageField } from './service-image-field';
+import { ServiceImageField } from './service-image-field';
 import {
   limits,
   serviceIconOptions,
@@ -122,46 +122,43 @@ export function ServiceForm({ service }: { service?: AdminService }) {
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
+    if (isPending) return;
+
     setFormError('');
 
     const found = validate(values, mode);
+
     setErrors(found);
+
     if (Object.keys(found).length > 0) {
       setFormError('Some fields need attention.');
       setSubmitCount((count) => count + 1);
       return;
     }
 
+    const imageFile = values.image.kind === 'selected' ? values.image.file : undefined;
+
     startTransition(async () => {
       try {
-        // PENDING INTEGRATION: image upload.
-        // When the upload endpoint exists and values.image.kind === 'selected':
-        //   const uploaded = await uploadServiceImage(values.image.file); // -> { src, width, height }
-        //   image = { ...uploaded, alt: values.imageAlt.trim() };
-        // and pass it as `image` in the create / update input below.
-        const pendingFile = values.image.kind === 'selected' && !IMAGE_UPLOAD_AVAILABLE;
-
         const result =
           mode === 'create'
-            ? await createServiceAction(toCreateInput(values))
-            : await updateServiceAction(service!.id, toUpdateInput(values, current!));
+            ? await createServiceAction(toCreateInput(values), imageFile)
+            : await updateServiceAction(service!.id, toUpdateInput(values, current!), imageFile);
 
         if (!result.success) {
           if (result.code === 'CONFLICT' && mode === 'create') {
-            setErrors({ slug: failureMessage(result) || 'Another service already uses this URL.' });
+            setErrors({
+              slug: failureMessage(result) || 'Another service already uses this URL.',
+            });
           }
+
           setFormError(failureMessage(result));
           setSubmitCount((count) => count + 1);
           return;
         }
 
-        if (pendingFile) {
-          toast.warning(
-            'Saved. The new image was not uploaded: image upload is not connected yet.',
-          );
-        } else {
-          toast.success(mode === 'create' ? `Created "${result.data.title}".` : 'Changes saved.');
-        }
+        toast.success(mode === 'create' ? `Created "${result.data.title}".` : 'Changes saved.');
 
         if (mode === 'create') {
           setSavedSnapshot(snapshot(values));
@@ -169,12 +166,13 @@ export function ServiceForm({ service }: { service?: AdminService }) {
           return;
         }
 
-        // Reload the form from what the server stored, so it is clean again
-        // (a pending, un-uploaded file is dropped; the toast above says so).
+        // Reload the form using the actual stored service data.
         const fresh = toFormValues(result.data);
+
         setCurrent(result.data);
         setValues(fresh);
         setSavedSnapshot(snapshot(fresh));
+
         router.refresh();
       } catch {
         setFormError(UNEXPECTED_ERROR);

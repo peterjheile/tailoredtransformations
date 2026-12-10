@@ -2,9 +2,9 @@
 
 import { useEffect, useId, useRef, useState } from 'react';
 import Image from 'next/image';
-import { ImageUpIcon, RefreshCwIcon, Trash2Icon, TriangleAlertIcon, Undo2Icon } from 'lucide-react';
-import type { ServiceImageInput } from '@/lib/types/admin-service';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { ImageUpIcon, RefreshCwIcon, Trash2Icon, Undo2Icon } from 'lucide-react';
+
+import type { AdminServiceImage } from '@/lib/types/admin-service';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Field, FieldDescription, FieldError, FieldLabel } from '@/components/ui/field';
@@ -26,13 +26,12 @@ import type { ImageState } from './service-form-model';
  * Width and height already come from the file itself, so the admin never
  * types them. Removing an image works today (update with image: null).
  */
-export const IMAGE_UPLOAD_AVAILABLE = false;
 
 export const imageRules = {
-  accept: 'image/jpeg,image/png,image/webp,image/avif',
-  types: ['image/jpeg', 'image/png', 'image/webp', 'image/avif'],
-  maxBytes: 5 * 1024 * 1024,
-  label: 'JPG, PNG, WebP or AVIF, up to 5 MB. Portrait (about 4:5) fits the swatch best.',
+  accept: 'image/jpeg,image/png,image/webp',
+  types: ['image/jpeg', 'image/png', 'image/webp'],
+  maxBytes: 10 * 1024 * 1024,
+  label: 'JPG, PNG or WebP, up to 10 MiB. Portrait (about 4:5) fits the swatch best.',
 };
 
 function formatBytes(bytes: number) {
@@ -61,7 +60,7 @@ export function ServiceImageField({
 }: {
   value: ImageState;
   /** The image the service had when the page loaded, for undo. */
-  original?: ServiceImageInput;
+  original?: AdminServiceImage;
   alt: string;
   altError?: string;
   onChange: (value: ImageState) => void;
@@ -81,12 +80,19 @@ export function ServiceImageField({
 
   async function acceptFile(file: File | undefined) {
     setFileError('');
+
     if (!file) return;
 
-    if (!imageRules.types.includes(file.type)) {
-      setFileError('That file type is not supported. Use JPG, PNG, WebP or AVIF.');
+    if (file.size === 0) {
+      setFileError('The selected image is empty.');
       return;
     }
+
+    if (!imageRules.types.includes(file.type)) {
+      setFileError('That file type is not supported. Use JPG, PNG or WebP.');
+      return;
+    }
+
     if (file.size > imageRules.maxBytes) {
       setFileError(
         `That file is ${formatBytes(file.size)}. The limit is ${formatBytes(imageRules.maxBytes)}.`,
@@ -105,8 +111,13 @@ export function ServiceImageField({
   }
 
   const openPicker = () => inputRef.current?.click();
-  const restoreOriginal = () =>
+  const restoreOriginal = () => {
+    setFileError('');
+
     onChange(original ? { kind: 'existing', image: original } : { kind: 'none' });
+
+    onAltChange(original?.alt ?? '');
+  };
 
   const dropHandlers = {
     onDragOver: (event: React.DragEvent) => {
@@ -175,9 +186,9 @@ export function ServiceImageField({
               sizes="240px"
               className="object-cover"
             />
-            {value.kind === 'selected' && !IMAGE_UPLOAD_AVAILABLE && (
+            {value.kind === 'selected' && (
               <Badge className="absolute top-2 left-2 bg-highlight text-highlight-foreground">
-                Preview only
+                Pending save
               </Badge>
             )}
           </div>
@@ -235,17 +246,6 @@ export function ServiceImageField({
         </div>
       )}
 
-      {value.kind === 'selected' && !IMAGE_UPLOAD_AVAILABLE && (
-        <Alert>
-          <TriangleAlertIcon aria-hidden="true" />
-          <AlertTitle>Upload not connected yet</AlertTitle>
-          <AlertDescription>
-            This file is only previewed here and will not be saved.
-            {original ? ' The current image stays until uploads are available.' : ''}
-          </AlertDescription>
-        </Alert>
-      )}
-
       {hasImage && (
         <Field data-invalid={altError ? true : undefined}>
           <FieldLabel htmlFor={altId}>Alt text</FieldLabel>
@@ -253,7 +253,7 @@ export function ServiceImageField({
             id={altId}
             value={alt}
             rows={2}
-            maxLength={200}
+            maxLength={250}
             placeholder="Rod Taylor advising an executive team"
             aria-invalid={altError ? true : undefined}
             onChange={(event) => onAltChange(event.target.value)}
@@ -265,9 +265,9 @@ export function ServiceImageField({
         </Field>
       )}
 
-      {!IMAGE_UPLOAD_AVAILABLE && value.kind !== 'selected' && (
+      {value.kind === 'selected' && (
         <p className="text-xs text-muted-foreground">
-          Uploading is coming soon. You can preview a file now; it will not be saved yet.
+          Your image will be automatically resized, optimized, and uploaded when you save.
         </p>
       )}
     </div>

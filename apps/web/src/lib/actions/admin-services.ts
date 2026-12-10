@@ -46,16 +46,18 @@ async function executeServiceMutation<T>(mutation: () => Promise<T>): Promise<Ac
 /** Create a new service. */
 export async function createServiceAction(
   data: CreateServiceInput,
+  image?: File,
 ): Promise<ActionResult<AdminService>> {
-  return executeServiceMutation(() => createAdminService(data));
+  return executeServiceMutation(() => createAdminService(data, image));
 }
 
 /** Update an existing service. */
 export async function updateServiceAction(
   id: string,
   data: UpdateServiceInput,
+  image?: File,
 ): Promise<ActionResult<AdminService>> {
-  return executeServiceMutation(() => updateAdminService(id, data));
+  return executeServiceMutation(() => updateAdminService(id, data, image));
 }
 
 /** Publish or unpublish an existing service. */
