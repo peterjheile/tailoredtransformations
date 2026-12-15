@@ -5,12 +5,9 @@ import { sendInquiry } from '@/lib/inquiries';
 import {
   HONEYPOT_FIELD,
   readInquiryForm,
-  STARTED_AT_FIELD,
   validateInquiry,
   type InquiryState,
 } from '@/lib/inquiry-schema';
-
-const MIN_FILL_MS = 3000;
 
 export async function submitInquiry(
   _previous: InquiryState,
@@ -20,12 +17,8 @@ export async function submitInquiry(
 
   // Reject obvious spam without revealing our detection rules.
   const honeypot = formData.get(HONEYPOT_FIELD);
-  const startedAt = Number(formData.get(STARTED_AT_FIELD));
 
-  const tooFast =
-    Number.isFinite(startedAt) && startedAt > 0 && Date.now() - startedAt < MIN_FILL_MS;
-
-  if ((typeof honeypot === 'string' && honeypot.trim() !== '') || tooFast) {
+  if (typeof honeypot === 'string' && honeypot.trim() !== '') {
     return {
       status: 'success',
       name: values.name.trim(),

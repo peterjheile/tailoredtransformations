@@ -5,7 +5,6 @@ import { NOT_SURE } from '@/content/contact';
 import { cn } from '@/lib/utils';
 import { Swatch } from '../swatch';
 import type { ImageAsset } from '@/content/types';
-import Image from 'next/image';
 
 export type ServiceOption = {
   slug: string;

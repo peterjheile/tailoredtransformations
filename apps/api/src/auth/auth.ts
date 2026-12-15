@@ -11,6 +11,7 @@ interface AuthConfig {
   trustedOrigins: string[];
   allowAdminEndpoints?: boolean;
   rateLimitEnabled?: boolean;
+  useSecureCookies?: boolean;
 }
 
 export function createAuth(
@@ -31,6 +32,21 @@ export function createAuth(
     secret: config.secret,
     baseURL: config.baseURL,
     trustedOrigins: config.trustedOrigins,
+
+    advanced: {
+      useSecureCookies: config.useSecureCookies ?? false,
+
+      disableCSRFCheck: false,
+      disableOriginCheck: false,
+
+      crossSubDomainCookies: {
+        enabled: false,
+      },
+
+      ipAddress: {
+        ipAddressHeaders: ['x-real-ip'],
+      },
+    },
 
     database: prismaAdapter(prisma, {
       provider: 'postgresql',

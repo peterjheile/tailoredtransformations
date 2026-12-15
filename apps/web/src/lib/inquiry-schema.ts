@@ -17,8 +17,6 @@ export const inquiryLimits = {
 
 /** Hidden spam-trap field. People never see it; bots fill it in. */
 export const HONEYPOT_FIELD = 'website';
-/** Hidden field set when the form appears; a submission seconds later is a bot. */
-export const STARTED_AT_FIELD = 'startedAt';
 
 export const inquiryFieldNames = [
   'name',

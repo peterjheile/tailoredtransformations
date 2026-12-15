@@ -7,10 +7,16 @@ import { AdminInquiriesController } from './admin-inquiries.controller.js';
 import { InquiriesController } from './inquiries.controller.js';
 import { InquiriesService } from './inquiries.service.js';
 import { InquiryNotificationService } from './inquiry-notification.service.js';
+import { InquiryRateLimitGuard } from './guards/inquiry-rate-limit.guard.js';
 
 @Module({
   imports: [DatabaseModule, AuthModule, EmailModule],
   controllers: [InquiriesController, AdminInquiriesController],
-  providers: [InquiriesService, InquiryApiKeyGuard, InquiryNotificationService],
+  providers: [
+    InquiriesService,
+    InquiryApiKeyGuard,
+    InquiryRateLimitGuard,
+    InquiryNotificationService,
+  ],
 })
 export class InquiriesModule {}

@@ -122,16 +122,18 @@ export function Swatch({
             className="object-cover"
           />
           {/* soft shade so the stitching, icon and tag stay legible on any photo */}
-<div className="pointer-events-none absolute inset-0 bg-linear-to-b from-inverse/15 via-transparent to-inverse/25" />        </>
+          <div className="pointer-events-none absolute inset-0 bg-linear-to-b from-inverse/15 via-transparent to-inverse/25" />{' '}
+        </>
       ) : (
         <Weave pattern={cloth.pattern} className={cn('absolute inset-0 size-full', cloth.weave)} />
       )}
-<div
-  className={cn(
-    'pointer-events-none absolute inset-0 bg-grain mix-blend-overlay',
-    image ? 'opacity-5' : 'opacity-25',
-  )}
-/>      {/* stitching */}
+      <div
+        className={cn(
+          'pointer-events-none absolute inset-0 bg-grain mix-blend-overlay',
+          image ? 'opacity-5' : 'opacity-25',
+        )}
+      />{' '}
+      {/* stitching */}
       <div
         className={cn(
           'pointer-events-none absolute rounded-xl border border-dashed border-current opacity-40',

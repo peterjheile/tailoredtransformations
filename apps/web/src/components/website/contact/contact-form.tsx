@@ -32,7 +32,6 @@ import {
   HONEYPOT_FIELD,
   inquiryFieldNames,
   inquiryLimits,
-  STARTED_AT_FIELD,
   validateInquiry,
   type InquiryAction,
   type InquiryErrors,
@@ -270,15 +269,6 @@ export function ContactForm({ action, services, content, success, email, numberP
                 />
               </label>
             </div>
-            <input
-              type="hidden"
-              name={STARTED_AT_FIELD}
-              // No value prop: React must not manage (and reset) this one.
-              // Marks when the form appeared, for the server's "too fast to be human" check.
-              ref={(el) => {
-                if (el && !el.value) el.value = String(Date.now());
-              }}
-            />
 
             {/* 01 About you */}
             <FieldSet className="gap-5">

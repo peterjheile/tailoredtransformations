@@ -1,6 +1,6 @@
 import 'server-only';
 
-import { getApiUrl } from './api/server';
+import { getApiUrl, getClientIp } from './api/server';
 import { NOT_SURE } from '@/content/contact';
 import {
   inquiryFieldNames,
@@ -50,12 +50,24 @@ export async function sendInquiry(inquiry: Inquiry): Promise<SendInquiryResult> 
   };
 
   try {
+    const clientIp = await getClientIp();
+
+    if (!clientIp) {
+      console.error('[contact] Trusted client IP is unavailable.');
+
+      return {
+        ok: false,
+        reason: 'unavailable',
+      };
+    }
+
     const response = await fetch(getApiUrl('inquiries'), {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         Accept: 'application/json',
         'x-api-key': apiKey,
+        'x-real-ip': clientIp,
       },
       body: JSON.stringify(payload),
       cache: 'no-store',
