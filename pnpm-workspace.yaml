@@ -1,10 +1,14 @@
 packages:
   - 'apps/*'
   - 'packages/*'
+
 allowBuilds:
   '@prisma/engines': true
   esbuild: false
   prisma: true
+  sharp: false
+  unrs-resolver: false
+
 overrides:
   '@prisma/config>effect': '3.22.1'
   '@nestjs/cli>minimatch': '11.0.10'
