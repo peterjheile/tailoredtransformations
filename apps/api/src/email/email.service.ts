@@ -2,6 +2,8 @@ import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Resend } from 'resend';
 
+const EMAIL_TIMEOUT_MS = 10_000;
+
 interface SendEmailOptions {
   to: string | string[];
   subject: string;
@@ -17,24 +19,43 @@ export class EmailService {
   private readonly from: string;
 
   constructor(private readonly config: ConfigService) {
-    this.resend = new Resend(this.config.getOrThrow<string>('RESEND_API_KEY'));
+    const apiKey = this.config.getOrThrow<string>('RESEND_API_KEY').trim();
 
-    this.from = this.config.getOrThrow<string>('EMAIL_FROM');
+    this.from = this.config.getOrThrow<string>('EMAIL_FROM').trim();
+
+    if (!apiKey) {
+      throw new Error('RESEND_API_KEY cannot be empty.');
+    }
+
+    if (!this.from) {
+      throw new Error('EMAIL_FROM cannot be empty.');
+    }
+
+    this.resend = new Resend(apiKey);
   }
 
   async send(options: SendEmailOptions): Promise<string> {
-    const { data, error } = await this.resend.emails.send({
-      from: this.from,
-      to: options.to,
-      subject: options.subject,
-      text: options.text,
-      html: options.html,
-      replyTo: options.replyTo,
-    });
+    const signal = AbortSignal.timeout(EMAIL_TIMEOUT_MS);
+
+    const { data, error } = await this.resend.emails.send(
+      {
+        from: this.from,
+        to: options.to,
+        subject: options.subject,
+        text: options.text,
+        html: options.html,
+        replyTo: options.replyTo,
+      },
+      {
+        signal,
+      },
+    );
 
     if (error || !data) {
       this.logger.error(
-        `Email submission failed: ${error?.name ?? 'Unknown error'}`,
+        signal.aborted
+          ? 'Email submission timed out.'
+          : `Email submission failed: ${error?.name ?? 'Unknown error'}`,
       );
 
       throw new Error('Failed to send email.');

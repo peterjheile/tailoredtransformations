@@ -340,7 +340,7 @@ export class ServicesService {
       return {
         imageKey: uploaded.key,
         imageUrl: uploaded.url,
-        imageAlt: dto.alt.trim(),
+        imageAlt: dto.alt,
         imageWidth: processed.width,
         imageHeight: processed.height,
       };
@@ -370,8 +370,11 @@ export class ServicesService {
 
     try {
       await this.storageService.deleteObject(key);
-    } catch {
-      this.logger.error(`Failed to delete service image: ${key}`);
+    } catch (error) {
+      this.logger.error(
+        `Failed to delete service image: ${key}`,
+        error instanceof Error ? error.stack : 'Unknown storage error',
+      );
     }
   }
 
@@ -389,9 +392,10 @@ export class ServicesService {
       if (!existing) {
         await this.deleteImageSafely(key);
       }
-    } catch {
+    } catch (error) {
       this.logger.error(
         `Could not verify whether service image is unused: ${key}`,
+        error instanceof Error ? error.stack : 'Unknown cleanup error',
       );
     }
   }

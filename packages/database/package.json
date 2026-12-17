@@ -21,7 +21,8 @@
     "db:deploy": "prisma migrate deploy",
     "db:studio": "prisma studio",
     "db:test:deploy": "prisma migrate deploy --config prisma.test.config.ts",
-    "db:seed": "tsx prisma/seed/seed.ts"
+    "db:seed": "tsx prisma/seed/seed.ts",
+    "db:format": "prisma format"
   },
   "devDependencies": {
     "@types/node": "^24.19.4",

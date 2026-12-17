@@ -24,7 +24,13 @@ export class CreateInquiryDto {
   @MaxLength(254)
   email!: string;
 
-  @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
+  @Transform(({ value }) => {
+    if (typeof value !== 'string') {
+      return value;
+    }
+
+    return value.trim() || null;
+  })
   @ValidateIf(
     (dto: CreateInquiryDto) =>
       dto.preferredContact === 'phone' ||

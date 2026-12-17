@@ -1,13 +1,12 @@
 import { Module, ValidationPipe } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
-import { AppController } from './app.controller.js';
-import { AppService } from './app.service.js';
+import { APP_PIPE } from '@nestjs/core';
+
 import { DatabaseModule } from './database/database.module.js';
 import { HealthModule } from './health/health.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { EmailModule } from './email/email.module.js';
 import { ServicesModule } from './services/services.module.js';
-import { APP_PIPE } from '@nestjs/core';
 import { InquiriesModule } from './inquiries/inquiries.module.js';
 
 @Module({
@@ -23,9 +22,7 @@ import { InquiriesModule } from './inquiries/inquiries.module.js';
     ServicesModule,
     InquiriesModule,
   ],
-  controllers: [AppController],
   providers: [
-    AppService,
     {
       provide: APP_PIPE,
       useFactory: () =>

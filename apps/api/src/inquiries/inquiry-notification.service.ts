@@ -15,13 +15,39 @@ export class InquiryNotificationService {
     private readonly emailService: EmailService,
     configService: ConfigService,
   ) {
-    this.recipient = configService.getOrThrow<string>(
-      'INQUIRY_NOTIFICATION_EMAIL',
+    this.recipient = configService
+      .getOrThrow<string>('INQUIRY_NOTIFICATION_EMAIL')
+      .trim();
+
+    if (!this.recipient) {
+      throw new Error('INQUIRY_NOTIFICATION_EMAIL must not be empty.');
+    }
+
+    const adminBaseUrl = new URL(
+      configService.getOrThrow<string>('ADMIN_BASE_URL'),
     );
 
-    this.adminBaseUrl = configService
-      .getOrThrow<string>('ADMIN_BASE_URL')
-      .replace(/\/+$/, '');
+    if (!['http:', 'https:'].includes(adminBaseUrl.protocol)) {
+      throw new Error('ADMIN_BASE_URL must use HTTP or HTTPS.');
+    }
+
+    if (
+      configService.get<string>('NODE_ENV') === 'production' &&
+      adminBaseUrl.protocol !== 'https:'
+    ) {
+      throw new Error('ADMIN_BASE_URL must use HTTPS in production.');
+    }
+
+    if (
+      adminBaseUrl.username ||
+      adminBaseUrl.password ||
+      adminBaseUrl.search ||
+      adminBaseUrl.hash
+    ) {
+      throw new Error('ADMIN_BASE_URL contains unsupported URL components.');
+    }
+
+    this.adminBaseUrl = adminBaseUrl.href.replace(/\/+$/, '');
   }
 
   async send(inquiry: InquiryNotificationData): Promise<void> {

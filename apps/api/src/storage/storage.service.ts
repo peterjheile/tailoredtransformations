@@ -7,6 +7,9 @@ import {
 } from '@aws-sdk/client-s3';
 import type { UploadObjectInput, UploadedObject } from './storage.types.js';
 
+const UPLOAD_TIMEOUT_MS = 30_000;
+const DELETE_TIMEOUT_MS = 10_000;
+
 @Injectable()
 export class StorageService implements OnModuleDestroy {
   private readonly client: S3Client;
@@ -31,6 +34,8 @@ export class StorageService implements OnModuleDestroy {
       },
       requestChecksumCalculation: 'WHEN_REQUIRED',
       responseChecksumValidation: 'WHEN_REQUIRED',
+      maxAttempts: 3,
+      retryMode: 'standard',
     });
   }
 
@@ -46,6 +51,9 @@ export class StorageService implements OnModuleDestroy {
         ContentLength: input.body.length,
         CacheControl: input.cacheControl,
       }),
+      {
+        abortSignal: AbortSignal.timeout(UPLOAD_TIMEOUT_MS),
+      },
     );
 
     return {
@@ -60,6 +68,9 @@ export class StorageService implements OnModuleDestroy {
         Bucket: this.bucket,
         Key: key,
       }),
+      {
+        abortSignal: AbortSignal.timeout(DELETE_TIMEOUT_MS),
+      },
     );
   }
 

@@ -2,8 +2,13 @@ import { loadEnvFile } from 'node:process';
 import { resolve } from 'node:path';
 import { createPrismaClient } from '@tailoredtransformations/database';
 import { createAuth } from '../auth/auth.js';
+import { existsSync } from 'node:fs';
 
-loadEnvFile(resolve(import.meta.dirname, '../../../../.env'));
+const envPath = resolve(import.meta.dirname, '../../../../.env');
+
+if (existsSync(envPath)) {
+  loadEnvFile(envPath);
+}
 
 async function main() {
   const databaseUrl = process.env.DATABASE_URL;
@@ -23,15 +28,42 @@ async function main() {
     throw new Error('Missing administrator credentials.');
   }
 
+  if (password.length < 12 || password.length > 128) {
+  throw new Error(
+    'Administrator password must be between 12 and 128 characters.',
+  );
+}
+
+const authOrigin = new URL(baseURL);
+const frontendOrigin = new URL(frontendURL);
+
+const isProduction = process.env.NODE_ENV === 'production';
+
+if (
+  isProduction &&
+  (authOrigin.protocol !== 'https:' ||
+    frontendOrigin.protocol !== 'https:')
+) {
+  throw new Error('Production authentication requires HTTPS.');
+}
+
+if (authOrigin.origin !== frontendOrigin.origin) {
+  throw new Error(
+    'BETTER_AUTH_URL and FRONTEND_URL must use the same origin.',
+  );
+}
+
   const prisma = createPrismaClient(databaseUrl);
 
   try {
     const auth = createAuth(prisma, {
-      secret,
-      baseURL,
-      trustedOrigins: [frontendURL],
-      allowAdminEndpoints: true,
-    });
+  secret,
+  baseURL: authOrigin.origin,
+  trustedOrigins: [frontendOrigin.origin],
+  allowAdminEndpoints: true,
+  useSecureCookies:
+    isProduction || authOrigin.protocol === 'https:',
+});
 
     const result = await auth.api.createUser({
       body: {

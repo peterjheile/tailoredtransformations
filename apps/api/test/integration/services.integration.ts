@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeAll, beforeEach, afterAll } from 'vitest';
+import { TEST_INTERNAL_API_KEY } from './test-config.js';
 
 import request from 'supertest';
 
@@ -49,6 +50,8 @@ describe('Services integration', () => {
 
     await enrollTwoFactor(agent, password);
 
+    agent.set('x-internal-api-key', TEST_INTERNAL_API_KEY);
+
     return agent;
   }
 
@@ -76,10 +79,14 @@ describe('Services integration', () => {
   it('should reject unauthenticated administrator requests', async () => {
     const server = testApp.app.getHttpServer();
 
-    await request(server).get(adminEndpoint).expect(401);
+    await request(server)
+      .get(adminEndpoint)
+      .set('x-internal-api-key', TEST_INTERNAL_API_KEY)
+      .expect(401);
 
     await request(server)
       .post(adminEndpoint)
+      .set('x-internal-api-key', TEST_INTERNAL_API_KEY)
       .set('Origin', origin)
       .send(createServicePayload())
       .expect(401);
@@ -99,6 +106,8 @@ describe('Services integration', () => {
       .set('Origin', origin)
       .send({ email, password })
       .expect(200);
+
+    agent.set('x-internal-api-key', TEST_INTERNAL_API_KEY);
 
     await agent.get(adminEndpoint).expect(403);
 

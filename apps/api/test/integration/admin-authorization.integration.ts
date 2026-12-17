@@ -11,6 +11,8 @@ import { cleanTestDatabase } from './test-database.js';
 import { createTestUser } from './test-user.js';
 import { enrollTwoFactor, generateTotp } from './test-two-factor.js';
 
+import { TEST_INTERNAL_API_KEY } from './test-config.js';
+
 @Controller('admin/test')
 @RequireAdmin()
 class AdminTestController {
@@ -68,6 +70,7 @@ describe('Administrator authorization integration', () => {
   it('should reject unauthenticated requests', async () => {
     await request(testApp.app.getHttpServer())
       .get('/api/admin/test')
+      .set('x-internal-api-key', TEST_INTERNAL_API_KEY)
       .expect(401);
   });
 
@@ -76,13 +79,19 @@ describe('Administrator authorization integration', () => {
 
     await enrollTwoFactor(agent, password);
 
-    await agent.get('/api/admin/test').expect(403);
+    await agent
+      .get('/api/admin/test')
+      .set('x-internal-api-key', TEST_INTERNAL_API_KEY)
+      .expect(403);
   });
 
   it('should reject administrators without 2FA', async () => {
     const { agent } = await signIn('admin');
 
-    const response = await agent.get('/api/admin/test').expect(403);
+    const response = await agent
+      .get('/api/admin/test')
+      .set('x-internal-api-key', TEST_INTERNAL_API_KEY)
+      .expect(403);
 
     expect(response.body.code).toBe('TWO_FACTOR_REQUIRED');
   });
@@ -92,7 +101,10 @@ describe('Administrator authorization integration', () => {
 
     await enrollTwoFactor(agent, password);
 
-    const response = await agent.get('/api/admin/test').expect(200);
+    const response = await agent
+      .get('/api/admin/test')
+      .set('x-internal-api-key', TEST_INTERNAL_API_KEY)
+      .expect(200);
 
     expect(response.body.authorized).toBe(true);
   });
@@ -112,7 +124,10 @@ describe('Administrator authorization integration', () => {
 
     expect(response.body.twoFactorRedirect).toBe(true);
 
-    await newAgent.get('/api/admin/test').expect(401);
+    await newAgent
+      .get('/api/admin/test')
+      .set('x-internal-api-key', TEST_INTERNAL_API_KEY)
+      .expect(401);
 
     await newAgent
       .post('/api/auth/two-factor/verify-totp')
@@ -123,6 +138,28 @@ describe('Administrator authorization integration', () => {
       })
       .expect(200);
 
-    await newAgent.get('/api/admin/test').expect(200);
+    await newAgent
+      .get('/api/admin/test')
+      .set('x-internal-api-key', TEST_INTERNAL_API_KEY)
+      .expect(200);
+  });
+
+  it('should reject administrators without an internal API key', async () => {
+    const { agent, password } = await signIn('admin');
+
+    await enrollTwoFactor(agent, password);
+
+    await agent.get('/api/admin/test').expect(401);
+  });
+
+  it('should reject administrators with an incorrect internal API key', async () => {
+    const { agent, password } = await signIn('admin');
+
+    await enrollTwoFactor(agent, password);
+
+    await agent
+      .get('/api/admin/test')
+      .set('x-internal-api-key', 'b'.repeat(64))
+      .expect(401);
   });
 });

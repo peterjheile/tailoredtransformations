@@ -4,6 +4,7 @@ import type { PrismaClient } from '@tailoredtransformations/database';
 import type { EmailService } from '../email/email.service.js';
 import { createAuthOptions } from './auth.options.js';
 import { APIError, createAuthMiddleware } from 'better-auth/api';
+import { Logger } from '@nestjs/common';
 
 interface AuthConfig {
   secret: string;
@@ -20,6 +21,7 @@ export function createAuth(
   emailService?: EmailService,
 ) {
   const options = createAuthOptions();
+  const logger = new Logger('Auth');
 
   return betterAuth({
     ...options,
@@ -60,20 +62,24 @@ export function createAuth(
 
       sendResetPassword: emailService
         ? async ({ user, url }) => {
-            await emailService.send({
-              to: user.email,
-              subject: 'Reset your password',
-              text: [
-                'A password reset was requested for your Tailored Transformations account.',
-                '',
-                'Use the following link to reset your password:',
-                url,
-                '',
-                'This link expires in 15 minutes.',
-                '',
-                'If you did not request a password reset, you can ignore this email.',
-              ].join('\n'),
-            });
+            void emailService
+              .send({
+                to: user.email,
+                subject: 'Reset your password',
+                text: [
+                  'A password reset was requested for your Tailored Transformations account.',
+                  '',
+                  'Use the following link to reset your password:',
+                  url,
+                  '',
+                  'This link expires in 15 minutes.',
+                  '',
+                  'If you did not request a password reset, you can ignore this email.',
+                ].join('\n'),
+              })
+              .catch(() => {
+                logger.error('Password reset email submission failed.');
+              });
           }
         : undefined,
     },
@@ -123,23 +129,5 @@ export function createAuth(
         });
       }),
     },
-
-    // disabledPaths: [
-    //   '/admin/create-user',
-    //   '/admin/update-user',
-    //   '/admin/set-role',
-    //   '/admin/set-user-password',
-    //   '/admin/remove-user',
-    //   '/admin/list-users',
-    //   '/admin/list-user-sessions',
-    //   '/admin/revoke-user-session',
-    //   '/admin/revoke-user-sessions',
-    //   '/admin/ban-user',
-    //   '/admin/unban-user',
-    //   '/admin/impersonate-user',
-    //   '/admin/stop-impersonating',
-    //   '/admin/has-permission',
-    //   '/admin/get-user',
-    // ],
   });
 }
