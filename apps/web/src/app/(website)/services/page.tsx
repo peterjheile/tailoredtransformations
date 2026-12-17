@@ -9,6 +9,7 @@ import { getServices, serviceHref } from '@/content/services';
 import { servicesPage } from '@/content/services-page';
 import { site } from '@/content/site';
 import { jsonLd } from '@/lib/json-ld';
+import { Suspense } from 'react';
 
 export const metadata: Metadata = {
   title: servicesPage.meta.title,
@@ -16,10 +17,9 @@ export const metadata: Metadata = {
   alternates: { canonical: '/services' },
 };
 
-export default async function ServicesPage() {
+async function ServicesIntroduction() {
   const services = await getServices();
 
-  /** schema.org list of the services, each offered by the business. */
   const servicesJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
@@ -32,7 +32,11 @@ export default async function ServicesPage() {
         name: service.title,
         description: service.tagline,
         url: `${site.url}${serviceHref(service)}`,
-        provider: { '@type': 'Organization', name: site.legalName, url: site.url },
+        provider: {
+          '@type': 'Organization',
+          name: site.legalName,
+          url: site.url,
+        },
       },
     })),
   };
@@ -41,21 +45,51 @@ export default async function ServicesPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLd(servicesJsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: jsonLd(servicesJsonLd),
+        }}
       />
+
       <ServicesHero
         content={servicesPage.hero}
         services={services}
         numberPrefix={servicesPage.detail.numberPrefix}
       />
-      <ClientsBand content={servicesPage.clients} />
+    </>
+  );
+}
+
+async function ServicesContent() {
+  const services = await getServices();
+
+  return (
+    <>
       <ServiceIndex
         content={servicesPage.index}
         services={services}
         numberPrefix={servicesPage.detail.numberPrefix}
       />
+
       <FitGuide content={servicesPage.fit} services={services} />
+
       <WaysToWork content={servicesPage.ways} services={services} />
+    </>
+  );
+}
+
+export default function ServicesPage() {
+  return (
+    <>
+      <Suspense fallback={null}>
+        <ServicesIntroduction />
+      </Suspense>
+
+      <ClientsBand content={servicesPage.clients} />
+
+      <Suspense fallback={null}>
+        <ServicesContent />
+      </Suspense>
+
       <ClosingInvite id="services-closing-title" {...servicesPage.closing} />
     </>
   );

@@ -3,6 +3,9 @@ import 'server-only';
 import { isIP } from 'node:net';
 import { headers } from 'next/headers';
 
+const READ_TIMEOUT_MS = 15_000;
+const MUTATION_TIMEOUT_MS = 60_000;
+
 export function getApiBaseUrl(): string {
   const url = process.env.INTERNAL_API_URL;
 
@@ -70,10 +73,15 @@ export async function authenticatedFetch(path: string, init: RequestInit = {}): 
     requestHeaders.set('x-internal-api-key', apiKey);
   }
 
+  const method = (init.method ?? 'GET').toUpperCase();
+
+  const timeoutMs = method === 'GET' || method === 'HEAD' ? READ_TIMEOUT_MS : MUTATION_TIMEOUT_MS;
+
   return fetch(getApiUrl(normalizedPath), {
     ...init,
     headers: requestHeaders,
     cache: 'no-store',
     redirect: 'error',
+    signal: init.signal ?? AbortSignal.timeout(timeoutMs),
   });
 }

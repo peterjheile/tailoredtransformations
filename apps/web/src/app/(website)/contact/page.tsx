@@ -7,6 +7,7 @@ import { servicesPage } from '@/content/services-page';
 import { site } from '@/content/site';
 import { jsonLd } from '@/lib/json-ld';
 import { submitInquiry } from './actions';
+import { Suspense } from 'react';
 
 export const metadata: Metadata = {
   title: contactPage.meta.title,
@@ -14,12 +15,9 @@ export const metadata: Metadata = {
   alternates: { canonical: '/contact' },
 };
 
-/**
- * /contact is fully static. The "?service=slug" preselect is read in the
- * browser by the form, so no searchParams (and no Suspense) are needed here.
- */
-export default async function ContactPage() {
+async function ContactContent() {
   const services = await getServices();
+
   const options = services.map((s) => ({
     slug: s.slug,
     title: s.title,
@@ -28,6 +26,22 @@ export default async function ContactPage() {
     image: s.image,
   }));
 
+  return (
+    <ContactHero
+      content={contactPage}
+      services={options}
+      action={submitInquiry}
+      email={site.contact.email}
+      numberPrefix={servicesPage.detail.numberPrefix}
+    />
+  );
+}
+
+/**
+ * /contact is fully static. The "?service=slug" preselect is read in the
+ * browser by the form, so no searchParams (and no Suspense) are needed here.
+ */
+export default function ContactPage() {
   const contactJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'ContactPage',
@@ -56,13 +70,9 @@ export default async function ContactPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd(contactJsonLd) }}
       />
-      <ContactHero
-        content={contactPage}
-        services={options}
-        action={submitInquiry}
-        email={site.contact.email}
-        numberPrefix={servicesPage.detail.numberPrefix}
-      />
+      <Suspense fallback={null}>
+        <ContactContent />
+      </Suspense>
       <NextSteps content={contactPage.next} />
     </>
   );

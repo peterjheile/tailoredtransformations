@@ -8,20 +8,29 @@ import { Process } from '@/components/website/home/process';
 import { ServicesOverview } from '@/components/website/home/services-overview';
 import { home } from '@/content/home';
 import { getServices } from '@/content/services';
+import { Suspense } from 'react';
 
 export const metadata: Metadata = {
   title: home.meta.title,
   description: home.meta.description,
 };
 
-export default async function HomePage() {
+async function HomeServices() {
   const services = await getServices();
 
+  return <ServicesOverview content={home.services} services={services} />;
+}
+
+export default function HomePage() {
   return (
     <>
       <Hero content={home.hero} />
       <Intro content={home.intro} />
-      <ServicesOverview content={home.services} services={services} />
+
+      <Suspense fallback={null}>
+        <HomeServices />
+      </Suspense>
+
       <Audiences content={home.audiences} />
       <Founder content={home.founder} />
       <Process content={home.process} />

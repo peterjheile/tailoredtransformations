@@ -84,10 +84,16 @@ export default function config(phase: string): NextConfig {
         return [];
       }
 
+      const internalApiUrl = process.env.INTERNAL_API_URL;
+
+      if (!internalApiUrl) {
+        throw new Error('INTERNAL_API_URL is not configured.');
+      }
+
       return [
         {
           source: '/api/auth/:path*',
-          destination: 'http://localhost:4000/api/auth/:path*',
+          destination: `${internalApiUrl.replace(/\/+$/, '')}/api/auth/:path*`,
         },
       ];
     },

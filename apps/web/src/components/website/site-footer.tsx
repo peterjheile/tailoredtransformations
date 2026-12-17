@@ -1,11 +1,12 @@
 import Link from 'next/link';
-import { cacheLife, cacheTag } from 'next/cache';
 import { site } from '@/content/site';
 import { getServices, serviceHref } from '@/content/services';
 import { Icon } from './icon';
 import { Container } from './section';
 import { Wordmark } from './wordmark';
 import { FullYear } from './full-year';
+import { cacheLife } from 'next/cache';
+import { Suspense } from 'react';
 
 const linkClass =
   'text-inverse-muted-foreground no-underline transition-colors duration-(--duration-fast) hover:text-inverse-foreground';
@@ -15,14 +16,7 @@ const linkClass =
  * year are both "static enough". The year refreshes daily; the services tag
  * set inside getServices() also invalidates this when the admin saves.
  */
-export async function SiteFooter() {
-  'use cache';
-
-  cacheLife('days');
-  cacheTag('services');
-
-  const services = await getServices();
-
+export function SiteFooter() {
   return (
     <footer className="bg-inverse text-inverse-foreground">
       <Container size="wide" className="border-t border-inverse-border py-section-sm">
@@ -52,21 +46,9 @@ export async function SiteFooter() {
           </FooterColumn>
 
           <FooterColumn title="Services" className="md:col-span-3">
-            {services.length > 0 ? (
-              services.map((service) => (
-                <li key={service.slug}>
-                  <Link href={serviceHref(service)} className={linkClass}>
-                    {service.title}
-                  </Link>
-                </li>
-              ))
-            ) : (
-              <li>
-                <Link href="/services" className={linkClass}>
-                  Explore services
-                </Link>
-              </li>
-            )}
+            <Suspense fallback={<ExploreServicesLink />}>
+              <FooterServiceLinks />
+            </Suspense>
           </FooterColumn>
 
           <FooterColumn title="Contact" className="md:col-span-2">
@@ -86,7 +68,7 @@ export async function SiteFooter() {
 
         <div className="mt-stack flex flex-col gap-3 border-t border-inverse-border pt-6 text-small text-inverse-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © <FullYear /> {site.legalName}. All rights reserved.
+            © <FooterYear /> {site.legalName}. All rights reserved.
           </p>
           <ul className="flex gap-6">
             {site.footer.legal.map((item) => (
@@ -118,4 +100,42 @@ function FooterColumn({
       <ul className="flex flex-col gap-3 text-small">{children}</ul>
     </div>
   );
+}
+
+async function FooterServiceLinks() {
+  const services = await getServices();
+
+  if (services.length === 0) {
+    return <ExploreServicesLink />;
+  }
+
+  return (
+    <>
+      {services.map((service) => (
+        <li key={service.slug}>
+          <Link href={serviceHref(service)} className={linkClass}>
+            {service.title}
+          </Link>
+        </li>
+      ))}
+    </>
+  );
+}
+
+function ExploreServicesLink() {
+  return (
+    <li>
+      <Link href="/services" className={linkClass}>
+        Explore services
+      </Link>
+    </li>
+  );
+}
+
+async function FooterYear() {
+  'use cache';
+
+  cacheLife('days');
+
+  return <FullYear />;
 }

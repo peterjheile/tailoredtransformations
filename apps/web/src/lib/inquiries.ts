@@ -29,8 +29,8 @@ export type SendInquiryResult =
 export async function sendInquiry(inquiry: Inquiry): Promise<SendInquiryResult> {
   const apiKey = process.env.CONTACT_API_KEY;
 
-  if (!apiKey) {
-    console.error('[contact] CONTACT_API_KEY is not configured.');
+  if (!apiKey || !/^[a-f0-9]{64}$/i.test(apiKey)) {
+    console.error('[contact] CONTACT_API_KEY is missing or invalid.');
 
     return {
       ok: false,

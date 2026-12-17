@@ -94,7 +94,6 @@ export async function fetchAdminService(id: string): Promise<AdminService | null
 }
 
 /** Create a new service. */
-/** Create a new service. */
 export async function createAdminService(
   data: CreateServiceInput,
   image?: File,
@@ -109,7 +108,6 @@ export async function createAdminService(
   return response.json();
 }
 
-/** Update an existing service. */
 /** Update an existing service. */
 export async function updateAdminService(
   id: string,

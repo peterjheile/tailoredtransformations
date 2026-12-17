@@ -1,15 +1,9 @@
 import type { MetadataRoute } from 'next';
-import { cacheLife, cacheTag } from 'next/cache';
 
 import { getServices, serviceHref } from '@/content/services';
 import { site } from '@/content/site';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  'use cache';
-
-  cacheLife('max');
-  cacheTag('services');
-
   const services = await getServices();
 
   const staticPages: MetadataRoute.Sitemap = [

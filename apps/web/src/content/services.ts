@@ -5,8 +5,12 @@ import { fetchServices } from '@/lib/api/services';
 import { site } from './site';
 import type { Service } from './types';
 
+import { connection } from 'next/server';
+import { cache } from 'react';
+
 /** All published services, in display order. */
-export async function getServices(): Promise<Service[]> {
+/** Cached collection of published services, in display order. */
+async function getCachedServices(): Promise<Service[]> {
   'use cache';
 
   cacheTag('services');
@@ -14,6 +18,13 @@ export async function getServices(): Promise<Service[]> {
 
   return fetchServices();
 }
+
+/** Retrieve published services at runtime. */
+export const getServices = cache(async (): Promise<Service[]> => {
+  await connection();
+
+  return getCachedServices();
+});
 
 /** One published service by slug, or null. */
 export async function getService(slug: string): Promise<Service | null> {

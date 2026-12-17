@@ -11,19 +11,7 @@ import { consultHref, getService, getServices, serviceHref } from '@/content/ser
 import { servicesPage } from '@/content/services-page';
 import { site } from '@/content/site';
 import { jsonLd } from '@/lib/json-ld';
-
-/** Prerender published service pages at build time. */
-export async function generateStaticParams() {
-  const services = await getServices();
-
-  if (services.length === 0) {
-    return [{ slug: '__placeholder__' }];
-  }
-
-  return services.map((service) => ({
-    slug: service.slug,
-  }));
-}
+import { Suspense } from 'react';
 
 export async function generateMetadata({
   params,
@@ -38,7 +26,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function ServiceDetailPage({ params }: PageProps<'/services/[slug]'>) {
+async function ServiceDetailContent({ params }: PageProps<'/services/[slug]'>) {
   const { slug } = await params;
   const services = await getServices();
   const index = services.findIndex((s) => s.slug === slug);
@@ -104,5 +92,13 @@ export default async function ServiceDetailPage({ params }: PageProps<'/services
         ]}
       />
     </>
+  );
+}
+
+export default function ServiceDetailPage(props: PageProps<'/services/[slug]'>) {
+  return (
+    <Suspense fallback={null}>
+      <ServiceDetailContent {...props} />
+    </Suspense>
   );
 }

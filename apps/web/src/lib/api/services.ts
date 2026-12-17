@@ -4,9 +4,13 @@ import type { Service } from '@/content/types';
 
 import { getApiUrl } from './server';
 
+const SERVICES_TIMEOUT_MS = 15_000;
+
 export async function fetchServices(): Promise<Service[]> {
   const response = await fetch(getApiUrl('services'), {
     cache: 'no-store',
+    redirect: 'error',
+    signal: AbortSignal.timeout(SERVICES_TIMEOUT_MS),
   });
 
   if (!response.ok) {
@@ -19,6 +23,8 @@ export async function fetchServices(): Promise<Service[]> {
 export async function fetchService(slug: string): Promise<Service | null> {
   const response = await fetch(getApiUrl(`services/${encodeURIComponent(slug)}`), {
     cache: 'no-store',
+    redirect: 'error',
+    signal: AbortSignal.timeout(SERVICES_TIMEOUT_MS),
   });
 
   if (response.status === 404) {

@@ -29,41 +29,39 @@ async function main() {
   }
 
   if (password.length < 12 || password.length > 128) {
-  throw new Error(
-    'Administrator password must be between 12 and 128 characters.',
-  );
-}
+    throw new Error(
+      'Administrator password must be between 12 and 128 characters.',
+    );
+  }
 
-const authOrigin = new URL(baseURL);
-const frontendOrigin = new URL(frontendURL);
+  const authOrigin = new URL(baseURL);
+  const frontendOrigin = new URL(frontendURL);
 
-const isProduction = process.env.NODE_ENV === 'production';
+  const isProduction = process.env.NODE_ENV === 'production';
 
-if (
-  isProduction &&
-  (authOrigin.protocol !== 'https:' ||
-    frontendOrigin.protocol !== 'https:')
-) {
-  throw new Error('Production authentication requires HTTPS.');
-}
+  if (
+    isProduction &&
+    (authOrigin.protocol !== 'https:' || frontendOrigin.protocol !== 'https:')
+  ) {
+    throw new Error('Production authentication requires HTTPS.');
+  }
 
-if (authOrigin.origin !== frontendOrigin.origin) {
-  throw new Error(
-    'BETTER_AUTH_URL and FRONTEND_URL must use the same origin.',
-  );
-}
+  if (authOrigin.origin !== frontendOrigin.origin) {
+    throw new Error(
+      'BETTER_AUTH_URL and FRONTEND_URL must use the same origin.',
+    );
+  }
 
   const prisma = createPrismaClient(databaseUrl);
 
   try {
     const auth = createAuth(prisma, {
-  secret,
-  baseURL: authOrigin.origin,
-  trustedOrigins: [frontendOrigin.origin],
-  allowAdminEndpoints: true,
-  useSecureCookies:
-    isProduction || authOrigin.protocol === 'https:',
-});
+      secret,
+      baseURL: authOrigin.origin,
+      trustedOrigins: [frontendOrigin.origin],
+      allowAdminEndpoints: true,
+      useSecureCookies: isProduction || authOrigin.protocol === 'https:',
+    });
 
     const result = await auth.api.createUser({
       body: {

@@ -9,6 +9,7 @@ import { Story } from '@/components/website/about/story';
 import { about } from '@/content/about';
 import { site } from '@/content/site';
 import { getServices } from '@/content/services';
+import { Suspense } from 'react';
 
 export const metadata: Metadata = {
   title: about.meta.title,
@@ -28,7 +29,7 @@ const personJsonLd = {
   worksFor: { '@type': 'Organization', name: site.legalName, url: site.url },
 };
 
-export default async function AboutPage() {
+async function AboutNumbers() {
   const services = await getServices();
 
   const numbers = {
@@ -43,6 +44,10 @@ export default async function AboutPage() {
     ),
   };
 
+  return <Numbers content={numbers} />;
+}
+
+export default function AboutPage() {
   return (
     <>
       <script
@@ -51,10 +56,15 @@ export default async function AboutPage() {
           __html: JSON.stringify(personJsonLd).replace(/</g, '\\u003c'),
         }}
       />
+
       <AboutHero content={about.hero} />
       <ExpertiseBand content={about.expertise} />
       <Story content={about.story} />
-      <Numbers content={numbers} />
+
+      <Suspense fallback={null}>
+        <AboutNumbers />
+      </Suspense>
+
       <Career content={about.career} />
       <Approach content={about.approach} />
       <AboutClosing content={about.closing} />
